@@ -19,7 +19,10 @@ import {
 } from "@/lib/storage";
 import { streakHint, visibleStreak } from "@/lib/streak";
 import { buildDecodeCard, defaultDecode } from "@/lib/decode";
-import type { AppState, Block, DecodeFriction, DecodeGoal, DecodeState, Scorecard, SessionMode, TabId, TakeMeta, ThemePreference, VoiceMetrics } from "@/lib/types";
+import { hapticComplete, hapticDayDone } from "@/lib/feedback";
+import { specificWin } from "@/lib/wins";
+import { daysBetween } from "@/lib/dates";
+import type { AppState, Block, DayCompleteMoment, DecodeFriction, DecodeGoal, DecodeState, Scorecard, SessionMode, TabId, TakeMeta, ThemePreference, VoiceMetrics } from "@/lib/types";
 
 const TABS: { id: TabId; label: string }[] = [
   { id: "today", label: "Today" },
@@ -38,7 +41,9 @@ export function CharmApp() {
   const [mapDay, setMapDay] = useState<number | null>(null);
   const [scores, setScores] = useState<Record<string, number>>({});
   const [note, setNote] = useState("");
-  const [dayDoneNotice, setDayDoneNotice] = useState<number | null>(null);
+  const [blockDoneFlash, setBlockDoneFlash] = useState<{ part: number; total: number } | null>(null);
+  const flashTimer = useRef<number | null>(null);
+  const pendingAdvance = useRef<{ startNext: boolean } | null>(null);
   const [decodeOpen, setDecodeOpen] = useState(false);
   const [compareUrls, setCompareUrls] = useState<{ day1?: string; day14?: string }>({});
   const lastTick = useRef<number>(Date.now());
@@ -112,7 +117,8 @@ export function CharmApp() {
         const elapsed = prev.session.elapsedSeconds + delta;
         if (remaining === 0) {
           // Time is up: mark this part done and move on, with the next part paused so it never runs unattended.
-          return advanceAfterBlock({ ...prev, session: { ...prev.session, remainingSeconds: 0, elapsedSeconds: elapsed, running: false } }, false);
+          window.setTimeout(() => beginBlockComplete(false), 0);
+          return { ...prev, session: { ...prev.session, remainingSeconds: 0, elapsedSeconds: elapsed, running: false } };
         }
         return { ...prev, session: { ...prev.session, remainingSeconds: remaining, elapsedSeconds: elapsed } };
       });
@@ -167,7 +173,7 @@ export function CharmApp() {
 
   function startBlock(day: number, mode: SessionMode, block: Block, resume = false) {
     const existing = dayBlocksDone(state, day);
-    setDayDoneNotice(null);
+    dismissDayComplete();
     scrollAppToTop();
     if (resume && state.session && state.session.day === day && state.session.blockId === block.id) {
       update({
@@ -200,17 +206,92 @@ export function CharmApp() {
   }
 
   function completeActiveBlock() {
+    beginBlockComplete(true);
+  }
+
+  /**
+   * Q1 block-complete micro-moment: mark the part done right away (so nothing is lost on reload),
+   * show a calm check + "Part n of m done" for ~600 ms, then move on to the next part or finish the day.
+   */
+  function beginBlockComplete(startNext: boolean) {
+    const prev = stateRef.current;
+    if (!prev.session || pendingAdvance.current) return;
+    const session = prev.session;
+    const planBlocks = blocksFor(session.day, session.mode);
+    const alreadyDone = new Set([...session.completedBlockIds, ...(prev.completedBlockIdsByDay[String(session.day)] ?? [])]);
+    if (alreadyDone.has(session.blockId)) {
+      // Already marked (e.g. picked again from "See all parts"): just move on, no second celebration.
+      finishAdvance(startNext);
+      return;
+    }
+    const part = planBlocks.findIndex((block) => block.id === session.blockId) + 1;
+    const marked = markBlockDone(prev);
+    stateRef.current = marked;
+    setState(marked);
+    hapticComplete();
+    setBlockDoneFlash({ part: Math.max(1, part), total: planBlocks.length });
+    pendingAdvance.current = { startNext };
+    if (flashTimer.current) window.clearTimeout(flashTimer.current);
+    flashTimer.current = window.setTimeout(() => {
+      flashTimer.current = null;
+      const pending = pendingAdvance.current;
+      pendingAdvance.current = null;
+      setBlockDoneFlash(null);
+      if (pending) finishAdvance(pending.startNext);
+    }, 650);
+  }
+
+  function finishAdvance(startNext: boolean) {
     const prev = stateRef.current;
     if (!prev.session) return;
     const finishedDay = prev.session.day;
-    const next = advanceAfterBlock(prev, true);
-    setState(next);
+    let next = advanceAfterBlock(prev, startNext);
     if (!next.session) {
-      setDayDoneNotice(finishedDay);
+      const date = localDateKey();
+      next = { ...next, dayComplete: { day: finishedDay, date, win: specificWin(next, finishedDay, date), dismissed: false } };
+      hapticDayDone();
       setInSession(false);
       setTab("today");
     }
+    stateRef.current = next;
+    setState(next);
     scrollAppToTop();
+  }
+
+  /** Marks the active block done (and records the show-up) without moving the session on. */
+  function markBlockDone(prev: AppState): AppState {
+    if (!prev.session) return prev;
+    const completed = Array.from(new Set([...prev.session.completedBlockIds, prev.session.blockId]));
+    const byDay = {
+      ...prev.completedBlockIdsByDay,
+      [String(prev.session.day)]: Array.from(
+        new Set([...(prev.completedBlockIdsByDay[String(prev.session.day)] ?? []), prev.session.blockId]),
+      ),
+    };
+    return markShowUp({
+      ...prev,
+      completedBlockIdsByDay: byDay,
+      session: { ...prev.session, completedBlockIds: completed, running: false, remainingSeconds: 0 },
+    });
+  }
+
+  /** If the learner leaves during the short block-done moment, finish moving on so the session never sits on a completed part. */
+  function flushPendingAdvance() {
+    if (!pendingAdvance.current) return;
+    if (flashTimer.current) window.clearTimeout(flashTimer.current);
+    flashTimer.current = null;
+    const pending = pendingAdvance.current;
+    pendingAdvance.current = null;
+    setBlockDoneFlash(null);
+    finishAdvance(pending.startNext);
+  }
+
+  useEffect(() => () => {
+    if (flashTimer.current) window.clearTimeout(flashTimer.current);
+  }, []);
+
+  function dismissDayComplete() {
+    setState((prev) => (prev.dayComplete && !prev.dayComplete.dismissed ? { ...prev, dayComplete: { ...prev.dayComplete, dismissed: true } } : prev));
   }
 
   function completeBlock(prev: AppState): AppState {
@@ -448,7 +529,7 @@ export function CharmApp() {
           ) : null}
           {tab === "today" && !inSession && !decodeOpen ? (
             <TodayScreen
-              dayDoneNotice={dayDoneNotice}
+              onDismissDayComplete={dismissDayComplete}
               state={state}
               planTitle={currentPlan.title}
               planTheme={currentPlan.subtitle}
@@ -474,8 +555,14 @@ export function CharmApp() {
               onPause={pauseSession}
               onResume={resumeSession}
               onComplete={completeActiveBlock}
+              blockDoneFlash={blockDoneFlash}
               onSelect={(block) => startBlock(session.day, session.mode, block, state.session?.blockId === block.id)}
               onLeave={() => {
+                if (pendingAdvance.current) {
+                  flushPendingAdvance();
+                  setInSession(false);
+                  return;
+                }
                 pauseSession();
                 setInSession(false);
               }}
@@ -526,7 +613,8 @@ export function CharmApp() {
               className="nav-btn"
               aria-current={tab === item.id ? "page" : undefined}
               onClick={() => {
-                if (state.session?.running) pauseSession();
+                if (pendingAdvance.current) flushPendingAdvance();
+                else if (state.session?.running) pauseSession();
                 setTab(item.id);
                 if (item.id === "today") setInSession(false);
                 if (item.id !== "today") setInSession(false);
@@ -583,8 +671,48 @@ function applyTheme(theme: ThemePreference) {
   else root.setAttribute("data-theme", theme);
 }
 
+function visibleDayComplete(state: AppState): DayCompleteMoment | null {
+  const moment = state.dayComplete;
+  if (!moment || moment.dismissed) return null;
+  if (moment.date !== localDateKey()) return null;
+  return moment;
+}
+
+function greetingFor(state: AppState, hour: number): { hello: string; line: string } {
+  const day = state.currentDay;
+  const blocks = blocksFor(day, state.preferredMode);
+  const done = new Set(dayBlocksDone(state, day));
+  const session = state.session;
+  const minutes = state.preferredMode === "quick" ? 5 : 16;
+  const timeWord = hour < 12 ? "Good morning" : hour < 17 ? "Good afternoon" : "Good evening";
+  const gap = state.lastShowUpDate ? daysBetween(state.lastShowUpDate, localDateKey()) : 0;
+  const allDaysDone = Boolean(state.completedDays["14"]) && day === 14;
+  if (session) {
+    const part = blocksFor(session.day, session.mode).findIndex((block) => block.id === session.blockId) + 1;
+    if (gap >= 2) {
+      return { hello: "Welcome back.", line: "Pick up at Day " + session.day + ", part " + Math.max(1, part) + ". Nothing to catch up on." };
+    }
+    return { hello: timeWord + ".", line: "Day " + session.day + ", part " + Math.max(1, part) + " is paused right where you left it." };
+  }
+  if (gap >= 2) {
+    const nextIndex = blocks.findIndex((block) => !done.has(block.id));
+    const where = nextIndex > 0 ? "Day " + day + ", part " + (nextIndex + 1) : "Day " + day;
+    return { hello: "Welcome back.", line: "Pick up at " + where + ". Nothing to catch up on." };
+  }
+  if (allDaysDone) {
+    return { hello: timeWord + ".", line: "You finished all 14 days. Revisit any day from the Map whenever you like." };
+  }
+  if (done.size > 0 && done.size < blocks.length) {
+    const left = blocks.length - done.size;
+    return { hello: timeWord + ".", line: "Day " + day + " is partway done, " + left + " short part" + (left === 1 ? "" : "s") + " to go." };
+  }
+  return {
+    hello: timeWord + ".",
+    line: "Day " + day + " is ready, about " + minutes + " minutes" + (state.preferredMode === "quick" ? "." : ", or 5 if you're short on time."),
+  };
+}
+
 function TodayScreen({
-  dayDoneNotice,
   state,
   planTitle,
   planTheme,
@@ -596,8 +724,8 @@ function TodayScreen({
   onCheckLive,
   onOpenDecode,
   onReplayDecode,
+  onDismissDayComplete,
 }: {
-  dayDoneNotice: number | null;
   state: AppState;
   planTitle: string;
   planTheme: string;
@@ -609,40 +737,33 @@ function TodayScreen({
   onCheckLive: () => void;
   onOpenDecode: () => void;
   onReplayDecode: () => void;
+  onDismissDayComplete: () => void;
 }) {
   const plan = getDay(state.currentDay);
   const blocks = blocksFor(state.currentDay, state.preferredMode);
   const done = new Set(dayBlocksDone(state, state.currentDay));
   const session = state.session;
+  const moment = visibleDayComplete(state);
+  const greeting = greetingFor(state, new Date().getHours());
+  const nextBlock = blocks.find((block) => !done.has(block.id)) ?? null;
+
+  if (moment) {
+    return <DayCompleteScreen state={state} moment={moment} onDone={onDismissDayComplete} />;
+  }
+
   return (
-    <div className="stack">
-      {dayDoneNotice ? (
-        <div className="card active stack" role="status">
-          <p className="card-title">Day {dayDoneNotice} complete. Nice work.</p>
-          <p className="caption">
-            {dayDoneNotice < 14
-              ? "Day " + (dayDoneNotice + 1) + " is unlocked and ready whenever you are."
-              : "You finished the 14-day sprint. Your Day 1 vs Day 14 comparison is on the Progress tab."}
-          </p>
-        </div>
-      ) : null}
-      <DecodeTodayCard decode={state.decode ?? defaultDecode()} onOpen={onOpenDecode} onReplay={onReplayDecode} />
-      <p className="micro">Day {plan.day} · Phase {plan.phase}</p>
-      <h1 className="screen-title">{planTitle}</h1>
-      <p className="muted">{planTheme}</p>
-      <p className="caption">Today: about {state.preferredMode === "quick" ? 5 : 16} minutes, in {blocks.length} short parts.</p>
-      <div className="card spread">
-        <div>
-          <p className="micro">Never miss twice</p>
-          <p className="card-title">{streak} day{streak === 1 ? "" : "s"} showing up</p>
-          <p className="caption">{streakHint({ streakCount: state.streakCount, lastShowUpDate: state.lastShowUpDate, showUpDates: state.showUpDates })}</p>
-        </div>
+    <div className="stack today">
+      <div className="greeting">
+        <h1 className="screen-title greeting-hello">{greeting.hello}</h1>
+        <p className="muted">{greeting.line}</p>
       </div>
+
       {session ? (
-        <div className="card active stack">
-          <p className="card-title">
-            {session.running ? "Session in progress" : "Paused. Your place is saved."}
+        <div className="card active stack session-hero">
+          <p className="micro">
+            Day {session.day} · {session.mode === "quick" ? "Quick Mode" : "Full session"}
           </p>
+          <p className="card-title">{session.running ? "Session in progress" : "Paused. Your place is saved."}</p>
           <p className="caption">
             Pick up where you left off: Day {session.day}, part {blocksFor(session.day, session.mode).findIndex((block) => block.id === session.blockId) + 1} of {blocksFor(session.day, session.mode).length}.
           </p>
@@ -651,7 +772,26 @@ function TodayScreen({
             Continue
           </button>
         </div>
-      ) : null}
+      ) : (
+        <div className="card active stack session-hero">
+          <p className="micro">Today’s session · Day {plan.day} · Phase {plan.phase}</p>
+          <p className="hero-title">{planTitle}</p>
+          <p className="muted">{planTheme}</p>
+          <p className="caption">
+            About {state.preferredMode === "quick" ? 5 : 16} minutes, in {blocks.length} short parts
+            {done.size > 0 ? " · " + done.size + " of " + blocks.length + " done" : ""}.
+          </p>
+          {nextBlock ? (
+            <button className="btn primary" onClick={() => onStart(nextBlock)}>
+              {done.size > 0 ? "Continue: " : "Start: "}
+              {nextBlock.title}
+            </button>
+          ) : (
+            <p className="caption">Every part of today is done.</p>
+          )}
+        </div>
+      )}
+
       <div>
         <p className="caption">Short on time? Do the 5-minute version.</p>
         <div className="toggle" role="group" aria-label="Session length">
@@ -680,6 +820,15 @@ function TodayScreen({
           </button>
         ))}
       </div>
+
+      <DecodeTodayCard decode={state.decode ?? defaultDecode()} onOpen={onOpenDecode} onReplay={onReplayDecode} />
+      <div className="card spread">
+        <div>
+          <p className="micro">Never miss twice</p>
+          <p className="card-title">{streak} day{streak === 1 ? "" : "s"} showing up</p>
+          <p className="caption">{streakHint({ streakCount: state.streakCount, lastShowUpDate: state.lastShowUpDate, showUpDates: state.showUpDates })}</p>
+        </div>
+      </div>
       <div className="card stack">
         <p className="micro">Live micro-rep</p>
         <p>{plan.liveMicroRep}</p>
@@ -687,6 +836,46 @@ function TodayScreen({
           {state.liveMicroRepDone[String(plan.day)] ? "Checked off" : "Mark tried later today"}
         </button>
       </div>
+    </div>
+  );
+}
+
+/** Q2: calm day-complete moment. Orbit rings settle into one ring, one specific win, tomorrow's preview, one button. */
+function DayCompleteScreen({ state, moment, onDone }: { state: AppState; moment: DayCompleteMoment; onDone: () => void }) {
+  const day = moment.day;
+  const next = day < 14 ? getDay(day + 1) : null;
+  const mode = state.completedDays[String(day)]?.mode;
+  return (
+    <div className="stack day-complete" role="status">
+      <div className="orbit-done" aria-hidden="true">
+        <svg viewBox="0 0 120 120" width="120" height="120">
+          <ellipse className="orbit-a" cx="60" cy="60" rx="44" ry="26" transform="rotate(-28 60 60)" />
+          <ellipse className="orbit-b" cx="60" cy="60" rx="44" ry="26" transform="rotate(28 60 60)" />
+          <circle className="orbit-full" cx="60" cy="60" r="40" />
+          <path className="orbit-check" d="M44 61 l11 11 l22 -24" />
+        </svg>
+      </div>
+      <p className="micro accent center">Day {day} complete{mode === "quick" ? " · Quick Mode" : ""}</p>
+      <h1 className="screen-title center">Nice work showing up.</h1>
+      <div className="card active stack">
+        <p className="micro">One win from today</p>
+        <p className="card-title">{moment.win}</p>
+      </div>
+      <div className="card stack">
+        <p className="micro">{next ? "Up next" : "The sprint"}</p>
+        {next ? (
+          <>
+            <p className="card-title">Day {next.day}: {next.title}</p>
+            <p className="caption">{next.subtitle}</p>
+            <p className="caption">Unlocked and ready whenever you are.</p>
+          </>
+        ) : (
+          <p className="caption">You finished the 14-day sprint. Your Day 1 vs Day 14 comparison is on the Progress tab.</p>
+        )}
+      </div>
+      <button className="btn primary" onClick={onDone}>
+        Done for today
+      </button>
     </div>
   );
 }
@@ -733,6 +922,7 @@ function SessionScreen({
   state,
   block,
   blocks,
+  blockDoneFlash,
   onPause,
   onResume,
   onComplete,
@@ -750,6 +940,7 @@ function SessionScreen({
   state: AppState;
   block: Block;
   blocks: Block[];
+  blockDoneFlash: { part: number; total: number } | null;
   onPause: () => void;
   onResume: () => void;
   onComplete: () => void;
@@ -765,6 +956,7 @@ function SessionScreen({
   compareUrls: { day1?: string; day14?: string };
 }) {
   const session = state.session!;
+  const [showParts, setShowParts] = useState(false);
   const hidePrompt = block.promptReveal === "on_start" && !session.promptRevealed;
   const isRecordingBlock = Boolean(block.recording || block.kind === "lab");
   const blockIndex = blocks.findIndex((item) => item.id === block.id);
@@ -775,8 +967,16 @@ function SessionScreen({
   );
   const day14LockedReview = session.day === 14 && block.mode === "review" && !state.day14Recorded;
   const canCompare = session.day === 14 && state.day14Recorded;
+  const doneIds = new Set([...session.completedBlockIds, ...(state.completedBlockIdsByDay[String(session.day)] ?? [])]);
+  const remainingAfter = blocks.filter((item) => item.id !== block.id && !doneIds.has(item.id)).length;
+  // Q4 endowed start: on Day 1 the Decode warmup counts as the first filled segment once it's done or skipped.
+  const decode = state.decode ?? defaultDecode();
+  const endowed = session.day === 1 && (decode.status === "completed" || decode.status === "skipped");
+  const showEndowedSlot = session.day === 1;
+  const doneCount = blocks.filter((item) => doneIds.has(item.id)).length;
+  const completeLabel = blockDone ? "Next part" : remainingAfter === 0 ? "Mark complete & finish day" : "Mark complete & next";
   return (
-    <div className="stack">
+    <div className="stack session-screen">
       <button className="btn ghost" onClick={onLeave}>
         ← Back to Today (progress saved)
       </button>
@@ -784,24 +984,53 @@ function SessionScreen({
         Day {session.day} · {session.mode === "quick" ? "Quick Mode" : "Full session"}
       </p>
       <h1 className="screen-title">{block.title}</h1>
-      <div className="card active stack">
-        <p className="timer">{formatClock(session.remainingSeconds)}</p>
-        <p className="caption">
-          Part {blockIndex + 1} of {blocks.length} · {session.running ? "In progress" : "Paused. Your place is saved."}
+      <div className={`card active stack timer-card ${blockDoneFlash ? "flash" : ""}`}>
+        {blockDoneFlash ? (
+          <div className="block-done" role="status">
+            <span className="block-done-check" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="28" height="28">
+                <path d="M5 12.5 l4.5 4.5 L19 7.5" />
+              </svg>
+            </span>
+            <p className="card-title">
+              Part {blockDoneFlash.part} of {blockDoneFlash.total} done
+            </p>
+          </div>
+        ) : (
+          <>
+            <p className="timer">{formatClock(session.remainingSeconds)}</p>
+            <p className="caption">
+              Part {blockIndex + 1} of {blocks.length} · {session.running ? "In progress" : "Paused. Your place is saved."}
+            </p>
+          </>
+        )}
+        <div
+          className="decode-progress session-segments"
+          role="progressbar"
+          aria-label="Session progress"
+          aria-valuemin={0}
+          aria-valuemax={blocks.length}
+          aria-valuenow={doneCount}
+        >
+          {showEndowedSlot ? <span className={`endowed ${endowed ? "on" : ""}`} title="Decode Charisma warmup" /> : null}
+          {blocks.map((item, index) => (
+            <span key={item.id} className={`${doneIds.has(item.id) ? "on" : ""} ${index === blockIndex && !doneIds.has(item.id) ? "now" : ""}`} />
+          ))}
+        </div>
+        <p className="caption segment-note">
+          {showEndowedSlot && endowed ? "Decode warmup done · " : ""}
+          {doneCount} of {blocks.length} parts done
         </p>
         <div className="row">
           {session.running ? (
-            <button className="btn" onClick={onPause}>
+            <button className="btn" onClick={onPause} disabled={Boolean(blockDoneFlash)}>
               Pause
             </button>
           ) : (
-            <button className="btn primary" onClick={onResume}>
+            <button className="btn" onClick={onResume} disabled={Boolean(blockDoneFlash)}>
               Continue
             </button>
           )}
-          <button className="btn" onClick={onComplete}>
-            {blockDone ? "Next part" : "Mark complete"}
-          </button>
         </div>
         {hidePrompt ? (
           <button className="btn primary" onClick={onReveal}>
@@ -879,18 +1108,24 @@ function SessionScreen({
           )}
         </div>
       ) : null}
-      <div className="block-list">
-        {blocks.map((item, index) => (
-          <button key={item.id} className={`block-item ${session.completedBlockIds.includes(item.id) ? "done" : ""} ${item.id === block.id ? "current" : ""}`} onClick={() => onSelect(item)}>
-            {index + 1}. {item.title}
-          </button>
-        ))}
-      </div>
-      <div className="card stack">
-        <button className="btn primary" onClick={onComplete}>
-          {blockIndex === blocks.length - 1 ? "Mark complete & finish day" : "Mark complete & go to next part"}
+      <button className="btn ghost parts-toggle" aria-expanded={showParts} onClick={() => setShowParts((value) => !value)}>
+        {showParts ? "Hide parts" : "See all parts"} · {doneCount} of {blocks.length} done
+      </button>
+      {showParts ? (
+        <div className="block-list">
+          {blocks.map((item, index) => (
+            <button key={item.id} className={`block-item ${doneIds.has(item.id) ? "done" : ""} ${item.id === block.id ? "current" : ""}`} onClick={() => onSelect(item)}>
+              {index + 1}. {item.title}
+              {doneIds.has(item.id) ? " · Complete" : ""}
+            </button>
+          ))}
+        </div>
+      ) : null}
+      <p className="caption">Recording is optional. You can always mark this part complete or skip ahead.</p>
+      <div className="session-actions">
+        <button className="btn primary" onClick={onComplete} disabled={Boolean(blockDoneFlash)}>
+          {blockDoneFlash ? "Saved" : completeLabel}
         </button>
-        <p className="caption">Recording is optional. You can always mark this part complete or skip ahead.</p>
       </div>
     </div>
   );
@@ -923,7 +1158,31 @@ function recoverStalledSession(state: AppState): AppState {
   }
   if (!done.has(session.blockId) || session.remainingSeconds > 0) return state;
   const nextBlock = planBlocks.find((block) => !done.has(block.id));
-  if (!nextBlock) return { ...state, session: null };
+  if (!nextBlock) {
+    const day = session.day;
+    const finished: AppState = {
+      ...state,
+      completedDays: {
+        ...state.completedDays,
+        [String(day)]: state.completedDays[String(day)] ?? {
+          mode: session.mode,
+          completedAt: new Date().toISOString(),
+          blocks: planBlocks.map((block) => block.id),
+          quickComplete: session.mode === "quick",
+        },
+      },
+      quickModeCompletedDays:
+        session.mode === "quick" && !state.quickModeCompletedDays.includes(day)
+          ? [...state.quickModeCompletedDays, day]
+          : state.quickModeCompletedDays,
+      unlockedDay: Math.max(state.unlockedDay, Math.min(14, day + 1)),
+      currentDay: day < 14 ? Math.max(state.currentDay, day + 1) : 14,
+      session: null,
+    };
+    if (state.completedDays[String(day)]) return finished;
+    const date = localDateKey();
+    return { ...finished, dayComplete: { day, date, win: specificWin(finished, day, date), dismissed: false } };
+  }
   return {
     ...state,
     currentDay: session.day,
@@ -1101,6 +1360,7 @@ function ProgressScreen({
         <p className="card-title">{streak} day streak</p>
         <p className="caption">{streakHint({ streakCount: state.streakCount, lastShowUpDate: state.lastShowUpDate, showUpDates: state.showUpDates })}</p>
       </div>
+      <ShowUpRhythm state={state} />
       <div className="card">
         <p>Days complete: {completed} / 14</p>
         <p>Blocks complete: {blocks}</p>
@@ -1142,6 +1402,43 @@ function ProgressScreen({
           </div>
         ))}
       </div>
+    </div>
+  );
+}
+
+/**
+ * Show-Up Rhythm: one dot per sprint day (14). A dot fills on each day you practiced, in order.
+ * Days not practiced yet stay neutral — never red, no missed-day markers.
+ */
+function ShowUpRhythm({ state }: { state: AppState }) {
+  const practiced = new Set(state.showUpDates);
+  for (const completion of Object.values(state.completedDays)) {
+    const d = new Date(completion.completedAt);
+    if (!Number.isNaN(d.getTime())) practiced.add(localDateKey(d));
+  }
+  const filled = Math.min(14, practiced.size);
+  const today = localDateKey();
+  const showedToday = practiced.has(today);
+  return (
+    <div className="card stack rhythm">
+      <div className="spread">
+        <p className="card-title">Show-up rhythm</p>
+        <span className="caption">{filled} of 14 days</span>
+      </div>
+      <div className="rhythm-dots" role="img" aria-label={filled + " of 14 practice days shown up"}>
+        {Array.from({ length: 14 }, (_, index) => (
+          <span key={index} className={`rhythm-dot ${index < filled ? "on" : ""} ${index === filled && !showedToday ? "next" : ""}`}>
+            <span className="rhythm-num">{index + 1}</span>
+          </span>
+        ))}
+      </div>
+      <p className="caption">
+        {filled === 0
+          ? "Each day you practice fills a dot. Quick Mode counts."
+          : showedToday
+            ? "You showed up today. Rest days stay neutral — no catching up required."
+            : "Each day you practice fills the next dot. Rest days stay neutral."}
+      </p>
     </div>
   );
 }

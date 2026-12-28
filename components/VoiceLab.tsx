@@ -2,7 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import { estimateWpm, countFillers } from "@/lib/coach";
-import { pitchLabel, rms, volumePercent, yinPitchHz } from "@/lib/audio-analysis";
+import { rms, volumePercent, yinPitchHz } from "@/lib/audio-analysis";
+import { melodyCue, pauseCue, takeRead, volumeCue } from "@/lib/voice-read";
 import { uid } from "@/lib/dates";
 import { saveTake } from "@/lib/idb";
 import { getSpeechRecognition, speechSupported } from "@/lib/speech";
@@ -238,21 +239,22 @@ export function VoiceLab({ day, label = "Voice take", onSaved }: Props) {
       <div className="card stack">
         <div className="spread">
           <span className="caption">Volume</span>
-          <span className="caption">{volume}%</span>
+          <span className="caption voice-cue">{volumeCue(volume, recording || permission === "granted")}</span>
         </div>
-        <div className="meter" aria-label="Live volume">
+        <div className="meter zone" aria-label="Live volume">
           <span style={{ width: `${volume}%` }} />
+          <i className="zone-start" style={{ left: "8%" }} />
+          <i className="zone-end" style={{ left: "70%" }} />
         </div>
+        <p className="caption zone-label">Target zone: between the two marks, clear but not loud.</p>
         <div className="spread">
-          <span className="caption">Pitch variety</span>
-          <span className="caption">
-            {pitch ? `${Math.round(pitch)} Hz · ${pitchLabel(pitchRange)}` : pitchLabel(pitchRange)}
-          </span>
+          <span className="caption">Melody</span>
+          <span className="caption voice-cue">{melodyCue(pitchRange)}</span>
         </div>
         <div className="meter" aria-label="Pitch variation">
           <span style={{ width: `${Math.min(100, (pitchRange ?? 0) * 1.4)}%` }} />
         </div>
-        <p className="caption">Silent pauses over 1s: {pauses}</p>
+        <p className="caption">{pauseCue(pauses)}</p>
       </div>
       <div className="row">
         {!recording ? (
@@ -275,11 +277,25 @@ export function VoiceLab({ day, label = "Voice take", onSaved }: Props) {
       ) : null}
       {metrics ? (
         <div className="card stack">
-          <p className="card-title">Take metrics</p>
-          <p className="caption">
-            {metrics.durationSec}s · {metrics.pauseCount} pauses · volume range {metrics.volumeRange.toFixed(3)}
-            {metrics.wpm ? ` · ${metrics.wpm} WPM` : ""} · {metrics.fillerCount} fillers
-          </p>
+          <p className="card-title">How that take landed</p>
+          <dl className="voice-read">
+            {takeRead(metrics).map((item) => (
+              <div key={item.label} className="voice-read-row">
+                <dt className="caption">{item.label}</dt>
+                <dd>
+                  <span>{item.value}</span>
+                  {item.hint ? <span className="caption voice-hint">{item.hint}</span> : null}
+                </dd>
+              </div>
+            ))}
+          </dl>
+          <details className="voice-details">
+            <summary className="caption">Show raw numbers</summary>
+            <p className="caption">
+              {metrics.durationSec}s · {metrics.pauseCount} pauses · volume range {metrics.volumeRange.toFixed(3)}
+              {metrics.wpm ? ` · ${metrics.wpm} WPM` : ""} · {metrics.fillerCount} fillers
+            </p>
+          </details>
         </div>
       ) : null}
     </div>

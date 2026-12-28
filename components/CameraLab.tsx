@@ -51,7 +51,7 @@ export function CameraLab({
       setPermission("granted");
     } catch {
       setPermission("denied");
-      setError("The camera checks eye contact on your device. Nothing is uploaded. You can still practice with the prompt.");
+      setError("Use the ring as your eye-line guide. Nothing is uploaded. You can still practice with the prompt.");
     }
   }
 
@@ -135,7 +135,7 @@ export function CameraLab({
   return (
     <div className="stack">
       <p className="privacy">100% Private — Stays on Your Device</p>
-      <p className="caption">The camera checks eye contact on your device. Nothing is uploaded.</p>
+      <p className="caption">Use the ring as your eye-line guide. Nothing is uploaded.</p>
       {promptHidden ? (
         <div className="card">
           <p className="card-title">Prompt hidden until you start</p>

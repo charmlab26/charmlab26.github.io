@@ -148,6 +148,19 @@ export type AppState = {
   lastTranscript: string;
   day14Recorded: boolean;
   decode: DecodeState;
+  /**
+   * Optional (added in Phase 1). The calm day-complete moment, saved so a reload keeps it
+   * for the rest of that calendar day. Older saves simply don't have it.
+   */
+  dayComplete?: DayCompleteMoment | null;
+};
+
+export type DayCompleteMoment = {
+  day: number;
+  /** Local date key (YYYY-MM-DD) when the day was finished. */
+  date: string;
+  win: string;
+  dismissed: boolean;
 };
 
 export type DecodeStatus = "not_started" | "in_progress" | "paused" | "completed" | "skipped";
