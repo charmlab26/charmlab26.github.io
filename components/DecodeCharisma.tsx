@@ -9,19 +9,29 @@ import {
   GOAL_OPTIONS,
   decodeScore,
 } from "@/lib/decode";
-import type { DecodeFriction, DecodeGoal, DecodeState } from "@/lib/types";
+import {
+  DECODE_DECKS,
+  deckStats,
+  getDecodeDeck,
+  getDecodePersonalization,
+  overallDecodeStats,
+} from "@/lib/decode-library";
+import type { DecodeFriction, DecodeGoal, DecodeLibraryState, DecodeState } from "@/lib/types";
 
 type Props = {
   decode: DecodeState;
+  library?: DecodeLibraryState;
   onChange: (patch: Partial<DecodeState>) => void;
   onPause: () => void;
   onSkip: () => void;
   onFinish: (friction: DecodeFriction, goal: DecodeGoal) => void;
   onStartBaseline: () => void;
+  onOpenHub?: () => void;
+  onOpenDeck?: (deckId: string) => void;
   baselineDone: boolean;
 };
 
-export function DecodeCharisma({ decode, onChange, onPause, onSkip, onFinish, onStartBaseline, baselineDone }: Props) {
+export function DecodeCharisma({ decode, library, onChange, onPause, onSkip, onFinish, onStartBaseline, onOpenHub, onOpenDeck, baselineDone }: Props) {
   const step = decode.step;
   const progressStep = Math.min(step, DECODE_STEPS);
 
@@ -64,7 +74,16 @@ export function DecodeCharisma({ decode, onChange, onPause, onSkip, onFinish, on
         <SelfDecodeStep decode={decode} onChange={onChange} onBack={() => goTo(5)} onFinish={onFinish} />
       ) : null}
       {step >= 7 ? (
-        <DecodeCardView decode={decode} onStartBaseline={onStartBaseline} baselineDone={baselineDone} onReplay={() => goTo(1)} />
+        <DecodeCardView
+          decode={decode}
+          library={library}
+          onStartBaseline={onStartBaseline}
+          baselineDone={baselineDone}
+          onOpenHub={onOpenHub}
+          onOpenDeck={onOpenDeck}
+          onRetake={() => goTo(6)}
+          onReplay={() => goTo(1)}
+        />
       ) : null}
     </div>
   );
@@ -268,7 +287,7 @@ function SelfDecodeStep({
             }
           }}
         >
-          {decode.friction && decode.goal ? "Show my Decode Card →" : "Pick one from each"}
+          {decode.friction && decode.goal ? (decode.card ? "Update my Decode Card →" : "Show my Decode Card →") : "Pick one from each"}
         </button>
       </div>
     </>
@@ -277,40 +296,144 @@ function SelfDecodeStep({
 
 export function DecodeCardView({
   decode,
+  library,
   onStartBaseline,
   baselineDone,
+  onOpenHub,
+  onOpenDeck,
+  onRetake,
   onReplay,
   compact = false,
 }: {
   decode: DecodeState;
+  library?: DecodeLibraryState;
   onStartBaseline?: () => void;
   baselineDone?: boolean;
+  onOpenHub?: () => void;
+  onOpenDeck?: (deckId: string) => void;
+  onRetake?: () => void;
   onReplay?: () => void;
   compact?: boolean;
 }) {
   const card = decode.card;
   if (!card) return null;
   const score = decodeScore(decode.answers);
+  const personalization = getDecodePersonalization(card);
+  const recDecks = personalization.recommendedDeckIds
+    .map((id) => getDecodeDeck(id))
+    .filter((d): d is NonNullable<typeof d> => Boolean(d));
+  const playedDecks = library
+    ? DECODE_DECKS.map((d) => deckStats(library, d.id)).filter((s) => s.attempts > 0)
+    : [];
+  const overall = library ? overallDecodeStats(library) : null;
+
   return (
     <div className="card active stack decode-card">
-      <p className="micro">Your Personal Charisma Decode</p>
+      <div className="spread">
+        <p className="micro accent">Your Personal Charisma Decode</p>
+        {overall && overall.accuracyPct !== null ? (
+          <span className="credit-badge">{overall.accuracyPct}% accuracy</span>
+        ) : null}
+      </div>
       <p className="card-title">{card.lever}</p>
       <p>{card.focus}</p>
-      <p className="caption">{card.goalLine}</p>
       <div className="decode-meta">
         <span className="chip">Friction: {card.frictionLabel}</span>
         <span className="chip">Goal: {card.goalLabel}</span>
       </div>
-      {!compact ? <p className="caption">You spotted {score} of {CHOICE_STEPS.length} charisma signals. {card.days}</p> : <p className="caption">{card.days}</p>}
-      {onStartBaseline ? (
-        <div className="decode-actions"><button className="btn primary" onClick={onStartBaseline}>
-          {baselineDone ? "Continue your sprint →" : "Start Day 1 Baseline →"}
-        </button></div>
+
+      <div className="decode-explain stack">
+        <p className="caption">
+          <strong>What this means:</strong> {personalization.whatItMeans}
+        </p>
+        <p className="caption">
+          <strong>What to practice:</strong> {personalization.whatToPractice}
+        </p>
+        <p className="caption">
+          <strong>Highlighted sprint days:</strong> Days {personalization.matchingDays.join(", ")} on your 14-Day Map.
+        </p>
+      </div>
+
+      {recDecks.length > 0 ? (
+        <div className="stack">
+          <p className="micro">Recommended decks</p>
+          <div className="decode-meta">
+            {recDecks.map((deck) =>
+              onOpenDeck ? (
+                <button
+                  key={deck.id}
+                  className="chip chip-btn"
+                  onClick={() => onOpenDeck(deck.id)}
+                >
+                  {deck.title} →
+                </button>
+              ) : (
+                <span key={deck.id} className="chip">
+                  {deck.title}
+                </span>
+              ),
+            )}
+          </div>
+        </div>
       ) : null}
-      {onReplay ? (
-        <button className="btn ghost" onClick={onReplay}>
-          Replay Decode Charisma
-        </button>
+
+      {library ? (
+        <div className="stack">
+          <p className="micro">Per-deck accuracy</p>
+          {playedDecks.length > 0 ? (
+            <div className="accuracy-list">
+              {playedDecks.map((s) => (
+                <div key={s.deckId} className="accuracy-row">
+                  <div className="spread">
+                    <span className="caption">{s.shortTitle}</span>
+                    <span className="caption">
+                      {s.accuracyPct}% ({s.correct}/{s.attempts})
+                    </span>
+                  </div>
+                  <div className="deck-bar" aria-hidden="true">
+                    <span style={{ width: `${s.accuracyPct ?? 0}%` }} />
+                  </div>
+                </div>
+              ))}
+            </div>
+          ) : (
+            <p className="caption">Play Daily Decode or any deck to track accuracy by skill.</p>
+          )}
+        </div>
+      ) : null}
+
+      {!compact ? (
+        <p className="caption">
+          Warmup score: {score} of {CHOICE_STEPS.length} signals. {card.goalLine}
+        </p>
+      ) : null}
+
+      {onStartBaseline ? (
+        <div className="decode-actions">
+          <button className="btn primary" onClick={onStartBaseline}>
+            {baselineDone ? "Continue your sprint →" : "Start Day 1 Baseline →"}
+          </button>
+        </div>
+      ) : null}
+
+      {onOpenHub || onRetake || onReplay ? (
+        <div className="row decode-card-footer">
+          {onOpenHub ? (
+            <button className="btn primary grow" onClick={onOpenHub}>
+              Open Decode Hub
+            </button>
+          ) : null}
+          {onRetake ? (
+            <button className="btn" onClick={onRetake}>
+              Retake card
+            </button>
+          ) : null}
+          {onReplay && !onRetake ? (
+            <button className="btn ghost" onClick={onReplay}>
+              Replay warmup
+            </button>
+          ) : null}
+        </div>
       ) : null}
     </div>
   );

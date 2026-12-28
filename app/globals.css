@@ -757,3 +757,108 @@ button:active:not(:disabled) { transform: scale(0.98); }
 .credit-link:hover {
   text-decoration: underline;
 }
+
+/* Decode Library, Daily Decode & Personalization */
+.daily-decode-actions { gap: 8px; }
+.decode-hub-link { font-size: 14px; justify-content: center; }
+.decode-hub { padding-bottom: 24px; }
+.decode-explain {
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--surface-raised);
+  border: 1px solid var(--border);
+  gap: 6px;
+}
+.chip-btn {
+  cursor: pointer;
+  border: 1px solid var(--accent-primary);
+  color: var(--accent-primary);
+  background: transparent;
+  transition: background-color 160ms ease, transform 120ms ease;
+}
+.chip-btn:hover { background: var(--glow); }
+.decode-card-footer { flex-wrap: wrap; gap: 8px; }
+.deck-head { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.deck-badges { flex-wrap: wrap; align-items: center; gap: 6px; }
+.decode-rec-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--accent-on-primary);
+  background: var(--accent-primary);
+  white-space: nowrap;
+}
+.deck-card.recommended { border-color: var(--accent-primary); }
+.deck-bar {
+  width: 100%;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--surface-raised);
+  overflow: hidden;
+}
+.deck-bar > span {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--accent-primary);
+  transition: width 180ms ease;
+}
+.deck-btn { min-height: 38px; padding: 6px 14px; font-size: 14px; }
+.accuracy-list { display: flex; flex-direction: column; gap: 8px; }
+.accuracy-row { display: flex; flex-direction: column; gap: 4px; }
+.decode-option.picked {
+  border-color: var(--accent-primary);
+  box-shadow: 0 0 0 1px var(--accent-primary);
+}
+.rank-pill {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 28px;
+  height: 24px;
+  padding: 0 7px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  background: var(--accent-primary);
+  color: var(--accent-on-primary);
+}
+.rank-breakdown { gap: 6px; }
+.map-day.decode-match { border-color: var(--accent-primary); }
+
+@media (prefers-reduced-motion: reduce) {
+  .deck-bar > span,
+  .chip-btn { transition: none; }
+}
+
+/* Decode cartoon art & "Picture this" mental-picture framing */
+.deck-art-wrap,
+.scene-art-wrap {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: var(--bg);
+}
+.deck-art,
+.scene-art {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.picture-this {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.48;
+  color: var(--text-primary);
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--surface-raised);
+  border-left: 3px solid var(--accent-primary);
+}

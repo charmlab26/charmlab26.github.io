@@ -5,6 +5,7 @@ import { CameraLab } from "@/components/CameraLab";
 import { CreditsModal } from "@/components/CreditsModal";
 import { DatingPackCompleteScreen, DatingPackHub, DatingPackMapSection, DatingPackSessionScreen, DatingPackTodayCard } from "@/components/DatingPack";
 import { DecodeCardView, DecodeCharisma } from "@/components/DecodeCharisma";
+import { DailyDecodeTodayCard, DecodeHubScreen, DecodeRunScreen } from "@/components/DecodeHub";
 import { CoachPanel } from "@/components/CoachPanel";
 import { VoiceLab } from "@/components/VoiceLab";
 import { GCI_ITEMS, RATED_METRICS, blocksFor, getDay, CURRICULUM } from "@/lib/curriculum";
@@ -21,11 +22,22 @@ import {
 } from "@/lib/storage";
 import { streakHint, visibleStreak } from "@/lib/streak";
 import { buildDecodeCard, defaultDecode } from "@/lib/decode";
+import {
+  createDeckRun,
+  defaultDecodeLibrary,
+  ensureDailyDecode,
+  evaluateScenarioAnswer,
+  getDecodePersonalization,
+  getDecodeScenario,
+  overallDecodeStats,
+  recordScenarioAttempt,
+  refreshDailyIfUnstarted,
+} from "@/lib/decode-library";
 import { createPackSession, defaultDatingPack, packBlocksDone, packBlocksFor, packWin } from "@/lib/dating-pack";
 import { haptic, hapticComplete, hapticDayDone } from "@/lib/feedback";
 import { specificWin } from "@/lib/wins";
 import { daysBetween } from "@/lib/dates";
-import type { AppState, Block, DatingPackState, DayCompleteMoment, DecodeFriction, DecodeGoal, DecodeState, PackBlock, PackSessionCompleteMoment, Scorecard, SessionMode, TabId, TakeMeta, ThemePreference, VoiceMetrics } from "@/lib/types";
+import type { AppState, Block, DatingPackState, DayCompleteMoment, DecodeFriction, DecodeGoal, DecodeLibraryState, DecodeState, PackBlock, PackSessionCompleteMoment, Scorecard, SessionMode, TabId, TakeMeta, ThemePreference, VoiceMetrics } from "@/lib/types";
 
 const TABS: { id: TabId; label: string }[] = [
   { id: "today", label: "Today" },
@@ -70,12 +82,16 @@ export function CharmApp() {
       loaded.takes.length > 0 ||
       loaded.currentDay > 1;
     const pack = loaded.datingPack ?? defaultDatingPack();
+    const decodeLib = loaded.decodeLibrary ?? defaultDecodeLibrary();
     const packActive = pack.open && Boolean(pack.activeSession);
     if (packActive) {
       setPackInSession(true);
       if (pack.activeSession?.running) {
         setState({ ...loaded, datingPack: { ...pack, activeSession: { ...pack.activeSession, running: false } } });
       }
+    } else if (decodeLib.open) {
+      // Reload while Decode Hub or a Decode deck/daily run was open: stay there.
+      setTab("today");
     } else if (decode.open) {
       // Reload while the warmup was showing: return to the same step.
       setDecodeOpen(true);
@@ -84,7 +100,7 @@ export function CharmApp() {
       setDecodeOpen(true);
       setState({ ...loaded, decode: { ...decode, open: true, status: "in_progress" } });
     }
-    if (loaded.session && !pack.open) {
+    if (loaded.session && !pack.open && !decodeLib.open) {
       setInSession(true);
       if (loaded.session.running) {
         setState({ ...loaded, session: { ...loaded.session, running: false } });
@@ -529,15 +545,239 @@ export function CharmApp() {
   }
 
   function finishDecode(friction: DecodeFriction, goal: DecodeGoal) {
-    changeDecode({
-      friction,
-      goal,
-      card: buildDecodeCard(friction, goal),
-      status: "completed",
-      step: 7,
-      open: true,
-      completedAt: new Date().toISOString(),
+    const newCard = buildDecodeCard(friction, goal);
+    update((prev) => {
+      const prevDecode = prev.decode ?? defaultDecode();
+      const prevLib = prev.decodeLibrary ?? defaultDecodeLibrary();
+      return {
+        ...prev,
+        decode: {
+          ...prevDecode,
+          friction,
+          goal,
+          card: newCard,
+          status: "completed",
+          step: 7,
+          open: true,
+          completedAt: new Date().toISOString(),
+        },
+        decodeLibrary: refreshDailyIfUnstarted(prevLib, newCard),
+      };
     });
+  }
+
+  function retakeDecodeCard() {
+    if (state.session?.running) pauseSession();
+    const decode = state.decode ?? defaultDecode();
+    update((prev) => ({
+      ...prev,
+      decode: {
+        ...(prev.decode ?? defaultDecode()),
+        open: true,
+        step: 6,
+        friction: decode.card?.friction ?? decode.friction,
+        goal: decode.card?.goal ?? decode.goal,
+        status: decode.status === "completed" ? "completed" : "in_progress",
+      },
+      decodeLibrary: { ...(prev.decodeLibrary ?? defaultDecodeLibrary()), open: false, activeRun: null },
+      datingPack: { ...(prev.datingPack ?? defaultDatingPack()), open: false },
+    }));
+    setDecodeOpen(true);
+    setTab("today");
+    setInSession(false);
+    setPackInSession(false);
+    scrollAppToTop();
+  }
+
+  function updateDecodeLib(
+    patch: Partial<DecodeLibraryState> | ((prev: DecodeLibraryState) => DecodeLibraryState),
+  ) {
+    update((prev) => {
+      const current = prev.decodeLibrary ?? defaultDecodeLibrary();
+      const next = typeof patch === "function" ? patch(current) : { ...current, ...patch };
+      return { ...prev, decodeLibrary: next };
+    });
+  }
+
+  function openDecodeHub(returnTab: "today" | "progress" = "today") {
+    if (state.session?.running) pauseSession();
+    if (state.datingPack?.activeSession?.running) pausePackSession();
+    update((prev) => ({
+      ...prev,
+      decode: { ...(prev.decode ?? defaultDecode()), open: false },
+      datingPack: { ...(prev.datingPack ?? defaultDatingPack()), open: false },
+      decodeLibrary: {
+        ...(prev.decodeLibrary ?? defaultDecodeLibrary()),
+        open: true,
+        returnTab,
+        activeRun: null,
+      },
+    }));
+    setDecodeOpen(false);
+    setInSession(false);
+    setPackInSession(false);
+    setTab("today");
+    scrollAppToTop();
+  }
+
+  function closeDecodeHub() {
+    const returnTab = state.decodeLibrary?.returnTab ?? "today";
+    updateDecodeLib({ open: false, activeRun: null });
+    setTab(returnTab);
+    scrollAppToTop();
+  }
+
+  function startDailyDecode(returnTab: "today" | "progress" = "today") {
+    if (state.session?.running) pauseSession();
+    if (state.datingPack?.activeSession?.running) pausePackSession();
+    update((prev) => {
+      const lib = prev.decodeLibrary ?? defaultDecodeLibrary();
+      const card = prev.decode?.card ?? null;
+      const daily = ensureDailyDecode(lib, card);
+      // Resume at first unanswered scenario if paused
+      const firstUnanswered = daily.scenarioIds.findIndex((id) => !daily.answers[id]);
+      const resumeIndex = daily.completed
+        ? daily.scenarioIds.length
+        : firstUnanswered >= 0
+        ? firstUnanswered
+        : daily.index;
+      const activeRun = { ...daily, index: resumeIndex };
+      return {
+        ...prev,
+        decode: { ...(prev.decode ?? defaultDecode()), open: false },
+        datingPack: { ...(prev.datingPack ?? defaultDatingPack()), open: false },
+        decodeLibrary: {
+          ...lib,
+          open: true,
+          returnTab: lib.open ? lib.returnTab : returnTab,
+          daily: activeRun,
+          activeRun,
+        },
+      };
+    });
+    setDecodeOpen(false);
+    setInSession(false);
+    setPackInSession(false);
+    setTab("today");
+    scrollAppToTop();
+  }
+
+  function startDeckRun(deckId: string, restart = false) {
+    if (state.session?.running) pauseSession();
+    if (state.datingPack?.activeSession?.running) pausePackSession();
+    update((prev) => {
+      const lib = prev.decodeLibrary ?? defaultDecodeLibrary();
+      const existing = !restart ? lib.deckRuns[deckId] : undefined;
+      let run = existing && !existing.completed ? existing : createDeckRun(deckId);
+      const firstUnanswered = run.scenarioIds.findIndex((id) => !run.answers[id]);
+      if (firstUnanswered >= 0) run = { ...run, index: firstUnanswered };
+      return {
+        ...prev,
+        decode: { ...(prev.decode ?? defaultDecode()), open: false },
+        datingPack: { ...(prev.datingPack ?? defaultDatingPack()), open: false },
+        decodeLibrary: {
+          ...lib,
+          open: true,
+          activeRun: run,
+          deckRuns: { ...lib.deckRuns, [deckId]: run },
+        },
+      };
+    });
+    setDecodeOpen(false);
+    setInSession(false);
+    setPackInSession(false);
+    setTab("today");
+    scrollAppToTop();
+  }
+
+  function answerLibraryScenario(scenarioId: string, answer: string) {
+    const scenario = getDecodeScenario(scenarioId);
+    if (!scenario) return;
+    const isCorrect = evaluateScenarioAnswer(scenario, answer);
+    if (isCorrect) hapticComplete();
+    else haptic(8);
+    update((prev) => {
+      const lib = prev.decodeLibrary ?? defaultDecodeLibrary();
+      const active = lib.activeRun;
+      if (!active || active.answers[scenarioId]) return prev;
+      const nextRun = {
+        ...active,
+        answers: { ...active.answers, [scenarioId]: answer },
+        results: { ...active.results, [scenarioId]: isCorrect },
+      };
+      const nextHistory = recordScenarioAttempt(lib.history, scenarioId, isCorrect);
+      const nextDaily = nextRun.kind === "daily" ? nextRun : lib.daily;
+      const nextDeckRuns =
+        nextRun.kind === "deck" && nextRun.deckId
+          ? { ...lib.deckRuns, [nextRun.deckId]: nextRun }
+          : lib.deckRuns;
+      return {
+        ...prev,
+        decodeLibrary: {
+          ...lib,
+          activeRun: nextRun,
+          daily: nextDaily,
+          deckRuns: nextDeckRuns,
+          history: nextHistory,
+        },
+      };
+    });
+  }
+
+  function advanceLibraryRun() {
+    update((prev) => {
+      const lib = prev.decodeLibrary ?? defaultDecodeLibrary();
+      const active = lib.activeRun;
+      if (!active) return prev;
+      const isLast = active.index >= active.scenarioIds.length - 1;
+      const nextRun = isLast
+        ? { ...active, index: active.scenarioIds.length, completed: true }
+        : { ...active, index: active.index + 1 };
+      const today = localDateKey();
+      const nextDailyDates =
+        isLast && nextRun.kind === "daily" && !lib.dailyCompletedDates.includes(today)
+          ? [...lib.dailyCompletedDates, today]
+          : lib.dailyCompletedDates;
+      const nextLib: DecodeLibraryState = {
+        ...lib,
+        activeRun: nextRun,
+        daily: nextRun.kind === "daily" ? nextRun : lib.daily,
+        deckRuns:
+          nextRun.kind === "deck" && nextRun.deckId
+            ? { ...lib.deckRuns, [nextRun.deckId]: nextRun }
+            : lib.deckRuns,
+        dailyCompletedDates: nextDailyDates,
+      };
+      const baseNext = { ...prev, decodeLibrary: nextLib };
+      if (isLast) {
+        hapticDayDone();
+        return markShowUp(baseNext);
+      }
+      return baseNext;
+    });
+  }
+
+  function pauseLibraryRun() {
+    const active = state.decodeLibrary?.activeRun;
+    if (active?.kind === "daily") {
+      // If opened from Today, return directly to Today; if from Hub, return to Hub
+      updateDecodeLib({ open: false, activeRun: null });
+      setTab(state.decodeLibrary?.returnTab ?? "today");
+    } else {
+      updateDecodeLib({ activeRun: null });
+    }
+    scrollAppToTop();
+  }
+
+  function finishExitLibraryRun() {
+    const active = state.decodeLibrary?.activeRun;
+    if (active?.kind === "daily") {
+      updateDecodeLib({ open: false, activeRun: null });
+      setTab("today");
+    } else {
+      updateDecodeLib({ activeRun: null });
+    }
+    scrollAppToTop();
   }
 
   function startBaselineFromDecode() {
@@ -793,6 +1033,7 @@ export function CharmApp() {
   const packCompleteMoment = visiblePackComplete(packState);
 
   const decodeState = state.decode ?? defaultDecode();
+  const decodeLibState = state.decodeLibrary ?? defaultDecodeLibrary();
   const day1BaselineDone = Boolean(state.completedDays["1"]);
 
   if (!ready) {
@@ -826,13 +1067,42 @@ export function CharmApp() {
           {tab === "today" && decodeOpen ? (
             <DecodeCharisma
               decode={decodeState}
+              library={decodeLibState}
               onChange={changeDecode}
               onPause={pauseDecode}
               onSkip={skipDecode}
               onFinish={finishDecode}
               onStartBaseline={startBaselineFromDecode}
+              onOpenHub={() => openDecodeHub("today")}
+              onOpenDeck={(deckId) => startDeckRun(deckId, false)}
               baselineDone={day1BaselineDone || state.currentDay > 1}
             />
+          ) : null}
+          {tab === "today" && decodeLibState.open && !decodeOpen && !packState.open ? (
+            decodeLibState.activeRun ? (
+              <DecodeRunScreen
+                run={decodeLibState.activeRun}
+                library={decodeLibState}
+                onPause={pauseLibraryRun}
+                onAnswer={answerLibraryScenario}
+                onNext={advanceLibraryRun}
+                onFinishExit={finishExitLibraryRun}
+              />
+            ) : (
+              <DecodeHubScreen
+                decode={decodeState}
+                library={decodeLibState}
+                onBack={closeDecodeHub}
+                onStartDaily={() => startDailyDecode(decodeLibState.returnTab)}
+                onStartDeck={startDeckRun}
+                onRetakeCard={retakeDecodeCard}
+                onOpenWarmup={() => {
+                  updateDecodeLib({ open: false, activeRun: null });
+                  openDecode(false);
+                }}
+                onOpenCredits={() => setCreditsOpen(true)}
+              />
+            )
           ) : null}
           {tab === "today" && packState.open && !decodeOpen ? (
             packCompleteMoment ? (
@@ -917,7 +1187,7 @@ export function CharmApp() {
               />
             )
           ) : null}
-          {tab === "today" && !inSession && !decodeOpen && !packState.open ? (
+          {tab === "today" && !inSession && !decodeOpen && !packState.open && !decodeLibState.open ? (
             <TodayScreen
               onDismissDayComplete={dismissDayComplete}
               state={state}
@@ -930,6 +1200,10 @@ export function CharmApp() {
               onResume={resumeSession}
               onOpenDecode={() => openDecode(false)}
               onReplayDecode={() => openDecode(true)}
+              onRetakeDecode={retakeDecodeCard}
+              onOpenDecodeHub={() => openDecodeHub("today")}
+              onStartDailyDecode={() => startDailyDecode("today")}
+              onOpenDecodeDeck={(deckId) => startDeckRun(deckId, false)}
               onOpenDatingPack={openPackHub}
               onResumeDatingPack={resumePackSession}
               onCheckLive={() =>
@@ -939,7 +1213,7 @@ export function CharmApp() {
               }
             />
           ) : null}
-          {tab === "today" && inSession && !decodeOpen && !packState.open && session && activeBlock ? (
+          {tab === "today" && inSession && !decodeOpen && !packState.open && !decodeLibState.open && session && activeBlock ? (
             <SessionScreen
               state={state}
               block={activeBlock}
@@ -1017,7 +1291,16 @@ export function CharmApp() {
             />
           ) : null}
           {tab === "progress" ? (
-            <ProgressScreen state={state} streak={streak} compareUrls={compareUrls} onOpenDecode={() => openDecode(decodeState.status === "completed")} onOpenCredits={() => setCreditsOpen(true)} />
+            <ProgressScreen
+              state={state}
+              streak={streak}
+              compareUrls={compareUrls}
+              onOpenDecode={() => openDecode(decodeState.status === "completed")}
+              onRetakeDecode={retakeDecodeCard}
+              onOpenDecodeHub={() => openDecodeHub("progress")}
+              onOpenDecodeDeck={(deckId) => startDeckRun(deckId, false)}
+              onOpenCredits={() => setCreditsOpen(true)}
+            />
           ) : null}
         </main>
         <nav className="bottom-nav" aria-label="Primary">
@@ -1036,6 +1319,9 @@ export function CharmApp() {
                 setPackInSession(false);
                 if (item.id === "today" && packState.open) {
                   updatePack({ open: false });
+                }
+                if (decodeLibState.open) {
+                  updateDecodeLib({ open: false, activeRun: null });
                 }
                 if (item.id !== "today" && decodeOpen) {
                   setDecodeOpen(false);
@@ -1153,6 +1439,10 @@ function TodayScreen({
   onCheckLive,
   onOpenDecode,
   onReplayDecode,
+  onRetakeDecode,
+  onOpenDecodeHub,
+  onStartDailyDecode,
+  onOpenDecodeDeck,
   onOpenDatingPack,
   onResumeDatingPack,
   onDismissDayComplete,
@@ -1168,6 +1458,10 @@ function TodayScreen({
   onCheckLive: () => void;
   onOpenDecode: () => void;
   onReplayDecode: () => void;
+  onRetakeDecode: () => void;
+  onOpenDecodeHub: () => void;
+  onStartDailyDecode: () => void;
+  onOpenDecodeDeck: (deckId: string) => void;
   onOpenDatingPack: () => void;
   onResumeDatingPack: () => void;
   onDismissDayComplete: () => void;
@@ -1179,6 +1473,10 @@ function TodayScreen({
   const moment = visibleDayComplete(state);
   const greeting = greetingFor(state, new Date().getHours());
   const nextBlock = blocks.find((block) => !done.has(block.id)) ?? null;
+  const decode = state.decode ?? defaultDecode();
+  const decodeLib = state.decodeLibrary ?? defaultDecodeLibrary();
+  const decodePersonalization = getDecodePersonalization(decode.card);
+  const dayMatchesDecode = decodePersonalization.matchingDays.includes(plan.day);
 
   if (moment) {
     return <DayCompleteScreen state={state} moment={moment} onDone={onDismissDayComplete} />;
@@ -1207,7 +1505,10 @@ function TodayScreen({
         </div>
       ) : (
         <div className="card active stack session-hero">
-          <p className="micro">Today’s session · Day {plan.day} · Phase {plan.phase}</p>
+          <div className="spread">
+            <p className="micro">Today’s session · Day {plan.day} · Phase {plan.phase}</p>
+            {dayMatchesDecode ? <span className="decode-rec-badge">Matches your Decode</span> : null}
+          </div>
           <p className="hero-title">{planTitle}</p>
           <p className="muted">{planTheme}</p>
           <p className="caption">
@@ -1254,7 +1555,21 @@ function TodayScreen({
         ))}
       </div>
 
-      <DecodeTodayCard decode={state.decode ?? defaultDecode()} onOpen={onOpenDecode} onReplay={onReplayDecode} />
+      <DailyDecodeTodayCard
+        decode={decode}
+        library={decodeLib}
+        onStartDaily={onStartDailyDecode}
+        onOpenHub={onOpenDecodeHub}
+      />
+      <DecodeTodayCard
+        decode={decode}
+        library={decodeLib}
+        onOpen={onOpenDecode}
+        onReplay={onReplayDecode}
+        onRetake={onRetakeDecode}
+        onOpenHub={onOpenDecodeHub}
+        onOpenDeck={onOpenDecodeDeck}
+      />
       <DatingPackTodayCard
         pack={state.datingPack ?? defaultDatingPack()}
         onOpen={onOpenDatingPack}
@@ -1320,20 +1635,33 @@ function DayCompleteScreen({ state, moment, onDone }: { state: AppState; moment:
 
 function DecodeTodayCard({
   decode,
+  library,
   onOpen,
   onReplay,
+  onRetake,
+  onOpenHub,
+  onOpenDeck,
 }: {
   decode: DecodeState;
+  library: DecodeLibraryState;
   onOpen: () => void;
   onReplay: () => void;
+  onRetake: () => void;
+  onOpenHub: () => void;
+  onOpenDeck: (deckId: string) => void;
 }) {
   if (decode.status === "completed" && decode.card) {
     return (
       <div className="stack decode-today">
-        <DecodeCardView decode={decode} compact />
-        <button className="btn" onClick={onReplay}>
-          Replay Decode Charisma · 3 min
-        </button>
+        <DecodeCardView
+          decode={decode}
+          library={library}
+          compact
+          onOpenHub={onOpenHub}
+          onRetake={onRetake}
+          onReplay={onReplay}
+          onOpenDeck={onOpenDeck}
+        />
       </div>
     );
   }
@@ -1681,6 +2009,7 @@ function MapScreen({
   onSelect: (day: number | null) => void;
   onStartDay: (day: number) => void;
 }) {
+  const decodeMatchDays = new Set(getDecodePersonalization(state.decode?.card ?? null).matchingDays);
   return (
     <div className="stack">
       <h1 className="screen-title">14-Day Map</h1>
@@ -1693,10 +2022,11 @@ function MapScreen({
         const locked = day.day > state.unlockedDay;
         const complete = Boolean(state.completedDays[String(day.day)]);
         const isSelected = selected === day.day;
+        const isDecodeMatch = decodeMatchDays.has(day.day);
         return (
           <div key={day.day} className="stack">
             <button
-              className={`map-day ${locked ? "locked" : ""} ${day.day === state.currentDay ? "current" : ""}`}
+              className={`map-day ${locked ? "locked" : ""} ${day.day === state.currentDay ? "current" : ""} ${isDecodeMatch ? "decode-match" : ""}`}
               onClick={() => onSelect(day.day)}
             >
               <div className="spread">
@@ -1706,6 +2036,11 @@ function MapScreen({
                 <span className="caption">{locked ? "Locked" : complete ? "Complete" : "Open"}</span>
               </div>
               <p className="caption">{day.subtitle}</p>
+              {isDecodeMatch ? (
+                <div className="row deck-badges">
+                  <span className="decode-rec-badge">Matches your Decode</span>
+                </div>
+              ) : null}
             </button>
             {isSelected ? (
               <div className="card stack">
@@ -1770,31 +2105,51 @@ function ProgressScreen({
   streak,
   compareUrls,
   onOpenDecode,
+  onRetakeDecode,
+  onOpenDecodeHub,
+  onOpenDecodeDeck,
   onOpenCredits,
 }: {
   state: AppState;
   streak: number;
   compareUrls: { day1?: string; day14?: string };
   onOpenDecode: () => void;
+  onRetakeDecode: () => void;
+  onOpenDecodeHub: () => void;
+  onOpenDecodeDeck: (deckId: string) => void;
   onOpenCredits: () => void;
 }) {
   const decode = state.decode ?? defaultDecode();
+  const decodeLib = state.decodeLibrary ?? defaultDecodeLibrary();
+  const decodeOverall = overallDecodeStats(decodeLib);
   const completed = Object.keys(state.completedDays).length;
   const blocks = Object.values(state.completedBlockIdsByDay).reduce((sum, ids) => sum + ids.length, 0);
   return (
     <div className="stack">
       <h1 className="screen-title">Progress</h1>
       {decode.card ? (
-        <DecodeCardView decode={decode} compact />
+        <DecodeCardView
+          decode={decode}
+          library={decodeLib}
+          compact
+          onOpenHub={onOpenDecodeHub}
+          onRetake={onRetakeDecode}
+          onOpenDeck={onOpenDecodeDeck}
+        />
       ) : (
         <div className="card stack">
           <p className="micro">Decode Charisma</p>
           <p className="caption">Your Personal Charisma Decode Card appears here after the 3-minute warmup.</p>
+          <div className="row decode-card-footer">
+            <button className="btn primary grow" onClick={onOpenDecode}>
+              {decode.status === "paused" || decode.status === "in_progress" ? "Resume Warmup" : "Start 3-min Warmup"}
+            </button>
+            <button className="btn" onClick={onOpenDecodeHub}>
+              Decode Hub
+            </button>
+          </div>
         </div>
       )}
-      <button className="btn" onClick={onOpenDecode}>
-        {decode.card ? "Replay Decode Charisma" : decode.status === "paused" || decode.status === "in_progress" ? "Resume Decode Charisma" : "Start Decode Charisma · 3 min"}
-      </button>
       <div className="card">
         <p className="micro">Never miss twice</p>
         <p className="card-title">{streak} day streak</p>
@@ -1806,6 +2161,10 @@ function ProgressScreen({
         <p>Blocks complete: {blocks}</p>
         <p>Quick Mode days: {state.quickModeCompletedDays.length}</p>
         <p>Dating &amp; 1-on-1 pack: {Object.keys(state.datingPack?.completedSessions ?? {}).length} / 7</p>
+        <p>
+          Decode Library: {decodeOverall.seenCount} / {decodeOverall.totalScenarios}
+          {decodeOverall.accuracyPct !== null ? ` (${decodeOverall.accuracyPct}% accuracy)` : ""}
+        </p>
         <p className="caption">Last practice: {state.lastShowUpDate ?? "Not yet"}</p>
       </div>
       <div className="card stack">

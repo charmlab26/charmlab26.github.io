@@ -1,6 +1,7 @@
 "use client";
 
 import { CREDITS_SOURCES } from "@/lib/dating-pack";
+import { DECODE_EXTRA_CREDITS } from "@/lib/decode-library";
 
 export function CreditsModal({ onClose }: { onClose: () => void }) {
   return (
@@ -16,10 +17,10 @@ export function CreditsModal({ onClose }: { onClose: () => void }) {
           </button>
         </div>
         <p className="caption">
-          CharmLab’s Dating &amp; 1-on-1 Expansion draws on verified Creative Commons (CC BY 4.0, CC BY-SA 4.0) and US public-domain works, rewritten into original practice drills. Any text adapted from a CC BY-SA 4.0 source is shared under CC BY-SA 4.0.
+          CharmLab’s Dating &amp; 1-on-1 Expansion and Decode Charisma Library draw on verified Creative Commons (CC BY 4.0, CC BY-SA 4.0, CC BY 3.0) and US public-domain works, rewritten into original practice drills. Any text adapted from a CC BY-SA 4.0 source is shared under CC BY-SA 4.0.
         </p>
         <div className="stack credits-list">
-          {CREDITS_SOURCES.map((source) => (
+          {[...CREDITS_SOURCES, ...DECODE_EXTRA_CREDITS].map((source) => (
             <div key={source.id} className="card stack credit-item">
               <div className="spread">
                 <span className="card-title">{source.title}</span>

@@ -2,6 +2,7 @@ import { localDateKey } from "./dates";
 import { applyShowUp, visibleStreak } from "./streak";
 import { defaultDecode, normalizeDecode } from "./decode";
 import { defaultDatingPack, normalizeDatingPack } from "./dating-pack";
+import { defaultDecodeLibrary, normalizeDecodeLibrary } from "./decode-library";
 import type { AppState, SessionMode, SessionState, ThemePreference } from "./types";
 
 export const STORAGE_KEY = "charmlab.v1";
@@ -44,6 +45,7 @@ export function defaultState(): AppState {
     day14Recorded: false,
     decode: defaultDecode(),
     datingPack: defaultDatingPack(),
+    decodeLibrary: defaultDecodeLibrary(),
   };
 }
 
@@ -64,6 +66,7 @@ export function loadState(): AppState {
       version: 1,
       decode: normalizeDecode(parsed.decode),
       datingPack: normalizeDatingPack(parsed.datingPack),
+      decodeLibrary: normalizeDecodeLibrary(parsed.decodeLibrary),
     });
   } catch {
     return defaultState();

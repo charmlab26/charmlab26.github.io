@@ -1,0 +1,1936 @@
+{
+  "version": 1,
+  "totalDecks": 8,
+  "totalScenarios": 48,
+  "licenseNote": "Original practice scenarios written for CharmLab, drawing on ideas from verified CC BY 4.0, CC BY-SA 4.0, CC BY 3.0, and US public-domain sources. Any text adapted from CC BY-SA 4.0 sources is shared under CC BY-SA 4.0.",
+  "decks": [
+    {
+      "id": "warmth-presence",
+      "title": "Warmth vs. Presence",
+      "shortTitle": "Warmth × Presence",
+      "subtitle": "Spot when someone feels magnetic, intimidating, or easy to overlook.",
+      "focusTag": "Core formula",
+      "scenarios": [
+        {
+          "id": "wp-1",
+          "deckId": "warmth-presence",
+          "format": "whats-happening",
+          "kicker": "What's happening here?",
+          "scene": "At a dinner party, Jordan gives sharp, well-paced answers and never fidgets—but rarely asks anyone else a question and keeps a cool, neutral face.",
+          "question": "Why do people leave the table admiring Jordan yet reluctant to hang out 1-on-1?",
+          "options": [
+            {
+              "id": "a",
+              "text": "High Presence, Low Warmth—people read it as intimidating or guarded.",
+              "tag": "Missing Warmth",
+              "correct": true,
+              "why": "Calm pacing and composure signal Presence, but without curiosity or facial warmth, people keep their guard up."
+            },
+            {
+              "id": "b",
+              "text": "Low Presence, High Warmth—Jordan seems too eager to please.",
+              "tag": "Missing Presence",
+              "correct": false,
+              "why": "Jordan isn't rushing or over-agreeing; the missing piece is warmth and interest in others."
+            },
+            {
+              "id": "c",
+              "text": "Jordan talked too quietly for the room.",
+              "tag": "Volume issue",
+              "correct": false,
+              "why": "Being heard wasn't the problem—making others feel seen and welcome was."
+            }
+          ],
+          "takeaway": "Presence earns respect; Warmth turns respect into connection. Add one curious question to soften a composed style.",
+          "sourceIds": [
+            "a1-asccc",
+            "a2-rose"
+          ],
+          "pictureThis": "Picture this: Jordan sits at the dinner table with the posture of a marble statue and the facial expression of a chess grandmaster—impressive, sure, though nobody is brave enough to ask them to pass the bread."
+        },
+        {
+          "id": "wp-2",
+          "deckId": "warmth-presence",
+          "format": "reply",
+          "kicker": "Pick the best reply",
+          "scene": "A friend introduces you to their colleague Sam, who says, “Oh, I've heard a lot about you!”",
+          "question": "Which reply balances Warmth and Presence?",
+          "options": [
+            {
+              "id": "a",
+              "text": "“Oh no, probably nothing good! Haha, I'm honestly super boring.”",
+              "tag": "Self-shrinking",
+              "correct": false,
+              "why": "That reply lands like a deflated party balloon. Fast self-deprecation drops your Presence and forces Sam to reassure you."
+            },
+            {
+              "id": "b",
+              "text": "(easy smile, one beat) “All good things, I hope. What's your favorite story they told you?”",
+              "tag": "Grounded + curious",
+              "correct": true,
+              "why": "Taking a beat holds Presence, and handing the ball back with a light question brings Warmth."
+            },
+            {
+              "id": "c",
+              "text": "“Makes sense, we've worked on a lot together.” (no smile, looks past Sam)",
+              "tag": "Cool & closed",
+              "correct": false,
+              "why": "That feels like closing a blinds slat right in their face. It's composed, but without warmth or a question it shuts the moment down."
+            }
+          ],
+          "takeaway": "Receive a warm opener without shrinking or brushing it off—pause, smile, and invite them in.",
+          "sourceIds": [
+            "a1-asccc",
+            "a11-mahaffy"
+          ],
+          "pictureThis": "Picture this: Your friend beams and says “Sam, you two HAVE to meet!” and Sam replies, “Oh, I've heard a lot about you!”—your brain briefly considers diving behind the nearest potted ficus.",
+          "art": {
+            "src": "/art/scene-wp-2.webp",
+            "alt": "Cartoon of a person comically shrinking behind a giant coffee mug during an introduction while the other smiles warmly"
+          }
+        },
+        {
+          "id": "wp-3",
+          "deckId": "warmth-presence",
+          "format": "rank",
+          "kicker": "Rank 3 options · Strongest → Weakest",
+          "scene": "You're waiting in line for coffee and someone beside you compliments your jacket.",
+          "question": "Tap from most charismatic (1) to least (3).",
+          "options": [
+            {
+              "id": "a",
+              "text": "(turns slightly, relaxed smile) “Thanks! I grabbed it at a little shop downtown—it's held up way better than I expected.”",
+              "tag": "Warm + unhurried",
+              "rank": 1,
+              "why": "Rank #1: Accepts the compliment cleanly, faces them, and offers a tiny hook without rushing."
+            },
+            {
+              "id": "b",
+              "text": "“Thanks!” (quick nod, immediately looks back at phone)",
+              "tag": "Polite but closed",
+              "rank": 2,
+              "why": "Rank #2: Friendly enough, but looking straight back at the phone signals you're unavailable."
+            },
+            {
+              "id": "c",
+              "text": "“Oh, this old thing? It was super cheap, honestly I almost didn't wear it today.”",
+              "tag": "Deflecting",
+              "rank": 3,
+              "why": "Arguing with a compliment lands like returning a gift while the giver is still holding the ribbon. Rank #3: Arguing with a compliment feels anxious and makes the other person's kindness land awkwardly."
+            }
+          ],
+          "takeaway": "Taking a compliment with a calm “thanks” and one small detail shows both self-respect and openness.",
+          "sourceIds": [
+            "a2-rose",
+            "a1-asccc"
+          ],
+          "pictureThis": "Picture this: You're half-awake in the coffee line when the person beside you says, “Hey, great jacket!”—you can either own it like a normal human or immediately explain it was 40% off like you're on trial.",
+          "art": {
+            "src": "/art/scene-wp-3.webp",
+            "alt": "Cartoon in a coffee line where one person compliments a cyan-trimmed jacket and the wearer beams calmly"
+          }
+        },
+        {
+          "id": "wp-4",
+          "deckId": "warmth-presence",
+          "format": "signal",
+          "kicker": "Spot the signal",
+          "scene": "Two people walk into a small networking mixer. One scans the room quickly while smiling nonstop; the other pauses by the doorway for two seconds, takes a breath, and walks calmly toward one person.",
+          "question": "Which micro-habit signals grounded Presence?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Scanning the whole room quickly so you don't miss anyone.",
+              "tag": "Restless scan",
+              "correct": false,
+              "why": "Darting eyes read as nervous or transactional, like you're looking for someone better."
+            },
+            {
+              "id": "b",
+              "text": "Holding a fixed wide grin from the moment you enter.",
+              "tag": "Performed smile",
+              "correct": false,
+              "why": "A permanent grin looks tense; real warmth responds to the person in front of you."
+            },
+            {
+              "id": "c",
+              "text": "Pausing briefly to settle your breath, then committing your attention to one person.",
+              "tag": "Settled arrival",
+              "correct": true,
+              "why": "Unrushed arrival shows comfort in your own skin, and full focus makes the person you approach feel valued."
+            }
+          ],
+          "takeaway": "Calm arrival beats fast scanning. Give yourself two seconds to land before you speak.",
+          "sourceIds": [
+            "a3-farmer",
+            "a12-carnegie"
+          ],
+          "pictureThis": "Picture this: Two guests walk into a mixer: one scans the room like a grocery-store barcode reader with a glued-on grin, while the other pauses by the door for two calm seconds and strolls over to one person."
+        },
+        {
+          "id": "wp-5",
+          "deckId": "warmth-presence",
+          "format": "whats-happening",
+          "kicker": "What's happening here?",
+          "scene": "On a first date, Taylor agrees with every opinion, laughs a half-second early at every joke, and apologizes twice when the waiter brings water.",
+          "question": "What does this pattern communicate?",
+          "options": [
+            {
+              "id": "a",
+              "text": "High Warmth, Low Presence—kind, but anxious and hard to truly know.",
+              "tag": "Over-accommodating",
+              "correct": true,
+              "why": "Trying too hard to please hides your real self. Without a calm center, warmth starts to feel nervous."
+            },
+            {
+              "id": "b",
+              "text": "High Presence, Low Warmth—controlling the table.",
+              "tag": "Controlling",
+              "correct": false,
+              "why": "Over-apologizing and agreeing with everything is the opposite of taking up grounded space."
+            },
+            {
+              "id": "c",
+              "text": "Strong chemistry and mutual comfort.",
+              "tag": "Relaxed chemistry",
+              "correct": false,
+              "why": "Real chemistry has gentle back-and-forth, including honest preferences and unhurried pauses."
+            }
+          ],
+          "takeaway": "You don't have to agree with everything to be warm. Sharing one honest preference builds Presence.",
+          "sourceIds": [
+            "a1-asccc",
+            "a11-mahaffy"
+          ],
+          "pictureThis": "Picture this: On a first date, Taylor nods so fast they're practically generating wind power, laughs half a second before the punchline, and apologizes to the waiter for breathing near the water glasses."
+        },
+        {
+          "id": "wp-6",
+          "deckId": "warmth-presence",
+          "format": "reply",
+          "kicker": "Pick the best reply",
+          "scene": "You're chatting with a friend who says, “Honestly, I think that movie everyone loves was kind of overrated.” You actually loved it.",
+          "question": "How do you disagree while keeping both Warmth and Presence?",
+          "options": [
+            {
+              "id": "a",
+              "text": "“Yeah, totally, I can see why it wasn't great.”",
+              "tag": "Folding",
+              "correct": false,
+              "why": "Hiding your real take just to agree flattens the conversation and weakens Presence."
+            },
+            {
+              "id": "b",
+              "text": "“No way, you just missed the whole point of the ending.”",
+              "tag": "Dismissive",
+              "correct": false,
+              "why": "Telling someone they missed the point drops Warmth and triggers defensiveness."
+            },
+            {
+              "id": "c",
+              "text": "“I'm actually in the minority—I loved it. What didn't land for you?”",
+              "tag": "Own it + get curious",
+              "correct": true,
+              "why": "You keep your own view calmly (Presence) and get genuinely curious about theirs (Warmth)."
+            }
+          ],
+          "takeaway": "Playful, respectful disagreement creates spark: state your view lightly, then ask about theirs.",
+          "sourceIds": [
+            "a1-asccc",
+            "a10-baker"
+          ],
+          "pictureThis": "Picture this: Your friend dramatically declares your favorite movie of the year “totally overrated” while you're mid-sip of iced coffee—a tiny debate bell rings in your head."
+        }
+      ],
+      "art": {
+        "src": "/art/deck-warmth-presence.webp",
+        "alt": "Cartoon of two people at a cafe table where one calmly balances a glowing cyan orb of warmth and a steady anchor of presence"
+      }
+    },
+    {
+      "id": "voice-pacing",
+      "title": "Voice & pacing",
+      "shortTitle": "Voice & pacing",
+      "subtitle": "Decode pauses, vocal endings, filler words, and conversational rhythm.",
+      "focusTag": "Delivery",
+      "scenarios": [
+        {
+          "id": "vp-1",
+          "deckId": "voice-pacing",
+          "format": "signal",
+          "kicker": "Spot the signal",
+          "scene": "Someone suggests a restaurant for Friday: “We could try that new Thai spot on 4th?” Their pitch rises sharply at the end of a statement.",
+          "question": "What does ending a suggestion with a rising pitch (uptalk) usually signal?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Hesitation—like asking permission instead of offering a clear idea.",
+              "tag": "Uncertain ending",
+              "correct": true,
+              "why": "A rising inflection on a statement makes it sound like you're bracing for rejection."
+            },
+            {
+              "id": "b",
+              "text": "Calm authority and settled confidence.",
+              "tag": "Grounded certainty",
+              "correct": false,
+              "why": "Grounded certainty comes from a gentle downward cadence at the end of a phrase."
+            },
+            {
+              "id": "c",
+              "text": "Hostility or impatience.",
+              "tag": "Hostility",
+              "correct": false,
+              "why": "Uptalk isn't hostile—it's usually a habit of softening or hedging when unsure."
+            }
+          ],
+          "takeaway": "Let your voice settle down at the end of a suggestion, then add a warm question: “Let's try the Thai spot on 4th.↓ Sound good?”",
+          "sourceIds": [
+            "a12-carnegie",
+            "a19-pronunciation"
+          ],
+          "pictureThis": "Picture this: Someone pitches Friday dinner—“We could try that Thai spot on 4th?”—with their voice climbing so high at the end it practically floats up to the ceiling fan."
+        },
+        {
+          "id": "vp-2",
+          "deckId": "voice-pacing",
+          "format": "reply",
+          "kicker": "Pick the best reply",
+          "scene": "Mid-conversation, someone asks an unexpected question: “What's something you changed your mind about recently?” Your mind goes blank for a second.",
+          "question": "Which way of handling the blank second sounds most poised?",
+          "options": [
+            {
+              "id": "a",
+              "text": "“Um, uh, like, that's such a good question, I don't know, um, probably…”",
+              "tag": "Filler spiral",
+              "correct": false,
+              "why": "That filler spiral sounds like a browser tab with 47 pop-ups open. Filling silence with rapid 'um/like' draws attention to the scramble."
+            },
+            {
+              "id": "b",
+              "text": "(2-second quiet pause, small smile) “Good question. Honestly, solo travel—I used to think I'd hate it.”",
+              "tag": "Clean pause",
+              "correct": true,
+              "why": "A silent 2-second beat signals thoughtfulness, not panic. People respect someone who thinks before speaking."
+            },
+            {
+              "id": "c",
+              "text": "“Nothing really, I'm pretty stubborn.” (fast laugh)",
+              "tag": "Quick dodge",
+              "correct": false,
+              "why": "Dodging fast cuts off a chance for a real, memorable exchange."
+            }
+          ],
+          "takeaway": "Replace filler words with a silent breath. Two seconds of quiet feels long to you and thoughtful to them.",
+          "sourceIds": [
+            "a12-carnegie",
+            "a4-misner"
+          ],
+          "pictureThis": "Picture this: Someone hits you with “What's something you changed your mind about lately?” and inside your head a tiny cartoon tumbleweed rolls past a spinning loading icon.",
+          "art": {
+            "src": "/art/scene-vp-2.webp",
+            "alt": "Cartoon of a poised person breathing calmly while a tiny thought bubble above them shows a loading spinner and tumbleweed"
+          }
+        },
+        {
+          "id": "vp-3",
+          "deckId": "voice-pacing",
+          "format": "rank",
+          "kicker": "Rank 3 options · Strongest → Weakest",
+          "scene": "You're telling a 20-second story about getting caught in a sudden downpour on your way to a concert.",
+          "question": "Rank these delivery styles from most engaging (1) to least (3).",
+          "options": [
+            {
+              "id": "a",
+              "text": "Steady pace, slightly faster as the rain hits, then a brief pause before the punchline.",
+              "tag": "Varied pace + pause",
+              "rank": 1,
+              "why": "Rank #1: Change of pace and a pre-punchline pause pull listeners right into the scene."
+            },
+            {
+              "id": "b",
+              "text": "Clear, polite, completely even speed and pitch from start to finish.",
+              "tag": "Even monotone",
+              "rank": 2,
+              "why": "Rank #2: Understandable, but flat pacing makes even a fun moment fade into background noise."
+            },
+            {
+              "id": "c",
+              "text": "Rushed all in one breath, trailing off into a mumble on the last four words.",
+              "tag": "Rushed + trail-off",
+              "rank": 3,
+              "why": "Rank #3: Racing and dropping volume at the end makes the payoff disappear."
+            }
+          ],
+          "takeaway": "Carnegie's classic rule still holds: change your pace, pause before the key line, and finish the last word clearly.",
+          "sourceIds": [
+            "a12-carnegie",
+            "a4-misner"
+          ],
+          "pictureThis": "Picture this: You're telling the story of getting soaked in a surprise downpour outside a concert, and you've got 20 seconds before the table's attention wanders back to the appetizers."
+        },
+        {
+          "id": "vp-4",
+          "deckId": "voice-pacing",
+          "format": "whats-happening",
+          "kicker": "What's happening here?",
+          "scene": "In a noisy bar, Alex keeps leaning closer and talking faster, but their voice stays tight in their throat and gets lost under the music.",
+          "question": "Why isn't Alex cutting through the noise?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Speeding up and tensing the throat reduces resonance; slower, clearer phrasing carries better than shouting.",
+              "tag": "Tension + speed",
+              "correct": true,
+              "why": "A slower tempo with relaxed breath and clear consonants cuts through background noise far better than fast, strained speech."
+            },
+            {
+              "id": "b",
+              "text": "Alex isn't using enough hand gestures.",
+              "tag": "Not enough gestures",
+              "correct": false,
+              "why": "Gestures help, but vocal clarity and slower pacing are what actually carry in a loud room."
+            },
+            {
+              "id": "c",
+              "text": "Alex should talk even faster before the music gets louder.",
+              "tag": "Talk faster",
+              "correct": false,
+              "why": "Talking faster blurs words together and makes it harder for the listener to catch them."
+            }
+          ],
+          "takeaway": "In a loud room, slow down by 15%, drop your shoulders, and speak from a full breath instead of rushing.",
+          "sourceIds": [
+            "a12-carnegie",
+            "a19-pronunciation"
+          ],
+          "pictureThis": "Picture this: The bar's bass speaker is rattling the ice cubes in your glass, and Alex leans in talking at 2x podcast speed like they're trying to outrun the DJ.",
+          "art": {
+            "src": "/art/scene-vp-4.webp",
+            "alt": "Cartoon in a loud lounge where a calm cyan soundwave glides cleanly beneath giant pulsing bass speakers"
+          }
+        },
+        {
+          "id": "vp-5",
+          "deckId": "voice-pacing",
+          "format": "signal",
+          "kicker": "Spot the signal",
+          "scene": "When greeting a date, Morgan says “Hey, great to see you” in a flat, brisk tone while checking the menu, vs. slowing down slightly on “great to see you” with warmth in their voice.",
+          "question": "What vocal cue makes the second greeting land as genuine?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Speaking louder than everyone nearby.",
+              "tag": "Extra volume",
+              "correct": false,
+              "why": "Volume alone isn't warmth; it can feel performative."
+            },
+            {
+              "id": "b",
+              "text": "Gentle emphasis on a key word paired with a slightly unhurried pace.",
+              "tag": "Warm emphasis",
+              "correct": true,
+              "why": "Giving the key phrase (“great to see you”) a tiny bit of time and vocal color signals real attention."
+            },
+            {
+              "id": "c",
+              "text": "Using a much higher pitch on every single word.",
+              "tag": "High pitch",
+              "correct": false,
+              "why": "Forcing a high pitch sounds strained rather than natural."
+            }
+          ],
+          "takeaway": "Don't throw away your greeting. Slow down slightly on the first warm phrase so it actually lands.",
+          "sourceIds": [
+            "a12-carnegie",
+            "a19-pronunciation"
+          ],
+          "pictureThis": "Picture this: You spot your date at the booth—one version of you tosses out “Hey-great-to-see-you” like a drive-thru receipt while eyeing the menu, and the other actually lets the greeting land."
+        },
+        {
+          "id": "vp-6",
+          "deckId": "voice-pacing",
+          "format": "reply",
+          "kicker": "Pick the best reply",
+          "scene": "You just finished explaining an idea at dinner and nobody speaks for two seconds.",
+          "question": "What is the strongest move in that 2-second silence?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Immediately jump back in: “I mean, I don't know, maybe that sounds weird, anyway…”",
+              "tag": "Undercutting yourself",
+              "correct": false,
+              "why": "Immediately apologizing for a normal pause lands like a wet sock on a solid point. Rushing to apologize for a normal pause makes a solid point sound shaky."
+            },
+            {
+              "id": "b",
+              "text": "Hold a relaxed look for a beat and let them digest it—silence often means they're thinking.",
+              "tag": "Let it land",
+              "correct": true,
+              "why": "Letting your sentence breathe shows Presence and gives the other person space to respond."
+            },
+            {
+              "id": "c",
+              "text": "Repeat the same point louder in case they missed it.",
+              "tag": "Repeating fast",
+              "correct": false,
+              "why": "Repeating immediately feels impatient and breaks the natural rhythm."
+            }
+          ],
+          "takeaway": "Let your last sentence land. A calm pause after you speak invites the other person in.",
+          "sourceIds": [
+            "a12-carnegie",
+            "a2-rose"
+          ],
+          "pictureThis": "Picture this: You finish making a point at dinner and—gasp—two full seconds of silence pass while everyone chews and thinks. Your inner narrator screams “ABORT, FILL THE AIR!”"
+        }
+      ],
+      "art": {
+        "src": "/art/deck-voice-pacing.webp",
+        "alt": "Cartoon of two people chatting while one taps a floating cyan pause button to smooth jagged soundwaves into calm ribbons"
+      }
+    },
+    {
+      "id": "body-signals",
+      "title": "Body language & micro-signals",
+      "shortTitle": "Body & signals",
+      "subtitle": "Read eye contact, posture, orientation, and subtle comfort cues.",
+      "focusTag": "Nonverbal",
+      "scenarios": [
+        {
+          "id": "bs-1",
+          "deckId": "body-signals",
+          "format": "signal",
+          "kicker": "Spot the signal",
+          "scene": "You're talking with someone standing at a party. Their face is smiling and nodding, but their feet and torso are angled sharply toward the exit and they keep glancing at their watch.",
+          "question": "Which cue tells you the truest story about their bandwidth right now?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Their polite smile—they definitely want a longer chat.",
+              "tag": "Face only",
+              "correct": false,
+              "why": "Trusting only the polite smile while their shoes are pointed at the door is like ignoring a blinking turn signal. People control their facial politeness easily; lower-body orientation often leaks when they need to wrap up."
+            },
+            {
+              "id": "b",
+              "text": "Their angled torso, feet toward the exit, and watch glances—they're ready for a graceful wrap-up.",
+              "tag": "Exit orientation",
+              "correct": true,
+              "why": "Reading the whole cluster (feet, torso, watch) lets you wrap up warmly before the chat drags."
+            },
+            {
+              "id": "c",
+              "text": "They must dislike you personally.",
+              "tag": "Mind-reading",
+              "correct": false,
+              "why": "Never jump to rejection—they may have a ride waiting, a friend to find, or low social battery."
+            }
+          ],
+          "takeaway": "Read clusters of cues, not one gesture—and when someone signals they need to move on, give them a warm, easy exit.",
+          "sourceIds": [
+            "a1-asccc",
+            "a3-farmer"
+          ],
+          "pictureThis": "Picture this: From the waist up, they're giving you an Oscar-worthy polite smile; from the waist down, their sneakers are pointed at the exit like they're waiting for the starting pistol."
+        },
+        {
+          "id": "bs-2",
+          "deckId": "body-signals",
+          "format": "whats-happening",
+          "kicker": "What's happening here?",
+          "scene": "On a coffee date, someone crosses their arms while sitting near the AC vent, leans slightly forward, holds warm eye contact, and asks detailed follow-up questions.",
+          "question": "How should you read the crossed arms here?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Instant proof they are defensive and closed off.",
+              "tag": "Single-cue myth",
+              "correct": false,
+              "why": "Treating crossed arms in isolation as 'defensive' is a classic nonverbal myth."
+            },
+            {
+              "id": "b",
+              "text": "Likely just comfortable or chilly—their lean-in, gaze, and questions show clear engagement.",
+              "tag": "Context + cluster",
+              "correct": true,
+              "why": "Communication research stresses context and clusters: warm gaze, forward lean, and curiosity outweigh crossed arms near a cold vent."
+            },
+            {
+              "id": "c",
+              "text": "You should mirror them by leaning far back and looking away.",
+              "tag": "Pulling back",
+              "correct": false,
+              "why": "Pulling back over a misread cue creates real distance when none was there."
+            }
+          ],
+          "takeaway": "Never judge one gesture in isolation. Always weigh context and the full cluster of signals.",
+          "sourceIds": [
+            "a1-asccc",
+            "a2-rose"
+          ],
+          "pictureThis": "Picture this: You're sitting right beneath a café AC vent blasting Arctic air straight onto your date's neck—they cross their arms to stay warm while leaning in eagerly over their latte.",
+          "art": {
+            "src": "/art/scene-bs-2.webp",
+            "alt": "Cartoon of a cafe date under a frosty AC vent puffing cyan snowflakes while leaning in happily with arms crossed for warmth"
+          }
+        },
+        {
+          "id": "bs-3",
+          "deckId": "body-signals",
+          "format": "rank",
+          "kicker": "Rank 3 options · Strongest → Weakest",
+          "scene": "You're sitting across from someone at a café while they tell you about a big career decision.",
+          "question": "Rank these listening postures from most connecting (1) to least (3).",
+          "options": [
+            {
+              "id": "a",
+              "text": "Phone face-down or tucked away, shoulders relaxed and squared to them, easy eye contact with occasional slow nods.",
+              "tag": "Open + unhurried",
+              "rank": 1,
+              "why": "Rank #1: Removing distractions and squaring your shoulders shows full, calm presence."
+            },
+            {
+              "id": "b",
+              "text": "Leaning way in with locked, unblinking eye contact and rapid nodding after every few words.",
+              "tag": "Over-intense",
+              "rank": 2,
+              "why": "Rank #2: Well-meaning, but intense staring and fast nodding can feel like pressure to hurry up."
+            },
+            {
+              "id": "c",
+              "text": "Slumped sideways, glancing at your phone screen whenever it lights up.",
+              "tag": "Split attention",
+              "rank": 3,
+              "why": "Rank #3: Even brief phone glances break the feeling of being heard."
+            }
+          ],
+          "takeaway": "Calm, open posture and a tucked-away phone do more for warmth than theatrical nodding.",
+          "sourceIds": [
+            "a1-asccc",
+            "a3-farmer"
+          ],
+          "pictureThis": "Picture this: Your friend is opening up about a huge career leap across a tiny café table while your phone keeps lighting up on the tabletop like a needy Tamagotchi."
+        },
+        {
+          "id": "bs-4",
+          "deckId": "body-signals",
+          "format": "signal",
+          "kicker": "Spot the signal",
+          "scene": "You're on a video-chat vibe check before meeting in person. Your camera sits low on your desk and you keep watching your own preview box in the corner.",
+          "question": "What small adjustment makes you feel immediately more present on video?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Raise the lens near eye level and look near the camera lens when you greet and respond.",
+              "tag": "Eye-level gaze",
+              "correct": true,
+              "why": "An eye-level lens and glancing at the lens when speaking recreate natural eye contact for the other person."
+            },
+            {
+              "id": "b",
+              "text": "Sit in front of a bright window behind you so the room looks airy.",
+              "tag": "Backlit",
+              "correct": false,
+              "why": "Backlighting puts your face in shadow so your warmth and expressions vanish."
+            },
+            {
+              "id": "c",
+              "text": "Keep watching your own video tile so you can fix your posture constantly.",
+              "tag": "Self-monitoring",
+              "correct": false,
+              "why": "Watching yourself pulls your eyes away and makes you look distracted."
+            }
+          ],
+          "takeaway": "Light in front of your face, lens near eye level, and hide self-view once you're framed.",
+          "sourceIds": [
+            "a3-farmer",
+            "a4-misner"
+          ],
+          "pictureThis": "Picture this: You're about to hop on a video-chat vibe check, and right now your laptop camera is angled straight up your nostrils while you stare anxiously at your own corner preview box.",
+          "art": {
+            "src": "/art/scene-bs-4.webp",
+            "alt": "Cartoon of a laptop perched on a comically tall stack of hardcover books to reach eye level for a video call"
+          }
+        },
+        {
+          "id": "bs-5",
+          "deckId": "body-signals",
+          "format": "reply",
+          "kicker": "Pick the best action",
+          "scene": "You're approaching a small circle of two people chatting at a casual get-together. You know one of them slightly.",
+          "question": "Which physical approach feels natural and respectful?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Step up smoothly to the edge of their circle, make brief eye contact when there's a pause, and smile.",
+              "tag": "Wait for the beat",
+              "correct": true,
+              "why": "Joining at the edge with relaxed posture lets them open the circle without feeling interrupted."
+            },
+            {
+              "id": "b",
+              "text": "Hover six feet away staring at your phone until someone calls you over.",
+              "tag": "Closed off",
+              "correct": false,
+              "why": "Looking busy on your phone makes people assume you don't want to be pulled in."
+            },
+            {
+              "id": "c",
+              "text": "Step straight between them mid-sentence and start a new topic.",
+              "tag": "Cutting in",
+              "correct": false,
+              "why": "Breaking their thread mid-sentence drops Warmth right away."
+            }
+          ],
+          "takeaway": "Approach with open posture, catch an eye during a natural beat, and let the circle widen to include you.",
+          "sourceIds": [
+            "a1-asccc",
+            "a11-mahaffy"
+          ],
+          "pictureThis": "Picture this: Two people are chatting by the snacks and you'd like to join—do you teleport awkwardly between their elbows mid-sentence or glide up to the edge like a smooth human?"
+        },
+        {
+          "id": "bs-6",
+          "deckId": "body-signals",
+          "format": "whats-happening",
+          "kicker": "What's happening here?",
+          "scene": "When talking about their favorite hobby, Devon's shoulders drop, their hands start moving naturally, and their smile reaches their eyes. Earlier, talking about work, their hands stayed stiff in their lap.",
+          "question": "What did you just spot?",
+          "options": [
+            {
+              "id": "a",
+              "text": "A clear baseline shift toward genuine enthusiasm—that's the topic to stay on.",
+              "tag": "Energy shift",
+              "correct": true,
+              "why": "Noticing what relaxes someone's posture and lights up their face shows you where real connection lives."
+            },
+            {
+              "id": "b",
+              "text": "Devon is getting nervous because their hands are moving.",
+              "tag": "Misread gestures",
+              "correct": false,
+              "why": "Open, rhythmic gestures paired with relaxed shoulders and eye-crinkling smiles signal comfort and joy."
+            },
+            {
+              "id": "c",
+              "text": "You should steer back to work so the conversation stays serious.",
+              "tag": "Wrong pivot",
+              "correct": false,
+              "why": "Pulling someone away from a topic that lights them up drains the energy from the room."
+            }
+          ],
+          "takeaway": "Watch for the shift: relaxed shoulders + natural gestures + eye smile = green light to ask more.",
+          "sourceIds": [
+            "a1-asccc",
+            "a3-farmer"
+          ],
+          "pictureThis": "Picture this: Five minutes ago Devon's shoulders were glued near their ears while talking about spreadsheets; the second woodworking comes up, their hands come alive like a symphony conductor."
+        }
+      ],
+      "art": {
+        "src": "/art/deck-body-signals.webp",
+        "alt": "Cartoon of a smiling party guest whose sneakers are pointed straight toward the exit door with glowing cyan floor arrows"
+      }
+    },
+    {
+      "id": "listening-followups",
+      "title": "Listening & follow-ups",
+      "shortTitle": "Listening",
+      "subtitle": "Finish one thread before starting the next and make people feel truly heard.",
+      "focusTag": "Curiosity",
+      "scenarios": [
+        {
+          "id": "lf-1",
+          "deckId": "listening-followups",
+          "format": "reply",
+          "kicker": "Pick the best reply",
+          "scene": "Your date says, “I finally finished my half-marathon on Sunday—my legs are still protesting, though.”",
+          "question": "Which follow-up keeps the thread alive best?",
+          "options": [
+            {
+              "id": "a",
+              "text": "“Nice! So do you have any siblings?”",
+              "tag": "Topic jump",
+              "correct": false,
+              "why": "Jumping straight to siblings lands like changing the radio station mid-chorus. Jumping to an unrelated interview question makes them feel like you weren't really listening."
+            },
+            {
+              "id": "b",
+              "text": "“Congrats! Which mile was the toughest—or did the finish-line adrenaline wipe it out?”",
+              "tag": "Thread follow-up",
+              "correct": true,
+              "why": "You celebrate the win and ask a vivid follow-up inside their story, inviting a real memory."
+            },
+            {
+              "id": "c",
+              "text": "“I ran a full marathon two years ago. You should try my training plan.”",
+              "tag": "One-upping",
+              "correct": false,
+              "why": "Shifting the spotlight straight onto yourself steals their moment."
+            }
+          ],
+          "takeaway": "Follow Baker's rule: stay on their thread for at least two beats before changing subjects.",
+          "sourceIds": [
+            "a10-baker",
+            "a1-asccc"
+          ],
+          "pictureThis": "Picture this: Your date is still glowing from finishing their first half-marathon on Sunday, waddling slightly like a proud penguin—and your brain whispers, “Quick, ask about their tax bracket or siblings!”"
+        },
+        {
+          "id": "lf-2",
+          "deckId": "listening-followups",
+          "format": "rank",
+          "kicker": "Rank 3 options · Strongest → Weakest",
+          "scene": "A coworker says, “I'm a little burnt out—my sister's visiting all week and I've got two deadlines.”",
+          "question": "Rank these replies from most confirming (1) to most disconfirming (3).",
+          "options": [
+            {
+              "id": "a",
+              "text": "“That's a lot to juggle at once. Are you getting any breather between hosting and those deadlines?”",
+              "tag": "Confirming",
+              "rank": 1,
+              "why": "Rank #1: Names the pressure they feel and asks a caring, open follow-up."
+            },
+            {
+              "id": "b",
+              "text": "“You should just tell your sister to entertain herself and block your calendar.”",
+              "tag": "Instant fix",
+              "rank": 2,
+              "why": "Rank #2: Well-intended, but jumping straight to advice skips acknowledging how they feel."
+            },
+            {
+              "id": "c",
+              "text": "“At least you have family nearby—try dealing with my week.”",
+              "tag": "Minimizing",
+              "rank": 3,
+              "why": "Rank #3: Minimizing and competing with their stress shuts down openness."
+            }
+          ],
+          "takeaway": "Confirm the feeling first before offering advice—most people want to feel understood before being fixed.",
+          "sourceIds": [
+            "a1-asccc",
+            "a2-rose"
+          ],
+          "pictureThis": "Picture this: Your coworker slumps into the breakroom juggling two deadlines and a weeklong family visit, looking like a cartoon character balancing six spinning plates on their nose."
+        },
+        {
+          "id": "lf-3",
+          "deckId": "listening-followups",
+          "format": "whats-happening",
+          "kicker": "What's happening here?",
+          "scene": "Every time Jamie's friend pauses to breathe during a story, Jamie jumps in with a rapid-fire question: “Where was it? How much did it cost? Who went? What did you eat?”",
+          "question": "Why does the conversation start feeling like an interrogation?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Closed fact-questions without reflection or sharing make the other person feel grilled instead of heard.",
+              "tag": "Interview mode",
+              "correct": true,
+              "why": "Stacking quick fact questions skips the human reaction. Mixing one reflection or brief personal note keeps it a two-way street."
+            },
+            {
+              "id": "b",
+              "text": "Jamie isn't asking enough questions.",
+              "tag": "Too few questions",
+              "correct": false,
+              "why": "The problem isn't too few questions—it's rapid-fire factual questions with no warmth or give-and-take."
+            },
+            {
+              "id": "c",
+              "text": "Jamie's friend hates talking about themselves.",
+              "tag": "Wrong blame",
+              "correct": false,
+              "why": "Even people who enjoy sharing tighten up when it feels like a checklist."
+            }
+          ],
+          "takeaway": "Balance questions with reactions: react to what they said, add a small thought of your own, then ask one open question.",
+          "sourceIds": [
+            "a1-asccc",
+            "a10-baker"
+          ],
+          "pictureThis": "Picture this: Jamie's friend tries to tell a fun weekend story, and suddenly a giant cartoon detective lamp clicks on overhead as Jamie fires off “Where? How much? Who went? What did you eat?”",
+          "art": {
+            "src": "/art/scene-lf-3.webp",
+            "alt": "Cartoon of a detective coffee mug shining a cyan desk lamp over a checklist clipboard at a nervous teacup"
+          }
+        },
+        {
+          "id": "lf-4",
+          "deckId": "listening-followups",
+          "format": "signal",
+          "kicker": "Spot the signal",
+          "scene": "Your friend says, “We got the apartment, which is great… I guess I just didn't realize how far it is from everything.”",
+          "question": "What is the real hook to respond to?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The mixed feeling—excited to land a place, uneasy about the commute and distance.",
+              "tag": "Emotional hook",
+              "correct": true,
+              "why": "Their “I guess…” signals ambivalence. Naming both sides (“Exciting to lock it in, though that distance sounds frustrating”) makes them feel deeply understood."
+            },
+            {
+              "id": "b",
+              "text": "Only the square footage and rent price.",
+              "tag": "Surface detail",
+              "correct": false,
+              "why": "Focusing only on logistics misses the hesitation they just shared."
+            },
+            {
+              "id": "c",
+              "text": "Tell them immediately that they made a mistake.",
+              "tag": "Judgment",
+              "correct": false,
+              "why": "Judging their choice puts them on the defensive."
+            }
+          ],
+          "takeaway": "Listen for the soft pivot words (“though,” “I guess,” “honestly”)—that's where the real story lives.",
+          "sourceIds": [
+            "a1-asccc",
+            "a3-farmer"
+          ],
+          "pictureThis": "Picture this: Your friend says, “We got the apartment, which is great… I guess I just didn't realize it's in another zip code,” with a smile that's 60% proud and 40% “send help.”"
+        },
+        {
+          "id": "lf-5",
+          "deckId": "listening-followups",
+          "format": "reply",
+          "kicker": "Pick the best reply",
+          "scene": "Ten minutes into a conversation, someone mentions they're learning to cook Thai food. Twenty minutes later, you're talking about weekend plans.",
+          "question": "Which move creates an effortless “wow, you really listen” moment?",
+          "options": [
+            {
+              "id": "a",
+              "text": "“Are you testing a new Thai dish this weekend, or taking a night off from the kitchen?”",
+              "tag": "Warm callback",
+              "correct": true,
+              "why": "Calling back a detail from earlier proves you were genuinely tuned in—it's one of the fastest warmth builders."
+            },
+            {
+              "id": "b",
+              "text": "“So, what are your hobbies again?”",
+              "tag": "Resetting",
+              "correct": false,
+              "why": "Re-asking something they already touched on signals you weren't tracking."
+            },
+            {
+              "id": "c",
+              "text": "Talk for five minutes about your own weekend errands.",
+              "tag": "Monologue",
+              "correct": false,
+              "why": "Skipping back to yourself misses an easy connection point."
+            }
+          ],
+          "takeaway": "Keep one detail from earlier in your pocket and bring it back naturally later in the chat.",
+          "sourceIds": [
+            "a10-baker",
+            "a1-asccc"
+          ],
+          "pictureThis": "Picture this: Twenty minutes ago they casually mentioned trying to cook pad see ew at home, and now you're chatting about weekend plans—a golden callback sits right there on a silver platter."
+        },
+        {
+          "id": "lf-6",
+          "deckId": "listening-followups",
+          "format": "rank",
+          "kicker": "Rank 3 options · Strongest → Weakest",
+          "scene": "Someone tells you, “I just switched jobs after six years at the same company.”",
+          "question": "Rank these follow-up questions from best conversation starter (1) to weakest (3).",
+          "options": [
+            {
+              "id": "a",
+              "text": "“Six years is a big chapter—what feels most different in the new spot so far?”",
+              "tag": "Open + specific",
+              "rank": 1,
+              "why": "Rank #1: Acknowledges the weight of six years and asks an open question that invites a story."
+            },
+            {
+              "id": "b",
+              "text": "“Do you like the new place better?”",
+              "tag": "Yes/no question",
+              "rank": 2,
+              "why": "Rank #2: Friendly, but easy to answer with a one-word “yeah, mostly.”"
+            },
+            {
+              "id": "c",
+              "text": "“Oh, cool. Good for you.”",
+              "tag": "Conversation stopper",
+              "rank": 3,
+              "why": "Rank #3: Polite, but drops the thread completely so they have to do all the work."
+            }
+          ],
+          "takeaway": "Trade yes/no questions for “what feels different?” or “what made you decide?” to unlock real stories.",
+          "sourceIds": [
+            "a10-baker",
+            "a2-rose"
+          ],
+          "pictureThis": "Picture this: Someone tells you they just left a job after six whole years, and you're holding a conversational volleyball that can either launch a great rally or drop straight into the sand."
+        }
+      ],
+      "art": {
+        "src": "/art/deck-listening-followups.webp",
+        "alt": "Cartoon of two people passing a glowing cyan thread back and forth across a coffee table to weave a bridge"
+      }
+    },
+    {
+      "id": "first-impressions",
+      "title": "First impressions & openers",
+      "shortTitle": "First impressions",
+      "subtitle": "Start conversations naturally without lines, awkwardness, or resume-talk.",
+      "focusTag": "Openers",
+      "scenarios": [
+        {
+          "id": "fi-1",
+          "deckId": "first-impressions",
+          "format": "reply",
+          "kicker": "Pick the best opener",
+          "scene": "You're standing near the snack table at a friend's birthday gathering and notice someone you haven't met yet.",
+          "question": "Which opener feels easiest and most natural?",
+          "options": [
+            {
+              "id": "a",
+              "text": "(relaxed smile) “Hey, I'm [Name]. How do you know [Host]?”",
+              "tag": "Shared context",
+              "correct": true,
+              "why": "Simple, warm, and anchored in the shared setting—zero pressure and an instant story starter."
+            },
+            {
+              "id": "b",
+              "text": "“Do you believe in fate, or do you think we're all just algorithms?”",
+              "tag": "Try-hard line",
+              "correct": false,
+              "why": "Jumping straight into a rehearsed quirky line can catch strangers off guard and feel performed."
+            },
+            {
+              "id": "c",
+              "text": "“So, what do you do for a living and where did you go to school?”",
+              "tag": "Job interview",
+              "correct": false,
+              "why": "Leading with resume questions turns a birthday party into a surprise job interview. Leading with resume questions makes a party feel like LinkedIn."
+            }
+          ],
+          "takeaway": "The best opener uses the room you're already in: name + warm smile + shared context.",
+          "sourceIds": [
+            "a1-asccc",
+            "a11-mahaffy"
+          ],
+          "pictureThis": "Picture this: You and a stranger both reach for the exact same tortilla chip near the guacamole bowl, freeze for half a beat, and suddenly you're officially in a conversation.",
+          "art": {
+            "src": "/art/scene-fi-1.webp",
+            "alt": "Cartoon of two party guests reaching for the exact same tortilla chip at a snack table and breaking into warm grins"
+          }
+        },
+        {
+          "id": "fi-2",
+          "deckId": "first-impressions",
+          "format": "rank",
+          "kicker": "Rank 3 options · Strongest → Weakest",
+          "scene": "Someone you just met asks, “What have you been into lately outside of work?”",
+          "question": "Rank these answers from most inviting (1) to least (3).",
+          "options": [
+            {
+              "id": "a",
+              "text": "“I've been trying to make a decent homemade ramen—two disasters so far, one actually edible. What about you?”",
+              "tag": "Vivid + playful + bounce",
+              "rank": 1,
+              "why": "Rank #1: Gives a concrete visual, a tiny bit of self-aware humor, and hands the mic back."
+            },
+            {
+              "id": "b",
+              "text": "“Mostly cooking and hanging out with friends.”",
+              "tag": "Vague",
+              "rank": 2,
+              "why": "Rank #2: Pleasant, but too general to spark curiosity."
+            },
+            {
+              "id": "c",
+              "text": "“Not much, honestly, just work and Netflix.”",
+              "tag": "Dead end",
+              "rank": 3,
+              "why": "Rank #3: Closes the door on yourself and leaves them nowhere to go."
+            }
+          ],
+          "takeaway": "One specific detail beats a broad category. “Two ramen disasters” is 10x easier to riff on than “cooking.”",
+          "sourceIds": [
+            "a11-mahaffy",
+            "a9-learnimprov"
+          ],
+          "pictureThis": "Picture this: Someone new asks, “What have you been into lately outside of work?”—and your brain tries to hand them the beige cardboard box labeled “Just work and Netflix.”"
+        },
+        {
+          "id": "fi-3",
+          "deckId": "first-impressions",
+          "format": "signal",
+          "kicker": "Spot the signal",
+          "scene": "You just learned someone's name at an event: “Hi, I'm Priya.”",
+          "question": "What simple habit both helps you remember it and builds instant warmth?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Say their name once naturally right away—“Nice to meet you, Priya”—and once more when you wrap up.",
+              "tag": "Natural bookends",
+              "correct": true,
+              "why": "Using a name once at the start and once at goodbye feels warm and locks it into memory without overdoing it."
+            },
+            {
+              "id": "b",
+              "text": "Repeat their name in every single sentence so they know you're paying attention.",
+              "tag": "Salesy overuse",
+              "correct": false,
+              "why": "Overusing someone's name feels scripted and manipulative."
+            },
+            {
+              "id": "c",
+              "text": "Skip saying it at all so you don't accidentally mispronounce it.",
+              "tag": "Avoidance",
+              "correct": false,
+              "why": "If you're unsure of pronunciation, politely asking “Did I say that right?” actually shows respect."
+            }
+          ],
+          "takeaway": "Bookend with their name: once on hello, once on goodbye. Never spam it mid-chat.",
+          "sourceIds": [
+            "a1-asccc",
+            "a2-rose"
+          ],
+          "pictureThis": "Picture this: You meet Priya at a meetup and your memory immediately threatens to delete her name in 4.2 seconds unless you actually use it like a normal person (and not like a used-car commercial)."
+        },
+        {
+          "id": "fi-4",
+          "deckId": "first-impressions",
+          "format": "whats-happening",
+          "kicker": "What's happening here?",
+          "scene": "At a coffee shop meetup, Casey walks in already apologizing: “Sorry I'm probably awkward at these, I never know what to say to new people.”",
+          "question": "Why does leading with a disclaimer usually backfire?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It puts the other person in the job of reassuring you and frames the interaction around awkwardness.",
+              "tag": "Self-fulfilling frame",
+              "correct": true,
+              "why": "Nobody was thinking you were awkward until you announced it. A simple warm hello sets a much easier tone for both of you."
+            },
+            {
+              "id": "b",
+              "text": "Being honest about being nervous is always bad.",
+              "tag": "Never be honest",
+              "correct": false,
+              "why": "Light honesty later can be endearing—it's leading with heavy self-criticism right at hello that creates friction."
+            },
+            {
+              "id": "c",
+              "text": "People only like meeting loud extroverts.",
+              "tag": "Extrovert myth",
+              "correct": false,
+              "why": "Quiet, warm curiosity is just as magnetic as high energy."
+            }
+          ],
+          "takeaway": "Skip the pre-apology. Focus on making the other person feel comfortable—that calms your own nerves too.",
+          "sourceIds": [
+            "a1-asccc",
+            "a11-mahaffy"
+          ],
+          "pictureThis": "Picture this: Casey walks into a coffee meetup and announces “Sorry, I'm super awkward at these!” before anyone has even handed them a napkin."
+        },
+        {
+          "id": "fi-5",
+          "deckId": "first-impressions",
+          "format": "reply",
+          "kicker": "Pick the best reply",
+          "scene": "You're meeting someone from a dating app for the first time outside a café. You spot each other from ten feet away.",
+          "question": "What makes the first five seconds feel warm and effortless?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Walk up at an easy pace, make eye contact, let a warm smile land, and say “Hey [Name], great to finally meet you.”",
+              "tag": "Warm arrival",
+              "correct": true,
+              "why": "Clear recognition, unhurried pace, and a genuine smile dissolve first-minute jitters for both people."
+            },
+            {
+              "id": "b",
+              "text": "Keep staring at your phone until you're two feet away, then look up surprised.",
+              "tag": "Guarded",
+              "correct": false,
+              "why": "Pretending not to see them adds unnecessary awkwardness right at the start."
+            },
+            {
+              "id": "c",
+              "text": "Immediately launch into a 3-minute story about parking and traffic.",
+              "tag": "Stress dump",
+              "correct": false,
+              "why": "Starting with a stress rant sets a tense mood before you've even said hello."
+            }
+          ],
+          "takeaway": "Own the first five seconds with a calm walk, eye contact, and a warm greeting—it sets the whole date's temperature.",
+          "sourceIds": [
+            "a1-asccc",
+            "a3-farmer"
+          ],
+          "pictureThis": "Picture this: You spot your app match ten feet outside the café—now begins the classic 5-second sidewalk runway where you either glide in warmly or pretend your phone screen just discovered gravity."
+        },
+        {
+          "id": "fi-6",
+          "deckId": "first-impressions",
+          "format": "rank",
+          "kicker": "Rank 3 options · Strongest → Weakest",
+          "scene": "You want to leave a good final impression after a 10-minute chat with someone new at an event.",
+          "question": "Rank these exits from most graceful (1) to least (3).",
+          "options": [
+            {
+              "id": "a",
+              "text": "“It was really good talking with you, Elena—good luck with the Austin move. I'm going to grab some water, hope to catch you again.”",
+              "tag": "Warm callback exit",
+              "rank": 1,
+              "why": "Rank #1: Names them, references something they shared, and leaves cleanly with warmth."
+            },
+            {
+              "id": "b",
+              "text": "“Anyway, I'll let you go. Nice meeting you!”",
+              "tag": "Polite but generic",
+              "rank": 2,
+              "why": "Rank #2: Totally fine and polite, though adding one personal detail makes it much more memorable."
+            },
+            {
+              "id": "c",
+              "text": "Slowly drift away while looking over their shoulder without saying goodbye.",
+              "tag": "Fade-out",
+              "rank": 3,
+              "why": "Rank #3: Drifting off leaves an unfinished, slightly cold impression."
+            }
+          ],
+          "takeaway": "A great exit has three tiny pieces: warm thanks, their name, and one callback to what they shared.",
+          "sourceIds": [
+            "a1-asccc",
+            "a10-baker"
+          ],
+          "pictureThis": "Picture this: You've had a genuinely great 10-minute chat with Elena at an event, and now you need water—time to stick the landing instead of evaporating sideways like a ninja."
+        }
+      ],
+      "art": {
+        "src": "/art/deck-first-impressions.webp",
+        "alt": "Cartoon of someone arriving calmly at a party snack table with an easy wave while a tiny guest in back juggles party cups"
+      }
+    },
+    {
+      "id": "dating-texting",
+      "title": "Dating & texting reads",
+      "shortTitle": "Dating & texting",
+      "subtitle": "Read pacing, reciprocity, mixed signals, and warm texting without overthinking.",
+      "focusTag": "1-on-1 & dating",
+      "scenarios": [
+        {
+          "id": "dt-1",
+          "deckId": "dating-texting",
+          "format": "whats-happening",
+          "kicker": "What's happening here?",
+          "scene": "You texted a match about grabbing coffee Thursday. They reply five hours later: “Thursday's packed with work, sorry! How's Saturday afternoon look for you?”",
+          "question": "How should you read this text?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Clear interest—they couldn't do Thursday and immediately offered a specific alternative.",
+              "tag": "Green light",
+              "correct": true,
+              "why": "Counter-proposing a specific day/time is one of the clearest signs of genuine interest; five hours is just a normal workday."
+            },
+            {
+              "id": "b",
+              "text": "They're blowing you off because they took five hours to reply.",
+              "tag": "Over-reading delay",
+              "correct": false,
+              "why": "Reply speed during a busy day means far less than whether they actively move plans forward."
+            },
+            {
+              "id": "c",
+              "text": "You should wait five hours before replying so you don't look too eager.",
+              "tag": "Score-keeping",
+              "correct": false,
+              "why": "Artificial delay games add friction; reply naturally when you're free."
+            }
+          ],
+          "takeaway": "Judge interest by forward momentum (like suggesting a new time), not by a stopwatch on reply minutes.",
+          "sourceIds": [
+            "a1-asccc",
+            "a2-rose"
+          ],
+          "pictureThis": "Picture this: Your match replies five hours later—“Thursday's wild with work, sorry! How's Saturday afternoon?”—while your overthinking brain is already drafting a dramatic movie monologue."
+        },
+        {
+          "id": "dt-2",
+          "deckId": "dating-texting",
+          "format": "reply",
+          "kicker": "Pick the best reply",
+          "scene": "After two great dates, they suddenly go a bit quieter for three days after a busy week. You want clarity without sounding needy or accusatory.",
+          "question": "Which text keeps both Warmth and Presence?",
+          "options": [
+            {
+              "id": "a",
+              "text": "“Hey, hope your week's calming down. Still up for that taco spot this weekend, or should we raincheck?”",
+              "tag": "Warm + direct",
+              "correct": true,
+              "why": "Light, kind, and gives them an easy yes or an honest out—zero guilt, high self-respect."
+            },
+            {
+              "id": "b",
+              "text": "“Guess you're not interested anymore? Just wish people would communicate.”",
+              "tag": "Accusatory",
+              "correct": false,
+              "why": "Assuming the worst creates tension even if they were just swamped."
+            },
+            {
+              "id": "c",
+              "text": "Send four double-texts in a row asking if everything is okay.",
+              "tag": "Anxious spiral",
+              "correct": false,
+              "why": "Stacking anxious messages puts heavy pressure on a brand-new connection."
+            }
+          ],
+          "takeaway": "When signals feel mixed, send one calm, warm check-in with an easy out—then respect whatever answer comes back.",
+          "sourceIds": [
+            "a1-asccc",
+            "a3-farmer"
+          ],
+          "pictureThis": "Picture this: Two great dates in, their texts slow down during a chaotic work week, and your thumb hovers over the keyboard deciding between calm clarity and a four-part courtroom inquiry."
+        },
+        {
+          "id": "dt-3",
+          "deckId": "dating-texting",
+          "format": "rank",
+          "kicker": "Rank 3 options · Strongest → Weakest",
+          "scene": "You matched on a dating app. Their profile mentions they're hunting for the best iced matcha in the city and recently visited Oaxaca.",
+          "question": "Rank these first messages from strongest (1) to weakest (3).",
+          "options": [
+            {
+              "id": "a",
+              "text": "“Two urgent questions: who's winning the iced matcha race right now, and did Oaxaca ruin local tacos for you?”",
+              "tag": "Playful + profile-specific",
+              "rank": 1,
+              "why": "Rank #1: Proves you actually read their profile, feels light and fun, and gives two easy hooks to answer."
+            },
+            {
+              "id": "b",
+              "text": "“Hey! Cool profile, I love Oaxaca too. How's your week?”",
+              "tag": "Friendly but generic",
+              "rank": 2,
+              "why": "Rank #2: Nice enough, but “how's your week” puts the work on them to make it interesting."
+            },
+            {
+              "id": "c",
+              "text": "“Hey”",
+              "tag": "Zero hook",
+              "rank": 3,
+              "why": "A lone “Hey” lands like a plain rice cake in a bakery full of croissants. Rank #3: Gives them nothing to respond to and blends into a hundred identical messages."
+            }
+          ],
+          "takeaway": "A great first message does two things: notices one real detail from their profile and makes replying effortless.",
+          "sourceIds": [
+            "a10-baker",
+            "a9-learnimprov"
+          ],
+          "pictureThis": "Picture this: You match with someone whose profile features an iced matcha quest and a recent trip to Oaxaca—and your thumbs are dangerously close to typing a lone, tragic “Hey.”",
+          "art": {
+            "src": "/art/scene-dt-3.webp",
+            "alt": "Cartoon of a glowing smartphone floating between a frosty iced matcha cup and a plate of two stylized tacos"
+          }
+        },
+        {
+          "id": "dt-4",
+          "deckId": "dating-texting",
+          "format": "signal",
+          "kicker": "Spot the signal",
+          "scene": "You've sent three thoughtful messages with questions over two days. They reply warmly to each one (“Haha yes totally!” / “Sounds fun!”) but never ask you anything back or suggest meeting.",
+          "question": "What does this reciprocity pattern usually mean?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Low investment—either they're lukewarm or not a big texter. Time to test with one simple invite to meet or video-chat.",
+              "tag": "Test momentum",
+              "correct": true,
+              "why": "Instead of texting forever into one-sided replies, offer one concrete low-stakes step (a quick video vibe check or coffee). Their answer tells you everything."
+            },
+            {
+              "id": "b",
+              "text": "Send much longer paragraphs so they'll open up.",
+              "tag": "Over-investing",
+              "correct": false,
+              "why": "Matching short replies with long essays widens the imbalance."
+            },
+            {
+              "id": "c",
+              "text": "They're definitely deeply into you, just shy forever.",
+              "tag": "Wishful guessing",
+              "correct": false,
+              "why": "Guessing wastes weeks; one clear, friendly invite gives you real data."
+            }
+          ],
+          "takeaway": "Match energy and move toward a real conversation. One simple invite beats twenty days of lukewarm texting.",
+          "sourceIds": [
+            "a1-asccc",
+            "a2-rose"
+          ],
+          "pictureThis": "Picture this: You've been lobbing thoughtful questions across the texting net for two days, and they keep tapping back cheerful one-liners like “Haha totally!” without ever serving the ball back."
+        },
+        {
+          "id": "dt-5",
+          "deckId": "dating-texting",
+          "format": "reply",
+          "kicker": "Pick the best reply",
+          "scene": "You had a great first date and want to follow up without overthinking it.",
+          "question": "Which post-date text lands best?",
+          "options": [
+            {
+              "id": "a",
+              "text": "“Had a really good time tonight—still laughing about the waiter's salsa warning. Let's do it again soon.”",
+              "tag": "Warm + specific callback",
+              "correct": true,
+              "why": "Clear interest, zero games, and a shared inside-moment callback that brings the good feeling right back."
+            },
+            {
+              "id": "b",
+              "text": "Say nothing for four days to seem mysterious.",
+              "tag": "Artificial distance",
+              "correct": false,
+              "why": "Playing hard to get often just reads as uninterested."
+            },
+            {
+              "id": "c",
+              "text": "“Did you actually have fun or were you just being polite? I felt like I talked too much.”",
+              "tag": "Seeking reassurance",
+              "correct": false,
+              "why": "Asking them to grade your performance puts an awkward weight on a nice night."
+            }
+          ],
+          "takeaway": "Clear, warm appreciation + one specific moment from the date = confident, attractive follow-up.",
+          "sourceIds": [
+            "a1-asccc",
+            "a10-baker"
+          ],
+          "pictureThis": "Picture this: You just got home from a genuinely fun first date where the waiter warned you both about the nuclear salsa—now you're staring at your phone wondering when and what to text."
+        },
+        {
+          "id": "dt-6",
+          "deckId": "dating-texting",
+          "format": "whats-happening",
+          "kicker": "What's happening here?",
+          "scene": "On a first date, someone shares a light personal story about switching careers. You respond by opening up for 10 minutes about a painful breakup from last year.",
+          "question": "Why did the vibe suddenly cool down?",
+          "options": [
+            {
+              "id": "a",
+              "text": "You jumped three rungs up the self-disclosure ladder faster than the trust level.",
+              "tag": "Disclosure mismatch",
+              "correct": true,
+              "why": "Healthy intimacy builds in matched steps (social penetration). Matching their depth—or going just half a step deeper—keeps both people comfortable."
+            },
+            {
+              "id": "b",
+              "text": "You should never share anything personal on a first date.",
+              "tag": "Stay robotic",
+              "correct": false,
+              "why": "Warm, real sharing builds chemistry—the key is pacing it to match theirs."
+            },
+            {
+              "id": "c",
+              "text": "They don't care about emotional depth.",
+              "tag": "Wrong read",
+              "correct": false,
+              "why": "Even emotionally deep people need trust to build step by step."
+            }
+          ],
+          "takeaway": "Match the other person's depth on the disclosure ladder, then invite them to share the next rung.",
+          "sourceIds": [
+            "a1-asccc",
+            "a2-rose"
+          ],
+          "pictureThis": "Picture this: Your date shares a breezy story about switching careers, and suddenly you're ten minutes deep into a full director's-cut documentary of last year's breakup while the appetizers go cold."
+        }
+      ],
+      "art": {
+        "src": "/art/deck-dating-texting.webp",
+        "alt": "Cartoon of a relaxed person on a sofa holding a glowing cyan phone while ignoring tiny floating stopwatches overhead"
+      }
+    },
+    {
+      "id": "humor-recovery",
+      "title": "Humor & recovery from awkward moments",
+      "shortTitle": "Humor & recovery",
+      "subtitle": "Use 'Yes, and' banter and turn stumbles into warmth instead of cringing.",
+      "focusTag": "Playfulness",
+      "scenarios": [
+        {
+          "id": "hr-1",
+          "deckId": "humor-recovery",
+          "format": "reply",
+          "kicker": "Pick the best reply",
+          "scene": "You walk into a coffee shop to meet a friend and accidentally push hard on a door clearly marked PULL. They saw the whole thing.",
+          "question": "Which recovery turns the stumble into instant charm?",
+          "options": [
+            {
+              "id": "a",
+              "text": "(grin, slight bow) “Just testing the structural integrity. Good news, it passed.”",
+              "tag": "Light ownership",
+              "correct": true,
+              "why": "Owning a tiny blunder with a relaxed grin shows high Presence—you're secure enough to laugh with the moment."
+            },
+            {
+              "id": "b",
+              "text": "“Ugh, I'm such an idiot, why do they even make doors like that, so embarrassing…”",
+              "tag": "Spiraling",
+              "correct": false,
+              "why": "Spiraling over a door push stretches a 1-second comedy blip into a three-act tragedy. Over-apologizing stretches a 1-second blip into an awkward minute."
+            },
+            {
+              "id": "c",
+              "text": "Pretend it didn't happen and look annoyed.",
+              "tag": "Stiff denial",
+              "correct": false,
+              "why": "Getting defensive over a harmless slip makes the room tense."
+            }
+          ],
+          "takeaway": "Awkward moments only stay awkward when you fight them. Name it lightly, smile, and move on.",
+          "sourceIds": [
+            "a9-learnimprov",
+            "a11-mahaffy"
+          ],
+          "pictureThis": "Picture this: You stride confidently up to the café, lean your whole shoulder into a glass door clearly marked PULL, bounce off like a cartoon cat, and lock eyes with your friend laughing inside.",
+          "art": {
+            "src": "/art/scene-hr-1.webp",
+            "alt": "Cartoon of someone leaning full weight into a pull-only glass cafe door and grinning at their laughing friend inside"
+          }
+        },
+        {
+          "id": "hr-2",
+          "deckId": "humor-recovery",
+          "format": "reply",
+          "kicker": "Pick the best reply",
+          "scene": "Your date playfully jokes, “Okay, confess—how long did it take you to pick out that shirt?”",
+          "question": "Which reply uses improv's “Yes, and” to keep the banter warm?",
+          "options": [
+            {
+              "id": "a",
+              "text": "“Honestly? Three outfit changes and a consultation with my dog. He voted for this one.”",
+              "tag": "Yes, and playfulness",
+              "correct": true,
+              "why": "You accept the playful premise and add a fun image—no defensiveness, instant spark."
+            },
+            {
+              "id": "b",
+              "text": "“Like ten seconds, I don't really care about clothes.”",
+              "tag": "Blocking the bit",
+              "correct": false,
+              "why": "Shutting down a light tease with a flat factual answer kills the playful energy."
+            },
+            {
+              "id": "c",
+              "text": "“Why, does it look bad?”",
+              "tag": "Taking it personally",
+              "correct": false,
+              "why": "Turning a light tease into self-doubt forces them to backtrack and apologize."
+            }
+          ],
+          "takeaway": "When someone teases you warmly, don't defend—accept the joke and exaggerate it by 10%.",
+          "sourceIds": [
+            "a9-learnimprov",
+            "a1-asccc"
+          ],
+          "pictureThis": "Picture this: Your date grins and teases, “Okay, confess—how long did it take you to pick out that shirt?”—a playful little snowball lobbed gently right into your hands."
+        },
+        {
+          "id": "hr-3",
+          "deckId": "humor-recovery",
+          "format": "whats-happening",
+          "kicker": "What's happening here?",
+          "scene": "During dinner, the conversation hits a 5-second quiet lull. One person tenses up and blurts out a random trivia fact; the other simply takes a sip of water, smiles, and says, “Okay, random question—what's the best meal you've had all year?”",
+          "question": "Why does the second approach feel so much smoother?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Treating a lull as normal removes the tension, and a fresh, easy question restarts the flow naturally.",
+              "tag": "Calm reset",
+              "correct": true,
+              "why": "Silence isn't failure. Staying relaxed through a lull signals Presence, and a warm pivot brings people right back in."
+            },
+            {
+              "id": "b",
+              "text": "Because trivia facts are always boring.",
+              "tag": "Topic rule",
+              "correct": false,
+              "why": "It's the anxious energy behind blurting, not trivia itself, that makes a lull feel bumpy."
+            },
+            {
+              "id": "c",
+              "text": "Because good conversations never have quiet moments.",
+              "tag": "No-silence myth",
+              "correct": false,
+              "why": "Comfortable pauses are a sign of ease, not a problem to panic over."
+            }
+          ],
+          "takeaway": "Lulls happen in every good conversation. Take a breath, smile, and drop in one easy, playful question.",
+          "sourceIds": [
+            "a9-learnimprov",
+            "a11-mahaffy"
+          ],
+          "pictureThis": "Picture this: Mid-dinner, the conversation hits a five-second quiet lull and you can almost hear a single cricket tuning up its violin behind the breadbasket."
+        },
+        {
+          "id": "hr-4",
+          "deckId": "humor-recovery",
+          "format": "rank",
+          "kicker": "Rank 3 options · Strongest → Weakest",
+          "scene": "You blank on the name of someone you met twice before, and they walk right up saying “Hey! Good to see you!”",
+          "question": "Rank these recoveries from smoothest (1) to roughest (3).",
+          "options": [
+            {
+              "id": "a",
+              "text": "(warm smile) “Good to see you too! I'm totally blanking on your name for a second—remind me?”",
+              "tag": "Honest + warm",
+              "rank": 1,
+              "why": "Rank #1: Direct, warm, and respectful. Almost everyone forgives an honest 2-second ask."
+            },
+            {
+              "id": "b",
+              "text": "“Hey… buddy! How's it going?” (trying to hide it for 15 minutes)",
+              "tag": "Awkward dodge",
+              "rank": 2,
+              "why": "Rank #2: Works briefly, but creates growing anxiety and gets painful if you need to introduce them."
+            },
+            {
+              "id": "c",
+              "text": "Guess the wrong name with full confidence and keep using it.",
+              "tag": "Wrong guess",
+              "rank": 3,
+              "why": "Calling someone the wrong name with full confidence is like wearing a nametag that says someone else's name. Rank #3: Calling someone the wrong name repeatedly feels careless and awkward to correct."
+            }
+          ],
+          "takeaway": "Honest warmth beats pretending. Ask early with a smile, repeat it once, and move right into the chat.",
+          "sourceIds": [
+            "a1-asccc",
+            "a11-mahaffy"
+          ],
+          "pictureThis": "Picture this: Someone you've met twice walks up beaming “Hey! Good to see you!” while the name-tag slot in your brain displays nothing but a cheerful blank white sticker.",
+          "art": {
+            "src": "/art/scene-hr-4.webp",
+            "alt": "Cartoon of two people waving warmly while a blank glowing cyan name badge floats above one head with a tiny question cloud"
+          }
+        },
+        {
+          "id": "hr-5",
+          "deckId": "humor-recovery",
+          "format": "signal",
+          "kicker": "Spot the signal",
+          "scene": "Someone tries a light joke at a group table and it lands with only polite chuckles instead of a big laugh.",
+          "question": "What distinguishes warm, likable humor from edgy or awkward humor?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Punching sideways or lightly at yourself, and smiling through a joke that doesn't land instead of doubling down.",
+              "tag": "Affiliative + easy",
+              "correct": true,
+              "why": "Warm humor brings people together and never makes someone else the butt of the joke. If a line misses, a quick grin lets it pass effortlessly."
+            },
+            {
+              "id": "b",
+              "text": "Explaining why the joke was actually funny so people get it.",
+              "tag": "Over-explaining",
+              "correct": false,
+              "why": "Explaining a flat joke locks everyone in the awkward moment."
+            },
+            {
+              "id": "c",
+              "text": "Roasting the quietest person at the table to get a bigger laugh.",
+              "tag": "Punching down",
+              "correct": false,
+              "why": "Teasing someone at their expense destroys Warmth and trust."
+            }
+          ],
+          "takeaway": "Keep humor inclusive and light. If a joke misses, grin and keep moving—confidence makes even a miss charming.",
+          "sourceIds": [
+            "a9-learnimprov",
+            "a2-rose"
+          ],
+          "pictureThis": "Picture this: Someone drops a light joke at a group table and instead of a roar of laughter, it gets two polite chuckles and a distant clink of a fork."
+        },
+        {
+          "id": "hr-6",
+          "deckId": "humor-recovery",
+          "format": "reply",
+          "kicker": "Pick the best reply",
+          "scene": "You accidentally talk over someone at the exact same moment you both start speaking.",
+          "question": "What's the cleanest reset?",
+          "options": [
+            {
+              "id": "a",
+              "text": "(small smile, open hand) “Go ahead—I want to hear yours first.”",
+              "tag": "Graceful yield",
+              "correct": true,
+              "why": "Warm, decisive, and ends the “no, you go” loop in two seconds."
+            },
+            {
+              "id": "b",
+              "text": "Talk louder to finish your sentence over theirs.",
+              "tag": "Steamrolling",
+              "correct": false,
+              "why": "Talking over someone signals low Warmth and makes them feel unheard."
+            },
+            {
+              "id": "c",
+              "text": "“Oh my gosh, I'm so sorry, I always interrupt, never mind, mine was dumb anyway.”",
+              "tag": "Over-apologizing",
+              "correct": false,
+              "why": "Turning a normal overlap into self-criticism makes the other person feel guilty for speaking."
+            }
+          ],
+          "takeaway": "Overlaps happen all the time. Smile, yield cleanly in one sentence, and actually listen.",
+          "sourceIds": [
+            "a10-baker",
+            "a1-asccc"
+          ],
+          "pictureThis": "Picture this: You and your friend start speaking at the exact same millisecond, triggering the classic “No, you go—no, YOU go” hallway traffic jam."
+        }
+      ],
+      "art": {
+        "src": "/art/deck-humor-recovery.webp",
+        "alt": "Cartoon of someone who pushed a pull-only glass cafe door grinning and taking a playful bow while their friend laughs"
+      }
+    },
+    {
+      "id": "group-workplace",
+      "title": "Group & workplace presence",
+      "shortTitle": "Groups & work",
+      "subtitle": "Hold the floor calmly, bring quiet voices in, and handle pushback with ease.",
+      "focusTag": "Rooms & teams",
+      "scenarios": [
+        {
+          "id": "gw-1",
+          "deckId": "group-workplace",
+          "format": "reply",
+          "kicker": "Pick the best reply",
+          "scene": "In a 6-person meeting, you start sharing an idea and a louder colleague cuts in mid-sentence.",
+          "question": "How do you reclaim the floor with calm Presence and Warmth?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Hold a calm gaze, wait one beat, and say evenly: “Hold that thought, Chris—let me finish this last piece, then I'd love your take.”",
+              "tag": "Firm + warm",
+              "correct": true,
+              "why": "Using their name calmly holds your space (Presence) while inviting their input next (Warmth)."
+            },
+            {
+              "id": "b",
+              "text": "Go completely silent for the rest of the meeting.",
+              "tag": "Disappearing",
+              "correct": false,
+              "why": "Checking out hides your contribution and reinforces being talked over."
+            },
+            {
+              "id": "c",
+              "text": "Snap back: “I was talking! Can you let me finish for once?”",
+              "tag": "Reactive",
+              "correct": false,
+              "why": "Heat shifts the room's focus from your idea to the tension."
+            }
+          ],
+          "takeaway": "Calm boundary + warm handoff: “Let me finish this last piece, then I want to hear your take.”",
+          "sourceIds": [
+            "a1-asccc",
+            "a20-saylor"
+          ],
+          "pictureThis": "Picture this: You're halfway through a crisp point in a 6-person meeting when Chris pops halfway out of their chair mid-sentence like a toaster springing early.",
+          "art": {
+            "src": "/art/scene-gw-1.webp",
+            "alt": "Cartoon at a conference table where a colleague pops up mid-interruption while the speaker calmly raises one polite open hand"
+          }
+        },
+        {
+          "id": "gw-2",
+          "deckId": "group-workplace",
+          "format": "signal",
+          "kicker": "Spot the signal",
+          "scene": "At a group dinner of five, one person hasn't spoken in ten minutes while two others trade inside jokes.",
+          "question": "What move makes you the quiet center of gravity at the table?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Turn toward the quiet person with a warm look and ask: “Maya, you've been quiet over there—what's your take on this?”",
+              "tag": "Spotlight sharing",
+              "correct": true,
+              "why": "Noticing who's left out and inviting them in by name is high-status Warmth—everyone at the table feels safer around you."
+            },
+            {
+              "id": "b",
+              "text": "Try to tell an even louder story to top the inside jokes.",
+              "tag": "Competing for air",
+              "correct": false,
+              "why": "Competing for the spotlight narrows the room instead of opening it."
+            },
+            {
+              "id": "c",
+              "text": "Point out loudly: “Hey everyone, Maya hasn't said a word all night!”",
+              "tag": "Putting on the spot",
+              "correct": false,
+              "why": "Calling attention to their silence embarrasses them instead of giving them an easy doorway in."
+            }
+          ],
+          "takeaway": "Charismatic people in groups don't hoard the spotlight—they aim it gently at whoever hasn't been included yet.",
+          "sourceIds": [
+            "a11-mahaffy",
+            "a1-asccc"
+          ],
+          "pictureThis": "Picture this: At a five-person dinner, two friends are ten minutes deep into an inside-joke tournament while Maya sits quietly at the corner twirling her napkin."
+        },
+        {
+          "id": "gw-3",
+          "deckId": "group-workplace",
+          "format": "rank",
+          "kicker": "Rank 3 options · Strongest → Weakest",
+          "scene": "Your manager asks in a team huddle, “How's the new workflow going?” You have one clear concern and one suggestion.",
+          "question": "Rank these updates from most compelling (1) to least (3).",
+          "options": [
+            {
+              "id": "a",
+              "text": "“Two wins and one snag: handoffs are faster, but the afternoon check-in is bottlenecking us. Moving it to 10 a.m. would free up an hour.”",
+              "tag": "Structured + concise",
+              "rank": 1,
+              "why": "Rank #1: Clear headline, balanced view, and a concrete solution in two sentences."
+            },
+            {
+              "id": "b",
+              "text": "Give a 4-minute chronological play-by-play of every email from Monday through Thursday before getting to the bottleneck.",
+              "tag": "Buried point",
+              "rank": 2,
+              "why": "A 4-minute email play-by-play puts the whole huddle into screensaver mode. Rank #2: Listeners tune out before you ever reach the actual insight."
+            },
+            {
+              "id": "c",
+              "text": "“Honestly, it's kind of a mess and nobody likes the afternoon check-in.”",
+              "tag": "Blunt vent",
+              "rank": 3,
+              "why": "Rank #3: Venting without specifics or a solution sounds reactive rather than grounded."
+            }
+          ],
+          "takeaway": "Lead with the headline, name one clear snag, and offer one practical fix—concise clarity reads as leadership.",
+          "sourceIds": [
+            "a20-saylor",
+            "a4-misner"
+          ],
+          "pictureThis": "Picture this: Your manager asks for a quick huddle update, and you can either deliver a crisp two-sentence headline or take everyone on a scenic 4-minute tour of Tuesday's inbox."
+        },
+        {
+          "id": "gw-4",
+          "deckId": "group-workplace",
+          "format": "whats-happening",
+          "kicker": "What's happening here?",
+          "scene": "When presenting a short update to four colleagues, Riley keeps their eyes locked solely on the most senior person in the room and ignores the other three.",
+          "question": "What effect does this have on the group?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The other three check out, and even the senior person notices Riley isn't reading the whole room.",
+              "tag": "Narrow gaze",
+              "correct": true,
+              "why": "Holding eye contact with one person for a full sentence, then moving calmly to the next, makes every person feel included."
+            },
+            {
+              "id": "b",
+              "text": "It's always best to focus only on the decision-maker.",
+              "tag": "Tunnel vision",
+              "correct": false,
+              "why": "Decision-makers watch how well you engage the whole team, not just them."
+            },
+            {
+              "id": "c",
+              "text": "Riley should look at the ceiling to stay neutral.",
+              "tag": "No eye contact",
+              "correct": false,
+              "why": "Avoiding eye contact completely loses both Warmth and Presence."
+            }
+          ],
+          "takeaway": "In groups, give one complete thought per person: steady eye contact for 3–5 seconds, then move smoothly to the next.",
+          "sourceIds": [
+            "a4-misner",
+            "a12-carnegie"
+          ],
+          "pictureThis": "Picture this: During a four-person update, Riley locks laser eye contact exclusively onto the most senior person while the other three teammates slowly turn into decorative houseplants."
+        },
+        {
+          "id": "gw-5",
+          "deckId": "group-workplace",
+          "format": "reply",
+          "kicker": "Pick the best reply",
+          "scene": "A coworker asks if you can take on an extra task today, and your plate is genuinely full.",
+          "question": "Which 'no' protects your boundary without sounding cold?",
+          "options": [
+            {
+              "id": "a",
+              "text": "“I'd like to help, and I'm at capacity until 4 today. I can jump on it first thing tomorrow, or point you to the template now.”",
+              "tag": "Warm + clear boundary",
+              "correct": true,
+              "why": "Clear, respectful, no guilt-rambling, and offers a realistic alternative."
+            },
+            {
+              "id": "b",
+              "text": "“Sure, I guess I can squeeze it in…” (while feeling resentful all afternoon)",
+              "tag": "Resentful yes",
+              "correct": false,
+              "why": "Saying yes when you're maxed out erodes both your energy and your reliability."
+            },
+            {
+              "id": "c",
+              "text": "“No, I'm way too busy, ask someone else.”",
+              "tag": "Abrupt wall",
+              "correct": false,
+              "why": "Protects your time, but the sharp tone leaves unnecessary friction."
+            }
+          ],
+          "takeaway": "Kind assertiveness is clear and brief: appreciate the ask, state your limit calmly, and offer what you can do.",
+          "sourceIds": [
+            "a1-asccc",
+            "a20-saylor"
+          ],
+          "pictureThis": "Picture this: Your calendar is already stacked like a game of Tetris on level 9, and a coworker strolls over asking if you can squeeze in “one quick extra thing” today."
+        },
+        {
+          "id": "gw-6",
+          "deckId": "group-workplace",
+          "format": "whats-happening",
+          "kicker": "What's happening here?",
+          "scene": "At a group hangout, someone shares a great idea you had mentioned five minutes earlier, and everyone starts nodding at them.",
+          "question": "What's the highest-Presence way to handle it?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Build on it calmly: “Glad that resonated—building on that point, here's how we could actually pull it off…”",
+              "tag": "Own & extend",
+              "correct": true,
+              "why": "Extending the idea calmly reclaims leadership without sounding petty or territorial."
+            },
+            {
+              "id": "b",
+              "text": "Interrupt with “Hey, I literally just said that five minutes ago!”",
+              "tag": "Defensive callout",
+              "correct": false,
+              "why": "Calling it out sharply often makes the room uncomfortable rather than winning credit."
+            },
+            {
+              "id": "c",
+              "text": "Never mention your ideas in that group again.",
+              "tag": "Withdrawing",
+              "correct": false,
+              "why": "Pulling back punishes yourself instead of strengthening your voice."
+            }
+          ],
+          "takeaway": "When your idea gets echoed, step in calmly and take it one step further—people follow the person who moves it forward.",
+          "sourceIds": [
+            "a20-saylor",
+            "a1-asccc"
+          ],
+          "pictureThis": "Picture this: Five minutes after you floated an idea at a group hangout, someone else says the exact same thing slightly louder and the whole circle nods like they just invented fire."
+        }
+      ],
+      "art": {
+        "src": "/art/deck-group-workplace.webp",
+        "alt": "Cartoon of five people at a round table where one calmly aims a small cyan spotlight toward the quietest person"
+      }
+    }
+  ]
+}

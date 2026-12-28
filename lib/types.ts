@@ -157,6 +157,10 @@ export type AppState = {
    * Optional (added in Dating & 1-on-1 Expansion). Safely migrated for older saves.
    */
   datingPack?: DatingPackState;
+  /**
+   * Optional (added in Decode Charisma Library expansion). Safely migrated for older saves.
+   */
+  decodeLibrary?: DecodeLibraryState;
 };
 
 export type DayCompleteMoment = {
@@ -286,4 +290,81 @@ export type DatingPackState = {
   decodeAnswers: Record<string, string>;
   videoChecklist: Record<string, boolean>;
   sessionComplete: PackSessionCompleteMoment | null;
+};
+
+export type DecodeLibraryFormat = "reply" | "signal" | "rank" | "whats-happening";
+
+export type DecodeChoiceOption = {
+  id: string;
+  text: string;
+  tag: string;
+  correct: boolean;
+  why: string;
+};
+
+export type DecodeRankOption = {
+  id: string;
+  text: string;
+  tag: string;
+  rank: 1 | 2 | 3;
+  why: string;
+};
+
+export type DecodeArt = {
+  src: string;
+  alt: string;
+};
+
+export type DecodeLibraryScenario = {
+  id: string;
+  deckId: string;
+  format: DecodeLibraryFormat;
+  kicker: string;
+  pictureThis?: string;
+  scene: string;
+  art?: DecodeArt;
+  question: string;
+  options: (DecodeChoiceOption | DecodeRankOption)[];
+  takeaway: string;
+  sourceIds: string[];
+};
+
+export type DecodeLibraryDeck = {
+  id: string;
+  title: string;
+  shortTitle: string;
+  subtitle: string;
+  focusTag: string;
+  art?: DecodeArt;
+  scenarios: DecodeLibraryScenario[];
+};
+
+export type ScenarioHistoryEntry = {
+  attempts: number;
+  correct: number;
+  lastResult: "right" | "wrong";
+  lastSeenDate: string;
+  nextReviewDate: string;
+  streak: number;
+};
+
+export type DecodeRunState = {
+  kind: "daily" | "deck";
+  deckId: string | null;
+  date: string;
+  scenarioIds: string[];
+  index: number;
+  answers: Record<string, string>;
+  results: Record<string, boolean>;
+  completed: boolean;
+};
+
+export type DecodeLibraryState = {
+  open: boolean;
+  returnTab: "today" | "progress";
+  activeRun: DecodeRunState | null;
+  daily: DecodeRunState | null;
+  deckRuns: Record<string, DecodeRunState>;
+  history: Record<string, ScenarioHistoryEntry>;
+  dailyCompletedDates: string[];
 };
