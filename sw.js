@@ -1,5 +1,19 @@
-const CACHE = "charmlab-v7";
-const PRECACHE = ["/", "/manifest.json", "/icons/icon-192.png", "/icons/icon-512.png", "/icons/apple-touch-icon.png"];
+const CACHE = "charmlab-v8";
+const PRECACHE = [
+  "/",
+  "/manifest.json",
+  "/icons/icon-192.png",
+  "/icons/icon-512.png",
+  "/icons/apple-touch-icon.png",
+  "/art/deck-warmth-presence.webp",
+  "/art/deck-voice-pacing.webp",
+  "/art/deck-body-signals.webp",
+  "/art/deck-listening-followups.webp",
+  "/art/deck-first-impressions.webp",
+  "/art/deck-dating-texting.webp",
+  "/art/deck-humor-recovery.webp",
+  "/art/deck-group-workplace.webp",
+];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
