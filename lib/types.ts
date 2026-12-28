@@ -153,6 +153,10 @@ export type AppState = {
    * for the rest of that calendar day. Older saves simply don't have it.
    */
   dayComplete?: DayCompleteMoment | null;
+  /**
+   * Optional (added in Dating & 1-on-1 Expansion). Safely migrated for older saves.
+   */
+  datingPack?: DatingPackState;
 };
 
 export type DayCompleteMoment = {
@@ -190,4 +194,96 @@ export type DecodeState = {
   goal: DecodeGoal | null;
   card: DecodeCard | null;
   completedAt: string | null;
+};
+
+export type PackDecodeOption = {
+  id: string;
+  text: string;
+  tag: string;
+  correct: boolean;
+  why: string;
+};
+
+export type PackDecodeScenario = {
+  id: string;
+  kind: "choice" | "sort";
+  kicker: string;
+  scene: string;
+  question: string;
+  options: PackDecodeOption[];
+  takeaway: string;
+};
+
+export type VideoCheckItem = {
+  id: string;
+  label: string;
+  tip: string;
+};
+
+export type PackBlock = {
+  id: string;
+  title: string;
+  minutes: number;
+  seconds: number;
+  kind: "warmup" | "decode" | "speak" | "world";
+  instructions: string[];
+  prompt: string;
+  successCue: string;
+  lab?: "voice" | "camera" | "none";
+  scenarios?: PackDecodeScenario[];
+  videoChecklist?: VideoCheckItem[];
+};
+
+export type PackSessionPlan = {
+  id: number;
+  title: string;
+  subtitle: string;
+  whyItMatters: string;
+  sources: string[];
+  winLine: string;
+  liveMicroRep: string;
+  fullBlocks: PackBlock[];
+  quickBlocks: PackBlock[];
+};
+
+export type CreditSource = {
+  id: string;
+  title: string;
+  author: string;
+  url: string;
+  license: string;
+  licenseUrl: string;
+  attribution: string;
+  usedIn: string;
+};
+
+export type PackSessionState = {
+  sessionId: number;
+  mode: SessionMode;
+  blockId: string;
+  remainingSeconds: number;
+  elapsedSeconds: number;
+  running: boolean;
+  completedBlockIds: string[];
+  startedAt: string;
+};
+
+export type PackSessionCompleteMoment = {
+  sessionId: number;
+  date: string;
+  win: string;
+  dismissed: boolean;
+};
+
+export type DatingPackState = {
+  open: boolean;
+  preferredMode: SessionMode;
+  activeSession: PackSessionState | null;
+  completedSessions: Record<string, DayCompletion>;
+  completedBlockIdsBySession: Record<string, string[]>;
+  quickModeCompletedSessions: number[];
+  liveMicroRepDone: Record<string, boolean>;
+  decodeAnswers: Record<string, string>;
+  videoChecklist: Record<string, boolean>;
+  sessionComplete: PackSessionCompleteMoment | null;
 };

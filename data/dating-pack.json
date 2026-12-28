@@ -1,0 +1,1614 @@
+{
+  "packId": "dating-1on1",
+  "title": "Dating & 1-on-1 Expansion",
+  "subtitle": "7 pause-and-resume sessions for warm chemistry, real curiosity, and calm boundaries.",
+  "unlockedAnytime": true,
+  "fullMinutes": 16,
+  "quickMinutes": 5,
+  "credits": [
+    {
+      "id": "asccc-oeri",
+      "title": "Interpersonal Communication: Context and Connection",
+      "author": "ASCCC Open Educational Resources Initiative",
+      "url": "https://socialsci.libretexts.org/Bookshelves/Communication/Interpersonal_Communication/Interpersonal_Communication%3A_Context_and_Connection-OERI",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "attribution": "Adapted from Interpersonal Communication: Context and Connection by the ASCCC Open Educational Resources Initiative, CC BY-SA 4.0. Changes: concepts adapted into original 1-on-1 practice drills (confirming vs. disconfirming climate, self-disclosure ladder). Any adapted text is shared under CC BY-SA 4.0.",
+      "usedIn": "Sessions 3 & 4"
+    },
+    {
+      "id": "rose-2025",
+      "title": "Communication in Practice",
+      "author": "Jeremy Rose (University of Minnesota Libraries Publishing, 2025)",
+      "url": "https://open.lib.umn.edu/commpractice/",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "Adapted from Communication in Practice by Jeremy Rose, CC BY 4.0. Changes: shortened into first-impression, nonverbal warmth, and active-listening exercises.",
+      "usedIn": "Sessions 1 & 2"
+    },
+    {
+      "id": "farmer-2025",
+      "title": "Oral/Interpersonal Communication",
+      "author": "Darrel Farmer (WisTech Open, 2025)",
+      "url": "https://wtcs.pressbooks.pub/communications/",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "Adapted from Oral/Interpersonal Communication by Darrel Farmer, CC BY 4.0. Changes: listening modes, clarifying ambiguous messages, and kind assertiveness turned into 1-on-1 drills.",
+      "usedIn": "Sessions 5 & 7"
+    },
+    {
+      "id": "misner-carr-2023",
+      "title": "Messages that Matter: Public Speaking in the Information Age (3rd ed.)",
+      "author": "Josh Misner & Geoff Carr (North Idaho College, 2023)",
+      "url": "https://idaho.pressbooks.pub/messagesthatmatter/",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "Adapted from Messages that Matter by Josh Misner & Geoff Carr, CC BY 4.0. Changes: pre-conversation nerves and vocal pacing ideas turned into short warmups.",
+      "usedIn": "Session 1"
+    },
+    {
+      "id": "palni-psdp",
+      "title": "Public Speaking and Democratic Participation (2nd ed.)",
+      "author": "Abbott, McDorman, Timmerman & Lamberton (PALNI Open Press)",
+      "url": "https://pressbooks.palni.org/publicspeakinganddemocraticparticipation/",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "Adapted from Public Speaking and Democratic Participation by Abbott, McDorman, Timmerman & Lamberton, CC BY 4.0. Changes: televisual framing, angle, and lighting principles adapted into a video-chat setup checklist.",
+      "usedIn": "Session 7"
+    },
+    {
+      "id": "learnimprov",
+      "title": "LearnImprov.com",
+      "author": "LearnImprov.com contributors",
+      "url": "https://www.learnimprov.com/",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "attribution": "Improv principles (Listen–Accept–Commit–Extend and 'Yes, and') adapted from LearnImprov.com, CC BY-SA 4.0. Any adapted text is shared under CC BY-SA 4.0.",
+      "usedIn": "Session 6"
+    },
+    {
+      "id": "baker-1907",
+      "title": "The Art of Conversation: Twelve Golden Rules",
+      "author": "Josephine Turck Baker (1907)",
+      "url": "https://www.gutenberg.org/ebooks/63995",
+      "license": "Public Domain (US)",
+      "licenseUrl": "https://www.gutenberg.org/ebooks/63995",
+      "attribution": "From The Art of Conversation: Twelve Golden Rules by Josephine Turck Baker (1907), public domain in the USA.",
+      "usedIn": "Sessions 2, 4 & 6"
+    },
+    {
+      "id": "mahaffy-1887",
+      "title": "The Principles of the Art of Conversation",
+      "author": "John Pentland Mahaffy (1887)",
+      "url": "https://www.gutenberg.org/ebooks/65638",
+      "license": "Public Domain (US)",
+      "licenseUrl": "https://www.gutenberg.org/ebooks/65638",
+      "attribution": "From The Principles of the Art of Conversation by John Pentland Mahaffy (1887), public domain in the USA.",
+      "usedIn": "Session 1"
+    }
+  ],
+  "sessions": [
+    {
+      "id": 1,
+      "title": "First-Meeting Presence",
+      "subtitle": "Calm arrival, warm greeting, and the half-beat smile",
+      "whyItMatters": "The first ten seconds of a date or 1-on-1 set the emotional temperature. Arriving unhurried and smiling half a beat after eye contact feels personal, not rehearsed.",
+      "sources": [
+        "Messages that Matter (CC BY 4.0)",
+        "Communication in Practice (CC BY 4.0)",
+        "Mahaffy, The Principles of the Art of Conversation (Public Domain)"
+      ],
+      "winLine": "You practiced an unhurried arrival and the half-beat smile that makes someone feel genuinely welcomed.",
+      "liveMicroRep": "Next time you greet someone today, pause for one calm exhale, make eye contact, wait half a beat, then let your smile arrive.",
+      "fullBlocks": [
+        {
+          "id": "dp1-b1",
+          "title": "Reset pre-meeting nerves",
+          "minutes": 2,
+          "seconds": 120,
+          "kind": "warmup",
+          "lab": "none",
+          "instructions": [
+            "Drop your shoulders and unclench your jaw. Notice any butterflies without fighting them — nerves just mean you care about showing up well.",
+            "Take three slow exhales slightly longer than your inhales (in for 4, out for 6).",
+            "Pick one simple intention: 'I'm here to see if we enjoy talking,' not 'I need to impress them.'"
+          ],
+          "prompt": "Say quietly to yourself: 'I don't need to perform. I just need to be curious and calm.'",
+          "successCue": "Your shoulders sit lower and your first sentence feels unhurried."
+        },
+        {
+          "id": "dp1-b2",
+          "title": "Decode the first 10 seconds",
+          "minutes": 5,
+          "seconds": 300,
+          "kind": "decode",
+          "lab": "none",
+          "instructions": [
+            "Tap the greeting that signals calm warmth and mutual comfort.",
+            "Notice how pacing and genuine attention beat rehearsed lines."
+          ],
+          "prompt": "Decode both first-meeting moments below.",
+          "successCue": "You can spot the difference between rushed politeness and grounded warmth.",
+          "scenarios": [
+            {
+              "id": "dp1-s1",
+              "kind": "choice",
+              "kicker": "Arrival · Coffee shop",
+              "scene": "You walk in and spot your date waving from a corner table. Which arrival lands warmest?",
+              "question": "Pick the greeting that creates immediate ease:",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Walk over briskly already talking: 'Hey! Sorry parking was wild, did you wait long? Have you ordered?'",
+                  "tag": "Rushed energy",
+                  "correct": false,
+                  "why": "Stacking three questions while still moving brings outside stress to the table before you even land."
+                },
+                {
+                  "id": "b",
+                  "text": "Walk over at an easy pace, meet their eyes, let a warm smile arrive half a beat later, and say: 'Hey — really glad we made this work.'",
+                  "tag": "Grounded + warm",
+                  "correct": true,
+                  "why": "A half-beat smile feels directed at them specifically, and one clear sentence lets both of you settle in."
+                },
+                {
+                  "id": "c",
+                  "text": "Sit down quietly with a stiff nod and immediately open the menu to avoid awkwardness.",
+                  "tag": "Guarded",
+                  "correct": false,
+                  "why": "Hiding behind the menu lowers warmth and leaves the other person guessing if you're glad to be there."
+                }
+              ],
+              "takeaway": "Land first, look second, smile half a beat after eye contact, then speak one relaxed line."
+            },
+            {
+              "id": "dp1-s2",
+              "kind": "choice",
+              "kicker": "First impression · Naturalness",
+              "scene": "You've practiced your posture and greeting. How do you keep it from feeling robotic?",
+              "question": "Which mindset keeps warmth feeling real?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Keep a mental checklist running: 'Chin level, smile wide, hold eye contact 70%.'",
+                  "tag": "Self-monitoring",
+                  "correct": false,
+                  "why": "Monitoring yourself pulls your attention inward; people feel when you're watching yourself instead of them."
+                },
+                {
+                  "id": "b",
+                  "text": "Shift focus outward: notice one real detail — the vibe of the room or something you genuinely like about meeting them.",
+                  "tag": "Outward curiosity",
+                  "correct": true,
+                  "why": "Genuine outward attention naturally softens your face and voice without forcing technique."
+                }
+              ],
+              "takeaway": "Practice the habit alone; in the moment, put 90% of your attention on the other person."
+            }
+          ]
+        },
+        {
+          "id": "dp1-b3",
+          "title": "Speak-aloud greeting rep",
+          "minutes": 5,
+          "seconds": 300,
+          "kind": "speak",
+          "lab": "voice",
+          "instructions": [
+            "Practice your first two lines out loud at a calm pace — optional Voice Lab below if you want a level & pause check.",
+            "Leave a clean 1-second pause after your greeting before asking your first light question.",
+            "Do three easy takes until it sounds like your normal voice on a good day."
+          ],
+          "prompt": "'Hey [name], really good to finally meet you.' [1-second pause] 'How was your trip over here?'",
+          "successCue": "Clear volume, unhurried pace, and a real pause between sentences."
+        },
+        {
+          "id": "dp1-b4",
+          "title": "Lock in today's micro-rep",
+          "minutes": 4,
+          "seconds": 240,
+          "kind": "world",
+          "lab": "none",
+          "instructions": [
+            "Picture one real greeting you'll have today — a barista, coworker, friend, or date.",
+            "Rehearse the exact sequence once: exhale → eye contact → half-beat smile → one unhurried line.",
+            "No perfection required. One calm greeting is a complete win."
+          ],
+          "prompt": "Name the next person you'll greet today and try the half-beat smile once.",
+          "successCue": "You notice the other person visibly relax when you slow down."
+        }
+      ],
+      "quickBlocks": [
+        {
+          "id": "dp1-q1",
+          "title": "Calm exhale + intention",
+          "minutes": 1,
+          "seconds": 60,
+          "kind": "warmup",
+          "lab": "none",
+          "instructions": [
+            "Two slow exhales (in 4, out 6). Drop your shoulders.",
+            "Intention: 'Curious and calm — no need to perform.'"
+          ],
+          "prompt": "Exhale slowly and let your jaw soften.",
+          "successCue": "You feel settled before you speak."
+        },
+        {
+          "id": "dp1-q2",
+          "title": "Quick decode: arrival",
+          "minutes": 2,
+          "seconds": 120,
+          "kind": "decode",
+          "lab": "none",
+          "instructions": [
+            "Spot the greeting that creates immediate ease."
+          ],
+          "prompt": "Tap the warmest arrival below.",
+          "successCue": "You spot grounded warmth vs. rushed energy.",
+          "scenarios": [
+            {
+              "id": "dp1-s1",
+              "kind": "choice",
+              "kicker": "Arrival · Coffee shop",
+              "scene": "You walk in and spot your date waving from a corner table. Which arrival lands warmest?",
+              "question": "Pick the greeting that creates immediate ease:",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Walk over briskly already talking: 'Hey! Sorry parking was wild, did you wait long? Have you ordered?'",
+                  "tag": "Rushed energy",
+                  "correct": false,
+                  "why": "Stacking three questions while still moving brings outside stress to the table before you even land."
+                },
+                {
+                  "id": "b",
+                  "text": "Walk over at an easy pace, meet their eyes, let a warm smile arrive half a beat later, and say: 'Hey — really glad we made this work.'",
+                  "tag": "Grounded + warm",
+                  "correct": true,
+                  "why": "A half-beat smile feels directed at them specifically, and one clear sentence lets both of you settle in."
+                },
+                {
+                  "id": "c",
+                  "text": "Sit down quietly with a stiff nod and immediately open the menu to avoid awkwardness.",
+                  "tag": "Guarded",
+                  "correct": false,
+                  "why": "Hiding behind the menu lowers warmth and leaves the other person guessing if you're glad to be there."
+                }
+              ],
+              "takeaway": "Land first, look second, smile half a beat after eye contact, then speak one relaxed line."
+            }
+          ]
+        },
+        {
+          "id": "dp1-q3",
+          "title": "One calm greeting aloud",
+          "minutes": 2,
+          "seconds": 120,
+          "kind": "speak",
+          "lab": "voice",
+          "instructions": [
+            "Say your two-line greeting aloud twice with a 1-second pause in the middle.",
+            "Recording is optional."
+          ],
+          "prompt": "'Hey [name], really good to finally meet you.' [pause] 'How was your trip over here?'",
+          "successCue": "Unhurried voice, natural pause."
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "title": "Follow-Up Question Ladder",
+      "subtitle": "Finish Question 1 before Question 2, plus emotional callbacks",
+      "whyItMatters": "Most dates feel like job interviews because people jump to a new topic instead of staying with the feeling inside the answer they just heard.",
+      "sources": [
+        "Baker, The Art of Conversation (1907, Public Domain)",
+        "Communication in Practice (CC BY 4.0)"
+      ],
+      "winLine": "You practiced staying on Question 1 and using emotional callbacks instead of interview-style topic jumps.",
+      "liveMicroRep": "In one conversation today, ask at least two follow-ups on the same topic before introducing a new one.",
+      "fullBlocks": [
+        {
+          "id": "dp2-b1",
+          "title": "The Golden Rule of Q1",
+          "minutes": 2,
+          "seconds": 120,
+          "kind": "warmup",
+          "lab": "none",
+          "instructions": [
+            "Josephine Turck Baker's classic rule still holds: never ask Question 2 before Question 1 has really been answered.",
+            "Think of the Follow-Up Ladder in 3 rungs: Fact ('What happened?') → Feeling ('What was the best or wildest part?') → Meaning ('What made you love that?').",
+            "One curious follow-up beats five brand-new questions."
+          ],
+          "prompt": "Repeat the 3 rungs once: Fact → Feeling → Meaning.",
+          "successCue": "You have a simple mental ladder when a conversation pauses."
+        },
+        {
+          "id": "dp2-b2",
+          "title": "Decode the follow-up",
+          "minutes": 5,
+          "seconds": 300,
+          "kind": "decode",
+          "lab": "none",
+          "instructions": [
+            "Tap the follow-up that deepens connection instead of restarting the interview."
+          ],
+          "prompt": "Decode both 1-on-1 follow-up moments below.",
+          "successCue": "You can spot emotional callbacks vs. topic-hopping.",
+          "scenarios": [
+            {
+              "id": "dp2-s1",
+              "kind": "choice",
+              "kicker": "Dinner · Staying on Q1",
+              "scene": "They say: 'I just got back from a solo weekend in Oaxaca — I was honestly nervous at first, but the street food markets blew my mind.'",
+              "question": "Which reply climbs the follow-up ladder?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "'Nice! So do you have any siblings? Where did you grow up?'",
+                  "tag": "Interview jump",
+                  "correct": false,
+                  "why": "Jumping straight to a new topic skips the excitement they just handed you."
+                },
+                {
+                  "id": "b",
+                  "text": "'Oh I went to Mexico City last year, let me tell you about this taco place I found...'",
+                  "tag": "Self-redirect",
+                  "correct": false,
+                  "why": "Grabbing the spotlight immediately cuts off their story before it opens up."
+                },
+                {
+                  "id": "c",
+                  "text": "'I love that you still went even while nervous — what was the first moment it clicked and felt amazing?'",
+                  "tag": "Emotional callback",
+                  "correct": true,
+                  "why": "It reflects the feeling ('nervous' → 'clicked') and invites a vivid story rather than a one-word answer."
+                }
+              ],
+              "takeaway": "Listen for the emotion word ('nervous', 'obsessed', 'relieved') — that's the door to a real follow-up."
+            },
+            {
+              "id": "dp2-s2",
+              "kind": "choice",
+              "kicker": "Callback · 20 minutes later",
+              "scene": "Earlier they mentioned they're training for a half-marathon. Now you're both looking at dessert.",
+              "question": "Which callback feels warm and attentive?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "'Wait, half-marathon training officially earns us both a dessert, right?'",
+                  "tag": "Warm callback",
+                  "correct": true,
+                  "why": "Bringing back an earlier detail lightly proves you were genuinely listening — one of the strongest signals of warmth."
+                },
+                {
+                  "id": "b",
+                  "text": "'I don't really eat sugar, I'm pretty strict.'",
+                  "tag": "Closed off",
+                  "correct": false,
+                  "why": "Nothing wrong with skipping dessert, but phrasing it rigidly closes the shared moment."
+                }
+              ],
+              "takeaway": "One playful callback to an earlier detail makes someone feel truly remembered."
+            }
+          ]
+        },
+        {
+          "id": "dp2-b3",
+          "title": "Climb the ladder aloud",
+          "minutes": 5,
+          "seconds": 300,
+          "kind": "speak",
+          "lab": "voice",
+          "instructions": [
+            "Imagine your date says: 'I'm finally switching jobs next month — scared, mostly excited.'",
+            "Speak three follow-ups out loud: first a warm reflection, then a Feeling question, then a Meaning question.",
+            "Optional Voice Lab below to check that your tone stays curious rather than rapid-fire."
+          ],
+          "prompt": "Reflection: 'That's huge — scared and excited is such a real mix.' → Follow-up: 'What part are you most looking forward to?' → 'What made you know it was time?'",
+          "successCue": "Your voice sounds genuinely curious, with a breath between reflection and question."
+        },
+        {
+          "id": "dp2-b4",
+          "title": "Two-follow-up micro-rep",
+          "minutes": 4,
+          "seconds": 240,
+          "kind": "world",
+          "lab": "none",
+          "instructions": [
+            "Pick one chat you'll have today (in person, voice, or text).",
+            "When they answer your first question, stay on that exact thread for two follow-ups before changing topics.",
+            "Notice how much more relaxed and animated the other person gets."
+          ],
+          "prompt": "Goal for later today: 2 follow-ups on the same thread before switching topics.",
+          "successCue": "The conversation flows without you scrambling for the next question."
+        }
+      ],
+      "quickBlocks": [
+        {
+          "id": "dp2-q1",
+          "title": "3-rung ladder",
+          "minutes": 1,
+          "seconds": 60,
+          "kind": "warmup",
+          "lab": "none",
+          "instructions": [
+            "Fact → Feeling → Meaning. Stay on Q1 before Q2."
+          ],
+          "prompt": "Listen for one feeling word in their answer.",
+          "successCue": "Clear mental cue ready."
+        },
+        {
+          "id": "dp2-q2",
+          "title": "Quick decode: follow-up",
+          "minutes": 2,
+          "seconds": 120,
+          "kind": "decode",
+          "lab": "none",
+          "instructions": [
+            "Pick the reply that climbs the ladder."
+          ],
+          "prompt": "Tap the best follow-up below.",
+          "successCue": "You spot emotional callbacks immediately.",
+          "scenarios": [
+            {
+              "id": "dp2-s1",
+              "kind": "choice",
+              "kicker": "Dinner · Staying on Q1",
+              "scene": "They say: 'I just got back from a solo weekend in Oaxaca — I was honestly nervous at first, but the street food markets blew my mind.'",
+              "question": "Which reply climbs the follow-up ladder?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "'Nice! So do you have any siblings? Where did you grow up?'",
+                  "tag": "Interview jump",
+                  "correct": false,
+                  "why": "Jumping straight to a new topic skips the excitement they just handed you."
+                },
+                {
+                  "id": "b",
+                  "text": "'Oh I went to Mexico City last year, let me tell you about this taco place I found...'",
+                  "tag": "Self-redirect",
+                  "correct": false,
+                  "why": "Grabbing the spotlight immediately cuts off their story before it opens up."
+                },
+                {
+                  "id": "c",
+                  "text": "'I love that you still went even while nervous — what was the first moment it clicked and felt amazing?'",
+                  "tag": "Emotional callback",
+                  "correct": true,
+                  "why": "It reflects the feeling ('nervous' → 'clicked') and invites a vivid story rather than a one-word answer."
+                }
+              ],
+              "takeaway": "Listen for the emotion word — that's the door to a real follow-up."
+            }
+          ]
+        },
+        {
+          "id": "dp2-q3",
+          "title": "Speak one callback aloud",
+          "minutes": 2,
+          "seconds": 120,
+          "kind": "speak",
+          "lab": "voice",
+          "instructions": [
+            "Speak one reflection + one Feeling follow-up aloud."
+          ],
+          "prompt": "'That's huge — scared and excited is such a real mix. What part are you most looking forward to?'",
+          "successCue": "Warm, unhurried curiosity."
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "title": "Confirming vs. Disconfirming Replies",
+      "subtitle": "Sort-the-reply tap game: make people feel seen, not brushed off",
+      "whyItMatters": "Communication climate is built one reply at a time. Confirming replies validate the other person's reality; disconfirming replies — even accidental ones — quietly cool chemistry.",
+      "sources": [
+        "ASCCC OERI, Interpersonal Communication: Context and Connection (CC BY-SA 4.0)"
+      ],
+      "winLine": "You sorted confirming vs. disconfirming replies and practiced turning a brush-off into genuine validation.",
+      "liveMicroRep": "When someone shares a small frustration or win today, confirm their feeling first before giving advice or changing the subject.",
+      "fullBlocks": [
+        {
+          "id": "dp3-b1",
+          "title": "What makes a reply confirming?",
+          "minutes": 2,
+          "seconds": 120,
+          "kind": "warmup",
+          "lab": "none",
+          "instructions": [
+            "Confirming replies send three quiet signals: 'I hear you,' 'Your reaction makes sense,' and 'You matter here.'",
+            "Disconfirming replies aren't always rude — they're often accidental: rushing to fix, minimizing ('it's not a big deal'), or glancing at your phone.",
+            "You don't have to agree with everything to confirm someone's experience."
+          ],
+          "prompt": "Remember the order: Acknowledge the feeling first, then add your thought.",
+          "successCue": "You can name the difference between confirming and rushing to fix."
+        },
+        {
+          "id": "dp3-b2",
+          "title": "Sort-the-reply tap game",
+          "minutes": 5,
+          "seconds": 300,
+          "kind": "decode",
+          "lab": "none",
+          "instructions": [
+            "Sort each real 1-on-1 reply as Confirming or Disconfirming.",
+            "Read the short 'why' after each tap — small wording shifts change the whole mood."
+          ],
+          "prompt": "Sort all four replies below.",
+          "successCue": "You catch subtle disconfirming habits before they slip out.",
+          "scenarios": [
+            {
+              "id": "dp3-s1",
+              "kind": "sort",
+              "kicker": "Sort 1 of 4 · Rough week",
+              "scene": "They say: 'Work has been nonstop all week, I'm honestly wiped.' You reply: 'At least you have a job though — my Tuesday was way worse.'",
+              "question": "How does this reply land?",
+              "options": [
+                {
+                  "id": "confirming",
+                  "text": "Confirming",
+                  "tag": "Validates",
+                  "correct": false,
+                  "why": "'At least...' minimizes their exhaustion, and 'mine was worse' turns support into a competition."
+                },
+                {
+                  "id": "disconfirming",
+                  "text": "Disconfirming",
+                  "tag": "Minimizes + one-ups",
+                  "correct": true,
+                  "why": "Spot on. Minimizing ('at least') plus one-upping makes people regret opening up. Better: 'That sounds draining — glad we can keep tonight easy.'"
+                }
+              ],
+              "takeaway": "Skip 'at least' and one-upping; name the feeling first."
+            },
+            {
+              "id": "dp3-s2",
+              "kind": "sort",
+              "kicker": "Sort 2 of 4 · Small win",
+              "scene": "They say: 'I finally cooked a Thai curry from scratch and it actually came out good!' You reply: 'No way, from scratch? You look genuinely proud — what was the trickiest part?'",
+              "question": "How does this reply land?",
+              "options": [
+                {
+                  "id": "confirming",
+                  "text": "Confirming",
+                  "tag": "Endorses + curious",
+                  "correct": true,
+                  "why": "Yes! Celebrating a small win ('you look genuinely proud') and asking about it creates instant warmth."
+                },
+                {
+                  "id": "disconfirming",
+                  "text": "Disconfirming",
+                  "tag": "Brushes off",
+                  "correct": false,
+                  "why": "This one is strongly confirming — it mirrors their pride and stays with their moment."
+                }
+              ],
+              "takeaway": "Match someone's excitement on small wins — it builds effortless chemistry."
+            },
+            {
+              "id": "dp3-s3",
+              "kind": "sort",
+              "kicker": "Sort 3 of 4 · Different taste",
+              "scene": "They say: 'I'm weirdly obsessed with 90s sci-fi.' You reply: 'I haven't watched much of it, honestly — what pulls you into it? I'm curious.'",
+              "question": "How does this reply land?",
+              "options": [
+                {
+                  "id": "confirming",
+                  "text": "Confirming",
+                  "tag": "Honest + respectful",
+                  "correct": true,
+                  "why": "Confirming doesn't mean pretending to share every hobby. Staying honest while genuinely curious makes differences fun."
+                },
+                {
+                  "id": "disconfirming",
+                  "text": "Disconfirming",
+                  "tag": "Dismissive",
+                  "correct": false,
+                  "why": "Being honest about not knowing something while inviting them to share is warm and confirming."
+                }
+              ],
+              "takeaway": "You can be 100% honest about different tastes and still make someone feel valued."
+            },
+            {
+              "id": "dp3-s4",
+              "kind": "sort",
+              "kicker": "Sort 4 of 4 · Tangent",
+              "scene": "They say: 'I've been thinking about adopting a rescue dog, just worried about my schedule.' You glance at your watch and say: 'Cool — hey, should we check the menu?'",
+              "question": "How does this reply land?",
+              "options": [
+                {
+                  "id": "confirming",
+                  "text": "Confirming",
+                  "tag": "Present",
+                  "correct": false,
+                  "why": "A flat 'cool' plus an abrupt topic switch signals you weren't really listening."
+                },
+                {
+                  "id": "disconfirming",
+                  "text": "Disconfirming",
+                  "tag": "Tangential brush-off",
+                  "correct": true,
+                  "why": "Right — that's a tangential response. Even 15 seconds of real attention ('That's a big call — what kind are you leaning toward?') keeps the climate warm."
+                }
+              ],
+              "takeaway": "Finish the human moment before handling logistics."
+            }
+          ]
+        },
+        {
+          "id": "dp3-b3",
+          "title": "Rewrite & speak a confirming reply",
+          "minutes": 5,
+          "seconds": 300,
+          "kind": "speak",
+          "lab": "voice",
+          "instructions": [
+            "Take a classic accidental brush-off: 'You shouldn't stress about that.'",
+            "Say a warmer confirming version out loud — acknowledge first, then invite.",
+            "Try two variations in your own natural words (Voice Lab optional)."
+          ],
+          "prompt": "'That sounds like a lot to juggle right now — no wonder you're tired. Do you want to vent about it or take a total break from work talk tonight?'",
+          "successCue": "Your tone feels calm, unhurried, and genuinely on their side."
+        },
+        {
+          "id": "dp3-b4",
+          "title": "Confirm before advising",
+          "minutes": 4,
+          "seconds": 240,
+          "kind": "world",
+          "lab": "none",
+          "instructions": [
+            "Later today, when someone shares a small win or frustration, pause before offering a fix or a similar story of your own.",
+            "Give them one full confirming sentence first."
+          ],
+          "prompt": "Today's micro-rep: Validate first, advise only if asked.",
+          "successCue": "You notice them lean in or share a second layer."
+        }
+      ],
+      "quickBlocks": [
+        {
+          "id": "dp3-q1",
+          "title": "Confirming in 1 sentence",
+          "minutes": 1,
+          "seconds": 60,
+          "kind": "warmup",
+          "lab": "none",
+          "instructions": [
+            "Confirming = 'I hear you and your reaction makes sense.' Acknowledge before advising."
+          ],
+          "prompt": "Skip 'at least' and one-upping today.",
+          "successCue": "Clear rule locked in."
+        },
+        {
+          "id": "dp3-q2",
+          "title": "Quick sort: 2 replies",
+          "minutes": 2,
+          "seconds": 120,
+          "kind": "decode",
+          "lab": "none",
+          "instructions": [
+            "Sort these two replies as Confirming or Disconfirming."
+          ],
+          "prompt": "Tap each sort below.",
+          "successCue": "You spot minimizing vs. validating right away.",
+          "scenarios": [
+            {
+              "id": "dp3-s1",
+              "kind": "sort",
+              "kicker": "Sort 1 of 2 · Rough week",
+              "scene": "They say: 'Work has been nonstop all week, I'm honestly wiped.' You reply: 'At least you have a job though — my Tuesday was way worse.'",
+              "question": "How does this reply land?",
+              "options": [
+                {
+                  "id": "confirming",
+                  "text": "Confirming",
+                  "tag": "Validates",
+                  "correct": false,
+                  "why": "'At least...' minimizes their exhaustion, and 'mine was worse' turns support into a competition."
+                },
+                {
+                  "id": "disconfirming",
+                  "text": "Disconfirming",
+                  "tag": "Minimizes + one-ups",
+                  "correct": true,
+                  "why": "Spot on. Better: 'That sounds draining — glad we can keep tonight easy.'"
+                }
+              ],
+              "takeaway": "Skip 'at least' and one-upping; name the feeling first."
+            },
+            {
+              "id": "dp3-s3",
+              "kind": "sort",
+              "kicker": "Sort 2 of 2 · Different taste",
+              "scene": "They say: 'I'm weirdly obsessed with 90s sci-fi.' You reply: 'I haven't watched much of it, honestly — what pulls you into it? I'm curious.'",
+              "question": "How does this reply land?",
+              "options": [
+                {
+                  "id": "confirming",
+                  "text": "Confirming",
+                  "tag": "Honest + respectful",
+                  "correct": true,
+                  "why": "Honesty paired with genuine curiosity makes differences warm and fun."
+                },
+                {
+                  "id": "disconfirming",
+                  "text": "Disconfirming",
+                  "tag": "Dismissive",
+                  "correct": false,
+                  "why": "Inviting them to share their enthusiasm is strongly confirming."
+                }
+              ],
+              "takeaway": "Honesty + curiosity = confirming climate."
+            }
+          ]
+        },
+        {
+          "id": "dp3-q3",
+          "title": "Speak a confirming line",
+          "minutes": 2,
+          "seconds": 120,
+          "kind": "speak",
+          "lab": "voice",
+          "instructions": [
+            "Say this validating line aloud once at an easy pace."
+          ],
+          "prompt": "'That sounds like a lot to juggle — glad we can keep tonight relaxed.'",
+          "successCue": "Warm, grounded tone."
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "title": "The Self-Disclosure Ladder",
+      "subtitle": "Matching depth step by step — real openness without oversharing",
+      "whyItMatters": "Connection grows through matched steps: sharing too little feels guarded, while jumping straight to heavy history too fast can overwhelm a new person.",
+      "sources": [
+        "ASCCC OERI, Interpersonal Communication: Context and Connection (CC BY-SA 4.0)",
+        "Baker, The Art of Conversation (1907, Public Domain)"
+      ],
+      "winLine": "You practiced matching self-disclosure one step at a time so openness feels natural and mutual.",
+      "liveMicroRep": "Share one specific, mildly personal detail today (a small quirk, honest preference, or recent lesson) and leave room for them to share back.",
+      "fullBlocks": [
+        {
+          "id": "dp4-b1",
+          "title": "The 4 rungs of openness",
+          "minutes": 2,
+          "seconds": 120,
+          "kind": "warmup",
+          "lab": "none",
+          "instructions": [
+            "Rung 1 — Safe facts (what you do, where you live, what you ordered).",
+            "Rung 2 — Tastes & small stories (what made you laugh this week, a place you love).",
+            "Rung 3 — Values & honest feelings (what you care about, what excites or challenges you right now).",
+            "Rung 4 — Deep history & vulnerabilities (earned over time once mutual trust is clear). Match where the other person is, or step just half a rung deeper."
+          ],
+          "prompt": "Notice: healthy disclosure is a two-way staircase, not a monologue.",
+          "successCue": "You can tell a Rung 2–3 share from a Rung 4 info-dump."
+        },
+        {
+          "id": "dp4-b2",
+          "title": "Decode depth matching",
+          "minutes": 5,
+          "seconds": 300,
+          "kind": "decode",
+          "lab": "none",
+          "instructions": [
+            "Tap the share that matches the moment and invites mutual openness."
+          ],
+          "prompt": "Decode both self-disclosure moments below.",
+          "successCue": "You spot the sweet spot between guarded and oversharing.",
+          "scenarios": [
+            {
+              "id": "dp4-s1",
+              "kind": "choice",
+              "kicker": "First date · 30 minutes in",
+              "scene": "They say: 'Honestly, I've been trying to slow down this year and actually enjoy my weekends instead of always hustling.'",
+              "question": "Which reply matches their Rung 3 openness?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "'Yeah, weekends are nice. What do you do for work again?'",
+                  "tag": "Drops back to Rung 1",
+                  "correct": false,
+                  "why": "Pulling back to surface facts after someone opens up a little can make them feel like they shared too much."
+                },
+                {
+                  "id": "b",
+                  "text": "'I relate to that a lot — I spent two years burning out before I realized I didn't even have a real hobby. Now I guard my Sunday mornings. What's helped you slow down?'",
+                  "tag": "Matched Rung 3 + toss back",
+                  "correct": true,
+                  "why": "Honest, concise, real — and tossing the ball back keeps the conversation balanced and mutual."
+                },
+                {
+                  "id": "c",
+                  "text": "Launch into a 10-minute story about your ex, your family stress, and every bad boss you've ever had.",
+                  "tag": "Jumps to Rung 4",
+                  "correct": false,
+                  "why": "Dumping heavy history too early puts the other person in a therapist role before trust is built."
+                }
+              ],
+              "takeaway": "Match their rung in 2–3 honest sentences, then pass the mic back."
+            },
+            {
+              "id": "dp4-s2",
+              "kind": "choice",
+              "kicker": "Sharing · Not the hero",
+              "scene": "You want to share something genuine about yourself without sounding like you're bragging.",
+              "question": "Which framing lands with more warmth?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "'I'm honestly terrible at baking, I burned two batches of sourdough last month, but I'm stubbornly hooked on figuring it out.'",
+                  "tag": "Warm + human",
+                  "correct": true,
+                  "why": "A tiny, low-stakes imperfection paired with genuine enthusiasm makes you immediately relatable."
+                },
+                {
+                  "id": "b",
+                  "text": "'People tell me I'm pretty much a natural chef, I rarely mess up a recipe.'",
+                  "tag": "Hero of own story",
+                  "correct": false,
+                  "why": "Baker's classic rule: always being the hero of your own story creates distance instead of warmth."
+                }
+              ],
+              "takeaway": "Small, light-hearted honesty beats polished bragging every time."
+            }
+          ]
+        },
+        {
+          "id": "dp4-b3",
+          "title": "Practice a 20-second Rung 3 share",
+          "minutes": 5,
+          "seconds": 300,
+          "kind": "speak",
+          "lab": "voice",
+          "instructions": [
+            "Pick something real you're enjoying or learning right now (a trip you're planning, a skill, a shift in pace).",
+            "Speak it in 3 short sentences: what it is, why it matters to you, and one question back to them.",
+            "Optional Voice Lab below to keep it crisp and conversational (~20 seconds)."
+          ],
+          "prompt": "'Lately I've been really into [topic]. Honestly, I like it because [real reason]. How about you — anything you've been excited about lately?'",
+          "successCue": "Under 25 seconds, honest, and ends with an easy opening for them."
+        },
+        {
+          "id": "dp4-b4",
+          "title": "One honest Rung 2–3 detail today",
+          "minutes": 4,
+          "seconds": 240,
+          "kind": "world",
+          "lab": "none",
+          "instructions": [
+            "Next time someone asks 'How's it going?', skip the autopilot 'Good, busy.'",
+            "Give one real, bite-sized detail ('Honestly pretty good — I finally had a quiet morning with good coffee') and ask about theirs."
+          ],
+          "prompt": "Replace one autopilot 'good, busy' today with one real detail.",
+          "successCue": "Small real details invite real answers back."
+        }
+      ],
+      "quickBlocks": [
+        {
+          "id": "dp4-q1",
+          "title": "Match the rung",
+          "minutes": 1,
+          "seconds": 60,
+          "kind": "warmup",
+          "lab": "none",
+          "instructions": [
+            "Facts → Tastes → Values/Feelings → Deep history. Match their rung + pass the mic back."
+          ],
+          "prompt": "2–3 honest sentences, then invite their side.",
+          "successCue": "Clear pacing cue."
+        },
+        {
+          "id": "dp4-q2",
+          "title": "Quick decode: depth match",
+          "minutes": 2,
+          "seconds": 120,
+          "kind": "decode",
+          "lab": "none",
+          "instructions": [
+            "Pick the reply that matches Rung 3 openness."
+          ],
+          "prompt": "Tap the balanced share below.",
+          "successCue": "You spot matched openness vs. guarded or heavy replies.",
+          "scenarios": [
+            {
+              "id": "dp4-s1",
+              "kind": "choice",
+              "kicker": "First date · 30 minutes in",
+              "scene": "They say: 'Honestly, I've been trying to slow down this year and actually enjoy my weekends instead of always hustling.'",
+              "question": "Which reply matches their Rung 3 openness?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "'Yeah, weekends are nice. What do you do for work again?'",
+                  "tag": "Drops back to Rung 1",
+                  "correct": false,
+                  "why": "Pulling back to surface facts after someone opens up can make them feel awkward."
+                },
+                {
+                  "id": "b",
+                  "text": "'I relate to that a lot — I spent two years burning out before I realized I didn't even have a real hobby. Now I guard my Sunday mornings. What's helped you slow down?'",
+                  "tag": "Matched Rung 3 + toss back",
+                  "correct": true,
+                  "why": "Honest, concise, and mutual."
+                },
+                {
+                  "id": "c",
+                  "text": "Launch into a 10-minute story about your ex, your family stress, and every bad boss you've ever had.",
+                  "tag": "Jumps to Rung 4",
+                  "correct": false,
+                  "why": "Too heavy too soon before mutual trust is built."
+                }
+              ],
+              "takeaway": "Match their rung in 2–3 honest sentences, then pass the mic back."
+            }
+          ]
+        },
+        {
+          "id": "dp4-q3",
+          "title": "One 20-second share aloud",
+          "minutes": 2,
+          "seconds": 120,
+          "kind": "speak",
+          "lab": "voice",
+          "instructions": [
+            "Share one real thing you're into right now + why + toss back."
+          ],
+          "prompt": "'Lately I've been really into [X] because [Y]. How about you?'",
+          "successCue": "Concise, warm, unforced."
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "title": "Reading Mixed Signals & Clarifying Kindly",
+      "subtitle": "Listening modes and calm clarifying questions — no mind-reading",
+      "whyItMatters": "Guessing what a vague text or quiet moment means usually creates unnecessary anxiety. Calm, low-pressure clarifying questions respect both people's comfort.",
+      "sources": [
+        "Darrel Farmer, Oral/Interpersonal Communication (CC BY 4.0)"
+      ],
+      "winLine": "You practiced matching listening modes and asking calm, zero-pressure clarifying questions instead of mind-reading.",
+      "liveMicroRep": "If a message or remark feels ambiguous today, ask one gentle clarifying question ('Just checking — did you mean X?') instead of assuming.",
+      "fullBlocks": [
+        {
+          "id": "dp5-b1",
+          "title": "4 listening modes",
+          "minutes": 2,
+          "seconds": 120,
+          "kind": "warmup",
+          "lab": "none",
+          "instructions": [
+            "Informational: catching facts or plans ('7pm at the Thai place').",
+            "Empathetic: tuning into how they feel without judging or fixing.",
+            "Appreciative: enjoying a funny story, music, or shared moment.",
+            "Critical: evaluating a big decision. Most dating friction happens when someone needs Empathetic listening and gets Critical or Informational."
+          ],
+          "prompt": "Ask yourself quietly: 'Do they want empathy, fun, or logistics right now?'",
+          "successCue": "You match your listening mode to the moment."
+        },
+        {
+          "id": "dp5-b2",
+          "title": "Decode mixed signals",
+          "minutes": 5,
+          "seconds": 300,
+          "kind": "decode",
+          "lab": "none",
+          "instructions": [
+            "Tap the response that clarifies kindly without guilt-tripping or over-analyzing."
+          ],
+          "prompt": "Decode both mixed-signal moments below.",
+          "successCue": "You can clarify ambiguity calmly while keeping mutual comfort first.",
+          "scenarios": [
+            {
+              "id": "dp5-s1",
+              "kind": "choice",
+              "kicker": "Texting · Ambiguous reschedule",
+              "scene": "They text: 'Hey, this week got kind of crazy so I might have to raincheck Thursday.' No new day suggested.",
+              "question": "Which reply clarifies kindly without pressure?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "'Okay, sounds like you're not really interested then, no worries.'",
+                  "tag": "Mind-reading",
+                  "correct": false,
+                  "why": "Assuming rejection puts them on the defensive even if they were genuinely swamped."
+                },
+                {
+                  "id": "b",
+                  "text": "'Totally get it — crazy weeks happen. Let me know if next week opens up and you'd like to grab that coffee!'",
+                  "tag": "Warm + clear ball-pass",
+                  "correct": true,
+                  "why": "Zero pressure, warm tone, and leaves a clear, easy next step. Their response (or silence) tells you everything cleanly."
+                },
+                {
+                  "id": "c",
+                  "text": "Send four follow-up texts asking if Friday, Saturday, Sunday, or Monday works instead.",
+                  "tag": "Over-pursuing",
+                  "correct": false,
+                  "why": "Pressing for four alternatives feels heavy when someone just said their week is full."
+                }
+              ],
+              "takeaway": "Warmth + clear space respects their autonomy and protects your peace."
+            },
+            {
+              "id": "dp5-s2",
+              "kind": "choice",
+              "kicker": "In person · Sudden quiet",
+              "scene": "Mid-conversation on a date, they suddenly go a little quiet and look down at their glass.",
+              "question": "Which check-in is calm and respectful?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "'Are you bored? Did I say something weird?'",
+                  "tag": "Anxious pressure",
+                  "correct": false,
+                  "why": "Asking them to reassure you puts emotional work on them over what might just be a normal pause."
+                },
+                {
+                  "id": "b",
+                  "text": "Give it two easy seconds; if the quiet stays, ask lightly: 'Everything good? Totally fine if you want to switch gears or take a breather.'",
+                  "tag": "Calm check-in",
+                  "correct": true,
+                  "why": "Giving a small pause first respects normal quiet; a light, low-stakes check-in makes honesty safe."
+                }
+              ],
+              "takeaway": "Not every silence is a problem — pause first, then clarify gently if needed."
+            }
+          ]
+        },
+        {
+          "id": "dp5-b3",
+          "title": "Speak a calm clarifier aloud",
+          "minutes": 5,
+          "seconds": 300,
+          "kind": "speak",
+          "lab": "voice",
+          "instructions": [
+            "Tone matters as much as words when clarifying. Practice saying a check-in with relaxed, steady pitch — zero edge or sarcasm.",
+            "Try both lines below out loud (Voice Lab optional)."
+          ],
+          "prompt": "1) 'Just making sure I heard you right — you'd rather keep tonight low-key?'  2) 'No pressure either way, I'd just love to know what sounds fun to you.'",
+          "successCue": "Your voice sounds genuinely open to either answer."
+        },
+        {
+          "id": "dp5-b4",
+          "title": "Clarify once instead of guessing",
+          "minutes": 4,
+          "seconds": 240,
+          "kind": "world",
+          "lab": "none",
+          "instructions": [
+            "Notice one moment today where you start guessing what someone meant.",
+            "Replace the internal story with one short, friendly clarifying question."
+          ],
+          "prompt": "Today's micro-rep: Ask one gentle 'Just checking — did you mean...?' instead of assuming.",
+          "successCue": "Less mental spiraling, clearer conversations."
+        }
+      ],
+      "quickBlocks": [
+        {
+          "id": "dp5-q1",
+          "title": "Listening mode check",
+          "minutes": 1,
+          "seconds": 60,
+          "kind": "warmup",
+          "lab": "none",
+          "instructions": [
+            "Empathy, fun, or logistics? Match your mode before replying."
+          ],
+          "prompt": "Curiosity beats mind-reading.",
+          "successCue": "Calm lens ready."
+        },
+        {
+          "id": "dp5-q2",
+          "title": "Quick decode: reschedule",
+          "minutes": 2,
+          "seconds": 120,
+          "kind": "decode",
+          "lab": "none",
+          "instructions": [
+            "Pick the reply that clarifies warmly without pressure."
+          ],
+          "prompt": "Tap the best response below.",
+          "successCue": "You spot warm clarity vs. mind-reading.",
+          "scenarios": [
+            {
+              "id": "dp5-s1",
+              "kind": "choice",
+              "kicker": "Texting · Ambiguous reschedule",
+              "scene": "They text: 'Hey, this week got kind of crazy so I might have to raincheck Thursday.' No new day suggested.",
+              "question": "Which reply clarifies kindly without pressure?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "'Okay, sounds like you're not really interested then, no worries.'",
+                  "tag": "Mind-reading",
+                  "correct": false,
+                  "why": "Assuming rejection puts them on the defensive."
+                },
+                {
+                  "id": "b",
+                  "text": "'Totally get it — crazy weeks happen. Let me know if next week opens up and you'd like to grab that coffee!'",
+                  "tag": "Warm + clear ball-pass",
+                  "correct": true,
+                  "why": "Zero pressure, warm tone, and a clear next step."
+                },
+                {
+                  "id": "c",
+                  "text": "Send four follow-up texts asking if Friday, Saturday, Sunday, or Monday works instead.",
+                  "tag": "Over-pursuing",
+                  "correct": false,
+                  "why": "Too much pressure when their week is already full."
+                }
+              ],
+              "takeaway": "Warmth + clear space respects both people."
+            }
+          ]
+        },
+        {
+          "id": "dp5-q3",
+          "title": "Speak one gentle check-in",
+          "minutes": 2,
+          "seconds": 120,
+          "kind": "speak",
+          "lab": "voice",
+          "instructions": [
+            "Say this line aloud with a relaxed, open tone."
+          ],
+          "prompt": "'No pressure either way — I'd just love to know what sounds good to you.'",
+          "successCue": "Calm, zero-edge delivery."
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "title": "Light Humor & Warm Playful Teasing",
+      "subtitle": "'Yes, and' banter that stays kind, inclusive, and fun",
+      "whyItMatters": "Playfulness turns polite conversation into spark — as long as it punches at situations or playful exaggeration, never at someone's insecurities.",
+      "sources": [
+        "LearnImprov.com (CC BY-SA 4.0)",
+        "Baker, The Art of Conversation (1907, Public Domain)"
+      ],
+      "winLine": "You practiced 'Yes, and' playfulness and warm teasing that builds spark without ever putting the other person down.",
+      "liveMicroRep": "Build on one lighthearted remark today with a playful 'Yes, and...' instead of a literal dead-end answer.",
+      "fullBlocks": [
+        {
+          "id": "dp6-b1",
+          "title": "The Warm Banter Filter",
+          "minutes": 2,
+          "seconds": 120,
+          "kind": "warmup",
+          "lab": "none",
+          "instructions": [
+            "Improv's LACE habit works wonders on dates: Listen, Accept ('Yes'), Commit, Extend ('and...').",
+            "The Warm Tease Rule: tease about safe, fun choices (pineapple on pizza, extreme coffee orders, over-packing) — never appearance, background, or anything sensitive.",
+            "Check their face: if they laugh and volley back, you're in sync; if not, pivot smoothly with warmth."
+          ],
+          "prompt": "Say the rule once: 'Play with the moment, never at their expense.'",
+          "successCue": "Clear boundary between warm banter and mean teasing."
+        },
+        {
+          "id": "dp6-b2",
+          "title": "Decode playful banter",
+          "minutes": 5,
+          "seconds": 300,
+          "kind": "decode",
+          "lab": "none",
+          "instructions": [
+            "Tap the playful reply that creates spark while keeping both people smiling."
+          ],
+          "prompt": "Decode both banter moments below.",
+          "successCue": "You spot 'Yes, and' warmth vs. negging or dead-end replies.",
+          "scenarios": [
+            {
+              "id": "dp6-s1",
+              "kind": "choice",
+              "kicker": "Coffee · Playful exaggeration",
+              "scene": "They laugh and admit: 'Okay don't judge me, I brought a spreadsheet for my upcoming vacation.'",
+              "question": "Which reply sparks warm banter?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "'Wow, that's kinda intense. You must be a control freak.'",
+                  "tag": "Personal dig",
+                  "correct": false,
+                  "why": "Labeling someone a 'control freak' stings — teasing character traits kills warmth."
+                },
+                {
+                  "id": "b",
+                  "text": "'Judge you? I'm already picturing color-coded snack breaks — please tell me there's a backup rain tab.'",
+                  "tag": "Warm 'Yes, and'",
+                  "correct": true,
+                  "why": "It accepts their quirk, celebrates it playfully, and invites them to laugh and riff back."
+                },
+                {
+                  "id": "c",
+                  "text": "'Oh, Excel is useful for travel.'",
+                  "tag": "Literal dead-end",
+                  "correct": false,
+                  "why": "Polite, but it misses the playful opening they just tossed you."
+                }
+              ],
+              "takeaway": "Accept the playful detail and exaggerate the fun side — never the flaw."
+            },
+            {
+              "id": "dp6-s2",
+              "kind": "choice",
+              "kicker": "Small mishap · Self-humor",
+              "scene": "You accidentally knock over your napkin holder while gesturing.",
+              "question": "Which recovery keeps the vibe light?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Grin, set it back up, and say: 'And that's why they didn't let me juggle at the circus.'",
+                  "tag": "Light self-humor",
+                  "correct": true,
+                  "why": "Relaxed self-humor shows grounded confidence and puts the other person at ease immediately."
+                },
+                {
+                  "id": "b",
+                  "text": "Apologize four times and say 'I'm always so clumsy, I ruin everything.'",
+                  "tag": "Over-apologizing",
+                  "correct": false,
+                  "why": "Putting yourself down heavily makes a tiny moment awkward for both of you."
+                }
+              ],
+              "takeaway": "Light self-humor > heavy self-criticism."
+            }
+          ]
+        },
+        {
+          "id": "dp6-b3",
+          "title": "Solo 'Yes, and' banter reps",
+          "minutes": 5,
+          "seconds": 300,
+          "kind": "speak",
+          "lab": "voice",
+          "instructions": [
+            "Respond out loud to these two playful setups with a warm 'Yes, and...' (no perfection — silly is good!).",
+            "Setup 1: 'I'm pretty sure my dog runs my entire household.'",
+            "Setup 2: 'I've never actually seen Star Wars — is that a dealbreaker?'",
+            "Optional Voice Lab below to hear the smile in your voice."
+          ],
+          "prompt": "Example: 'Honestly, I respect a dog with strong management skills — what's their strictest house rule?'",
+          "successCue": "You can hear a light smile in your tone and an easy volley back."
+        },
+        {
+          "id": "dp6-b4",
+          "title": "One playful 'Yes, and' today",
+          "minutes": 4,
+          "seconds": 240,
+          "kind": "world",
+          "lab": "none",
+          "instructions": [
+            "Spot one light remark in a chat or text today.",
+            "Instead of a flat 'haha nice,' add one playful 'Yes, and...' line that builds on their joke."
+          ],
+          "prompt": "Today's micro-rep: Catch one playful opening and riff on it warmly.",
+          "successCue": "You both smile without trying too hard."
+        }
+      ],
+      "quickBlocks": [
+        {
+          "id": "dp6-q1",
+          "title": "Warm banter rule",
+          "minutes": 1,
+          "seconds": 60,
+          "kind": "warmup",
+          "lab": "none",
+          "instructions": [
+            "LACE: Listen, Accept, Commit, Extend. Play with the moment, never at their expense."
+          ],
+          "prompt": "Tease safe quirks, celebrate the fun.",
+          "successCue": "Warm filter active."
+        },
+        {
+          "id": "dp6-q2",
+          "title": "Quick decode: 'Yes, and'",
+          "minutes": 2,
+          "seconds": 120,
+          "kind": "decode",
+          "lab": "none",
+          "instructions": [
+            "Pick the reply that sparks warm banter."
+          ],
+          "prompt": "Tap the playful reply below.",
+          "successCue": "You spot warm banter vs. digs.",
+          "scenarios": [
+            {
+              "id": "dp6-s1",
+              "kind": "choice",
+              "kicker": "Coffee · Playful exaggeration",
+              "scene": "They laugh and admit: 'Okay don't judge me, I brought a spreadsheet for my upcoming vacation.'",
+              "question": "Which reply sparks warm banter?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "'Wow, that's kinda intense. You must be a control freak.'",
+                  "tag": "Personal dig",
+                  "correct": false,
+                  "why": "Personal digs cool the room fast."
+                },
+                {
+                  "id": "b",
+                  "text": "'Judge you? I'm already picturing color-coded snack breaks — please tell me there's a backup rain tab.'",
+                  "tag": "Warm 'Yes, and'",
+                  "correct": true,
+                  "why": "Playful, kind, and invites them to laugh back."
+                },
+                {
+                  "id": "c",
+                  "text": "'Oh, Excel is useful for travel.'",
+                  "tag": "Literal dead-end",
+                  "correct": false,
+                  "why": "Misses the playful opening."
+                }
+              ],
+              "takeaway": "Accept the playful detail and exaggerate the fun side."
+            }
+          ]
+        },
+        {
+          "id": "dp6-q3",
+          "title": "One 'Yes, and' aloud",
+          "minutes": 2,
+          "seconds": 120,
+          "kind": "speak",
+          "lab": "voice",
+          "instructions": [
+            "Reply aloud to: 'I'm pretty sure my dog runs my entire household.'"
+          ],
+          "prompt": "Give one warm 'Yes, and...' volley.",
+          "successCue": "Smile in your voice, playful and kind."
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "title": "Kind Exits, Boundaries & Video-Chat Vibe Check",
+      "subtitle": "Graceful boundaries plus your camera framing & lighting setup",
+      "whyItMatters": "Real charisma includes knowing how to end a conversation warmly, state a boundary with respect, and feel effortless on a video-chat vibe check.",
+      "sources": [
+        "Darrel Farmer, Oral/Interpersonal Communication (CC BY 4.0)",
+        "Abbott et al., Public Speaking and Democratic Participation (CC BY 4.0)"
+      ],
+      "winLine": "You practiced kind, clear boundaries and dialed in your video-chat framing, lighting, and eye-line.",
+      "liveMicroRep": "End one conversation today with a warm, specific goodbye ('Really enjoyed hearing about X — have a great rest of your day') instead of trailing off.",
+      "fullBlocks": [
+        {
+          "id": "dp7-b1",
+          "title": "Kind assertiveness formula",
+          "minutes": 2,
+          "seconds": 120,
+          "kind": "warmup",
+          "lab": "none",
+          "instructions": [
+            "Clear is kind. You never have to ghost, over-explain, or apologize for having a boundary.",
+            "Three-part formula: Appreciation ('Thanks for tonight / for asking') + Clear truth ('I didn't feel a romantic spark' or 'I'm heading home at 9') + Warm wish ('Wishing you the best').",
+            "Respecting their time and yours is peak confidence."
+          ],
+          "prompt": "Repeat the 3 beats: Appreciation → Clear truth → Warm wish.",
+          "successCue": "You have a calm script for boundaries and exits."
+        },
+        {
+          "id": "dp7-b2",
+          "title": "Decode kind exits & boundaries",
+          "minutes": 5,
+          "seconds": 300,
+          "kind": "decode",
+          "lab": "none",
+          "instructions": [
+            "Tap the boundary or exit that is clear, honest, and respectful."
+          ],
+          "prompt": "Decode both boundary moments below.",
+          "successCue": "You can say no or wrap up warmly without guilt or mixed signals.",
+          "scenarios": [
+            {
+              "id": "dp7-s1",
+              "kind": "choice",
+              "kicker": "After a first date · No romantic spark",
+              "scene": "You had a pleasant coffee, they text 'Had a great time, want to do dinner Saturday?' — you liked them as a person, just didn't feel romantic chemistry.",
+              "question": "Which reply is the kindest and clearest?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Don't reply and hope they get the hint.",
+                  "tag": "Ghosting",
+                  "correct": false,
+                  "why": "Silence leaves people guessing; a 2-sentence honest note takes 20 seconds and treats them with dignity."
+                },
+                {
+                  "id": "b",
+                  "text": "'Hey, I really enjoyed meeting you and hearing about your trip! To be honest, I didn't feel a romantic spark, so I don't want to lead you on — wishing you a great week.'",
+                  "tag": "Clear + kind",
+                  "correct": true,
+                  "why": "Appreciation, clear truth, warm wish. Zero cruelty, zero ambiguity."
+                },
+                {
+                  "id": "c",
+                  "text": "'Maybe! Super busy this month, I'll let you know!'",
+                  "tag": "Soft breadcrumb",
+                  "correct": false,
+                  "why": "Vague 'maybes' feel nicer in the moment but drag out false hope."
+                }
+              ],
+              "takeaway": "Honest + warm is always kinder than vague or silent."
+            },
+            {
+              "id": "dp7-s2",
+              "kind": "choice",
+              "kicker": "Pacing · Setting a time boundary",
+              "scene": "You want to keep a first video-chat vibe check breezy (around 15–20 minutes) so it feels easy for both of you.",
+              "question": "How do you frame it warmly?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "'I'd love to do a quick 15-minute video chat Thursday at 7 to say hi and see how we vibe — I have an early morning, so a short call is perfect.'",
+                  "tag": "Upfront + breezy",
+                  "correct": true,
+                  "why": "Setting the timeframe upfront lowers pressure for both people and makes ending on a high note effortless."
+                },
+                {
+                  "id": "b",
+                  "text": "Don't mention a limit, then abruptly say 'Gotta go!' when you run out of things to say.",
+                  "tag": "Abrupt exit",
+                  "correct": false,
+                  "why": "An abrupt exit can feel like something went wrong; an upfront time window keeps it warm."
+                }
+              ],
+              "takeaway": "An upfront time frame makes short vibe checks relaxed and easy to end well."
+            }
+          ]
+        },
+        {
+          "id": "dp7-b3",
+          "title": "Video-chat vibe check (Camera Lab)",
+          "minutes": 5,
+          "seconds": 300,
+          "kind": "speak",
+          "lab": "camera",
+          "instructions": [
+            "Check off the 4 video-chat setup cues below (adapted from televisual delivery principles), then optionally open Camera Lab to test your framing and say your 20-second video-chat hello.",
+            "Camera is always optional — the checklist alone gives you a repeatable pre-call routine."
+          ],
+          "prompt": "Look near the lens ring, smile half a beat in, and say: 'Hey! So good to put a voice and face together — how's your evening going?'",
+          "successCue": "Lens at eye level, soft light on your face, relaxed framing from chest up.",
+          "videoChecklist": [
+            {
+              "id": "vc-eye",
+              "label": "Camera at eye level",
+              "tip": "Prop your phone or laptop on a stand or books so the lens isn't looking up at your chin."
+            },
+            {
+              "id": "vc-light",
+              "label": "Light in front of your face",
+              "tip": "Face a window or soft lamp; avoid bright windows or overhead glare directly behind you."
+            },
+            {
+              "id": "vc-frame",
+              "label": "Chest-up framing, arm's length away",
+              "tip": "Leave a little headroom above your head so you look relaxed and open, not crowded."
+            },
+            {
+              "id": "vc-bg",
+              "label": "Calm, tidy background",
+              "tip": "One quick glance behind you — remove visual clutter so the focus stays on your conversation."
+            }
+          ]
+        },
+        {
+          "id": "dp7-b4",
+          "title": "Warm, specific goodbye",
+          "minutes": 4,
+          "seconds": 240,
+          "kind": "world",
+          "lab": "none",
+          "instructions": [
+            "Pick one conversation today and close it cleanly with a specific callback: 'Really loved hearing about [X] — have a great rest of your day.'",
+            "Strong endings leave the warmest memory."
+          ],
+          "prompt": "Today's micro-rep: End one conversation warmly with one specific detail.",
+          "successCue": "Clean, confident, zero awkward trailing off."
+        }
+      ],
+      "quickBlocks": [
+        {
+          "id": "dp7-q1",
+          "title": "3-part kind boundary",
+          "minutes": 1,
+          "seconds": 60,
+          "kind": "warmup",
+          "lab": "none",
+          "instructions": [
+            "Appreciation → Clear truth → Warm wish. Clear is kind."
+          ],
+          "prompt": "No ghosting, no over-explaining.",
+          "successCue": "Boundary formula ready."
+        },
+        {
+          "id": "dp7-q2",
+          "title": "Quick decode: kind exit",
+          "minutes": 2,
+          "seconds": 120,
+          "kind": "decode",
+          "lab": "none",
+          "instructions": [
+            "Pick the clearest, kindest reply."
+          ],
+          "prompt": "Tap the kind exit below.",
+          "successCue": "You choose honest warmth over vague replies.",
+          "scenarios": [
+            {
+              "id": "dp7-s1",
+              "kind": "choice",
+              "kicker": "After a first date · No romantic spark",
+              "scene": "You had a pleasant coffee, they text 'Had a great time, want to do dinner Saturday?' — you liked them as a person, just didn't feel romantic chemistry.",
+              "question": "Which reply is the kindest and clearest?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Don't reply and hope they get the hint.",
+                  "tag": "Ghosting",
+                  "correct": false,
+                  "why": "Silence leaves people guessing."
+                },
+                {
+                  "id": "b",
+                  "text": "'Hey, I really enjoyed meeting you and hearing about your trip! To be honest, I didn't feel a romantic spark, so I don't want to lead you on — wishing you a great week.'",
+                  "tag": "Clear + kind",
+                  "correct": true,
+                  "why": "Appreciation, clear truth, warm wish."
+                },
+                {
+                  "id": "c",
+                  "text": "'Maybe! Super busy this month, I'll let you know!'",
+                  "tag": "Soft breadcrumb",
+                  "correct": false,
+                  "why": "Vague 'maybes' drag out false hope."
+                }
+              ],
+              "takeaway": "Honest + warm is always kinder than vague or silent."
+            }
+          ]
+        },
+        {
+          "id": "dp7-q3",
+          "title": "Video-chat setup check",
+          "minutes": 2,
+          "seconds": 120,
+          "kind": "speak",
+          "lab": "camera",
+          "instructions": [
+            "Check the 4 framing/lighting cues below (Camera Lab optional)."
+          ],
+          "prompt": "Eye-level lens, front light, chest-up framing, calm background.",
+          "successCue": "Ready for any video-chat vibe check in 30 seconds.",
+          "videoChecklist": [
+            {
+              "id": "vc-eye",
+              "label": "Camera at eye level",
+              "tip": "Prop your phone or laptop so the lens meets your eyes."
+            },
+            {
+              "id": "vc-light",
+              "label": "Light in front of your face",
+              "tip": "Face a window or soft lamp, not a bright window behind you."
+            },
+            {
+              "id": "vc-frame",
+              "label": "Chest-up framing",
+              "tip": "About an arm's length away with comfortable headroom."
+            },
+            {
+              "id": "vc-bg",
+              "label": "Calm background",
+              "tip": "Quick glance behind you to clear clutter."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
