@@ -38,6 +38,7 @@ export function CameraLab({
 
   async function startPreview() {
     try {
+      if (!navigator.mediaDevices?.getUserMedia) throw new Error("unsupported");
       const stream = await navigator.mediaDevices.getUserMedia({
         video: { facingMode: "user" },
         audio: true,
@@ -60,23 +61,34 @@ export function CameraLab({
   }
 
   async function startRecording() {
+    // Reveal the speaking prompt right away, even if the camera or recorder is unavailable.
+    onRevealPrompt?.();
     if (!streamRef.current) await startPreview();
     if (!streamRef.current) return;
-    onRevealPrompt?.();
     chunksRef.current = [];
-    const mime = MediaRecorder.isTypeSupported("video/webm;codecs=vp8,opus")
-      ? "video/webm;codecs=vp8,opus"
-      : MediaRecorder.isTypeSupported("video/webm")
-        ? "video/webm"
-        : "";
-    const recorder = mime
-      ? new MediaRecorder(streamRef.current, { mimeType: mime })
-      : new MediaRecorder(streamRef.current);
-    recorderRef.current = recorder;
-    recorder.ondataavailable = (event) => {
-      if (event.data.size) chunksRef.current.push(event.data);
-    };
-    recorder.start();
+    try {
+      if (typeof MediaRecorder === "undefined") throw new Error("MediaRecorder unsupported");
+      const candidates = ["video/mp4", "video/webm;codecs=vp8,opus", "video/webm"];
+      const mime = candidates.find((type) => {
+        try {
+          return MediaRecorder.isTypeSupported(type);
+        } catch {
+          return false;
+        }
+      });
+      const recorder = mime
+        ? new MediaRecorder(streamRef.current, { mimeType: mime })
+        : new MediaRecorder(streamRef.current);
+      recorderRef.current = recorder;
+      recorder.ondataavailable = (event) => {
+        if (event.data.size) chunksRef.current.push(event.data);
+      };
+      recorder.start();
+    } catch {
+      recorderRef.current = null;
+      setError("Recording isn't supported in this browser. Your prompt is shown above — practice out loud, then tap Mark complete.");
+      return;
+    }
     startedAtRef.current = Date.now();
     setRecording(true);
     setSaved(false);
@@ -87,8 +99,17 @@ export function CameraLab({
     if (!recorder) return;
     const durationSec = Math.max(1, Math.round((Date.now() - startedAtRef.current) / 1000));
     const blob = await new Promise<Blob>((resolve) => {
-      recorder.onstop = () => resolve(new Blob(chunksRef.current, { type: recorder.mimeType || "video/webm" }));
-      recorder.stop();
+      const finish = () => resolve(new Blob(chunksRef.current, { type: recorder.mimeType || "video/webm" }));
+      recorder.onstop = finish;
+      // Never hang if the browser doesn't fire "stop" (some mobile browsers misbehave).
+      const timeout = window.setTimeout(finish, 4000);
+      recorder.addEventListener("stop", () => window.clearTimeout(timeout), { once: true });
+      try {
+        if (recorder.state === "inactive") finish();
+        else recorder.stop();
+      } catch {
+        finish();
+      }
     });
     setRecording(false);
     const take: TakeMeta = {
@@ -100,9 +121,15 @@ export function CameraLab({
       mimeType: blob.type,
       durationSec,
     };
-    await saveTake({ ...take, blob });
-    setSaved(true);
-    onSaved?.(take);
+    try {
+      await saveTake({ ...take, blob });
+      setSaved(true);
+      onSaved?.(take);
+    } catch {
+      setSaved(true);
+      setError("The take couldn't be stored on this device, but you can still mark this part complete.");
+      onSaved?.(take);
+    }
   }
 
   return (
@@ -147,6 +174,7 @@ export function CameraLab({
           </button>
         )}
       </div>
+      {error && permission !== "denied" ? <p className="caption">{error}</p> : null}
       {saved ? <p className="caption">Saved on this device as {label}.</p> : null}
     </div>
   );

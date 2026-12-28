@@ -46,6 +46,7 @@ export function VoiceLab({ day, label = "Voice take", onSaved }: Props) {
   async function ensureMic() {
     if (streamRef.current) return streamRef.current;
     try {
+      if (!navigator.mediaDevices?.getUserMedia) throw new Error("unsupported");
       const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
       streamRef.current = stream;
       setPermission("granted");
@@ -59,7 +60,9 @@ export function VoiceLab({ day, label = "Voice take", onSaved }: Props) {
   }
 
   function startMeter(stream: MediaStream) {
-    const ctx = new AudioContext();
+    const Ctx = window.AudioContext ?? (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
+    if (!Ctx) return;
+    const ctx = new Ctx();
     audioCtxRef.current = ctx;
     const source = ctx.createMediaStreamSource(stream);
     const analyser = ctx.createAnalyser();
@@ -115,13 +118,26 @@ export function VoiceLab({ day, label = "Voice take", onSaved }: Props) {
     setTranscript("");
     transcriptRef.current = "";
     setMetrics(null);
-    const mime = MediaRecorder.isTypeSupported("audio/webm") ? "audio/webm" : "";
-    const recorder = mime ? new MediaRecorder(stream, { mimeType: mime }) : new MediaRecorder(stream);
-    recorderRef.current = recorder;
-    recorder.ondataavailable = (event) => {
-      if (event.data.size) chunksRef.current.push(event.data);
-    };
-    recorder.start();
+    try {
+      if (typeof MediaRecorder === "undefined") throw new Error("MediaRecorder unsupported");
+      const mime = ["audio/mp4", "audio/webm"].find((type) => {
+        try {
+          return MediaRecorder.isTypeSupported(type);
+        } catch {
+          return false;
+        }
+      });
+      const recorder = mime ? new MediaRecorder(stream, { mimeType: mime }) : new MediaRecorder(stream);
+      recorderRef.current = recorder;
+      recorder.ondataavailable = (event) => {
+        if (event.data.size) chunksRef.current.push(event.data);
+      };
+      recorder.start();
+    } catch {
+      recorderRef.current = null;
+      setError("Recording isn't supported in this browser. You can still practice with the timer and prompts, then tap Mark complete.");
+      return;
+    }
     startedAtRef.current = Date.now();
     setRecording(true);
 
@@ -149,8 +165,16 @@ export function VoiceLab({ day, label = "Voice take", onSaved }: Props) {
     if (!recorder) return;
     const durationSec = Math.max(1, Math.round((Date.now() - startedAtRef.current) / 1000));
     const blob = await new Promise<Blob>((resolve) => {
-      recorder.onstop = () => resolve(new Blob(chunksRef.current, { type: recorder.mimeType || "audio/webm" }));
-      recorder.stop();
+      const finish = () => resolve(new Blob(chunksRef.current, { type: recorder.mimeType || "audio/webm" }));
+      recorder.onstop = finish;
+      const timeout = window.setTimeout(finish, 4000);
+      recorder.addEventListener("stop", () => window.clearTimeout(timeout), { once: true });
+      try {
+        if (recorder.state === "inactive") finish();
+        else recorder.stop();
+      } catch {
+        finish();
+      }
     });
     recognitionRef.current?.stop();
     setRecording(false);
@@ -184,7 +208,11 @@ export function VoiceLab({ day, label = "Voice take", onSaved }: Props) {
       mimeType: blob.type,
       durationSec,
     };
-    await saveTake({ ...take, blob });
+    try {
+      await saveTake({ ...take, blob });
+    } catch {
+      setError("The take couldn't be stored on this device, but you can still mark this part complete.");
+    }
     onSaved?.(take, next);
   }
 
@@ -200,6 +228,7 @@ export function VoiceLab({ day, label = "Voice take", onSaved }: Props) {
     <div className="stack">
       <p className="privacy">100% Private — Stays on Your Device</p>
       <p className="caption">Record a short answer. Only you will see it. It stays on this phone.</p>
+      {error && permission !== "denied" ? <p className="caption">{error}</p> : null}
       {permission === "denied" ? (
         <div className="card">
           <p className="card-title">Microphone unavailable</p>

@@ -36,15 +36,22 @@ export function CharmApp() {
   const [mapDay, setMapDay] = useState<number | null>(null);
   const [scores, setScores] = useState<Record<string, number>>({});
   const [note, setNote] = useState("");
+  const [dayDoneNotice, setDayDoneNotice] = useState<number | null>(null);
   const [compareUrls, setCompareUrls] = useState<{ day1?: string; day14?: string }>({});
   const lastTick = useRef<number>(Date.now());
   const stateRef = useRef(state);
   stateRef.current = state;
 
   useEffect(() => {
-    const loaded = loadState();
+    const loaded = recoverStalledSession(loadState());
     setState(loaded);
-    setInSession(false);
+    // If the app was closed mid-session, reopen straight into that part (paused) instead of the Today list.
+    if (loaded.session) {
+      setInSession(true);
+      if (loaded.session.running) {
+        setState({ ...loaded, session: { ...loaded.session, running: false } });
+      }
+    }
     setReady(true);
   }, []);
 
@@ -87,7 +94,8 @@ export function CharmApp() {
         const remaining = Math.max(0, prev.session.remainingSeconds - delta);
         const elapsed = prev.session.elapsedSeconds + delta;
         if (remaining === 0) {
-          return completeBlock({ ...prev, session: { ...prev.session, remainingSeconds: 0, elapsedSeconds: elapsed, running: false } });
+          // Time is up: mark this part done and move on, with the next part paused so it never runs unattended.
+          return advanceAfterBlock({ ...prev, session: { ...prev.session, remainingSeconds: 0, elapsedSeconds: elapsed, running: false } }, false);
         }
         return { ...prev, session: { ...prev.session, remainingSeconds: remaining, elapsedSeconds: elapsed } };
       });
@@ -142,6 +150,8 @@ export function CharmApp() {
 
   function startBlock(day: number, mode: SessionMode, block: Block, resume = false) {
     const existing = dayBlocksDone(state, day);
+    setDayDoneNotice(null);
+    scrollAppToTop();
     if (resume && state.session && state.session.day === day && state.session.blockId === block.id) {
       update({
         currentDay: day,
@@ -167,12 +177,23 @@ export function CharmApp() {
 
   function resumeSession() {
     if (!state.session) return;
+    scrollAppToTop();
     update({ session: { ...state.session, running: true } });
     setInSession(true);
   }
 
   function completeActiveBlock() {
-    setState((prev) => completeBlock(prev));
+    const prev = stateRef.current;
+    if (!prev.session) return;
+    const finishedDay = prev.session.day;
+    const next = advanceAfterBlock(prev, true);
+    setState(next);
+    if (!next.session) {
+      setDayDoneNotice(finishedDay);
+      setInSession(false);
+      setTab("today");
+    }
+    scrollAppToTop();
   }
 
   function completeBlock(prev: AppState): AppState {
@@ -196,6 +217,38 @@ export function CharmApp() {
       next = finishDay(next, prev.session.day, prev.session.mode);
     }
     return next;
+  }
+
+  /**
+   * Marks the active block complete and moves the session on to the next unfinished block.
+   * If every block in the plan is done, the day is finished (session cleared).
+   */
+  function advanceAfterBlock(prev: AppState, startNext: boolean): AppState {
+    if (!prev.session) return prev;
+    const marked = completeBlock(prev);
+    if (!marked.session) return marked; // day finished
+    const session = marked.session;
+    const planBlocks = blocksFor(session.day, session.mode);
+    const done = new Set([
+      ...session.completedBlockIds,
+      ...(marked.completedBlockIdsByDay[String(session.day)] ?? []),
+    ]);
+    const currentIndex = planBlocks.findIndex((block) => block.id === session.blockId);
+    const after = planBlocks.slice(currentIndex + 1).find((block) => !done.has(block.id));
+    const nextBlock = after ?? planBlocks.find((block) => !done.has(block.id));
+    if (!nextBlock) return finishDay(marked, session.day, session.mode);
+    return {
+      ...marked,
+      currentDay: session.day,
+      session: {
+        ...session,
+        blockId: nextBlock.id,
+        remainingSeconds: nextBlock.seconds,
+        elapsedSeconds: 0,
+        running: startNext,
+        promptRevealed: false,
+      },
+    };
   }
 
   function finishDay(prev: AppState, day: number, mode: SessionMode): AppState {
@@ -292,6 +345,7 @@ export function CharmApp() {
         <main className="app-main">
           {tab === "today" && !inSession ? (
             <TodayScreen
+              dayDoneNotice={dayDoneNotice}
               state={state}
               planTitle={currentPlan.title}
               planTheme={currentPlan.subtitle}
@@ -421,6 +475,7 @@ function applyTheme(theme: ThemePreference) {
 }
 
 function TodayScreen({
+  dayDoneNotice,
   state,
   planTitle,
   planTheme,
@@ -431,6 +486,7 @@ function TodayScreen({
   onResume,
   onCheckLive,
 }: {
+  dayDoneNotice: number | null;
   state: AppState;
   planTitle: string;
   planTheme: string;
@@ -447,6 +503,16 @@ function TodayScreen({
   const session = state.session;
   return (
     <div className="stack">
+      {dayDoneNotice ? (
+        <div className="card active stack" role="status">
+          <p className="card-title">Day {dayDoneNotice} complete. Nice work.</p>
+          <p className="caption">
+            {dayDoneNotice < 14
+              ? "Day " + (dayDoneNotice + 1) + " is unlocked and ready whenever you are."
+              : "You finished the 14-day sprint. Your Day 1 vs Day 14 comparison is on the Progress tab."}
+          </p>
+        </div>
+      ) : null}
       <p className="micro">Day {plan.day} · Phase {plan.phase}</p>
       <h1 className="screen-title">{planTitle}</h1>
       <p className="muted">{planTheme}</p>
@@ -548,12 +614,19 @@ function SessionScreen({
 }) {
   const session = state.session!;
   const hidePrompt = block.promptReveal === "on_start" && !session.promptRevealed;
+  const isRecordingBlock = Boolean(block.recording || block.kind === "lab");
+  const blockIndex = blocks.findIndex((item) => item.id === block.id);
+  const blockDone = session.completedBlockIds.includes(block.id);
+  const instructions = block.instructions.filter(
+    // The curriculum repeats the hidden prompt inside the instructions; keep it hidden until Start.
+    (line) => !(hidePrompt && /^prompt \(shown at start\)/i.test(line.trim())),
+  );
   const day14LockedReview = session.day === 14 && block.mode === "review" && !state.day14Recorded;
   const canCompare = session.day === 14 && state.day14Recorded;
   return (
     <div className="stack">
       <button className="btn ghost" onClick={onLeave}>
-        Saved. Come back anytime today or tomorrow.
+        ← Back to Today (progress saved)
       </button>
       <p className="micro">
         Day {session.day} · {session.mode === "quick" ? "Quick Mode" : "Full session"}
@@ -561,7 +634,9 @@ function SessionScreen({
       <h1 className="screen-title">{block.title}</h1>
       <div className="card active stack">
         <p className="timer">{formatClock(session.remainingSeconds)}</p>
-        <p className="caption">{session.running ? "In progress" : "Paused. Your place is saved."}</p>
+        <p className="caption">
+          Part {blockIndex + 1} of {blocks.length} · {session.running ? "In progress" : "Paused. Your place is saved."}
+        </p>
         <div className="row">
           {session.running ? (
             <button className="btn" onClick={onPause}>
@@ -573,23 +648,41 @@ function SessionScreen({
             </button>
           )}
           <button className="btn" onClick={onComplete}>
-            Mark complete
+            {blockDone ? "Next part" : "Mark complete"}
           </button>
         </div>
+        {hidePrompt ? (
+          <button className="btn primary" onClick={onReveal}>
+            Start — show my prompt
+          </button>
+        ) : null}
       </div>
-      {block.instructions.map((line) => (
+      {hidePrompt ? (
+        <div className="card active stack">
+          <p className="card-title">Ready for your unrehearsed take?</p>
+          <p className="muted">The speaking prompt appears when you tap Start. No camera needed — you can do it audio-only or just talk.</p>
+          <button className="btn primary" onClick={onReveal}>
+            Start
+          </button>
+        </div>
+      ) : block.promptReveal === "on_start" || isRecordingBlock ? (
+        <div className="card active stack" role="status">
+          <p className="micro">Your prompt</p>
+          <p className="card-title">{block.prompt}</p>
+          {block.promptReveal === "on_start" ? (
+            <p className="caption">Start talking within about 5 seconds. About 60 seconds is plenty.</p>
+          ) : null}
+        </div>
+      ) : null}
+      {instructions.map((line) => (
         <p key={line}>{line}</p>
       ))}
-      {hidePrompt ? (
-        <div className="card">
-          <p className="muted">The prompt appears only when you tap Start.</p>
-        </div>
-      ) : (
+      {!hidePrompt && !(block.promptReveal === "on_start" || isRecordingBlock) ? (
         <div className="card">
           <p className="micro">Prompt</p>
           <p>{block.prompt}</p>
         </div>
-      )}
+      ) : null}
       {block.recording || block.kind === "lab" ? (
         block.mode === "lab" && /voice|follow|melody|delivery/i.test(block.title) ? (
           <VoiceLab day={session.day} label={block.recordingLabel ?? block.title} onSaved={onTakeSaved} />
@@ -641,9 +734,56 @@ function SessionScreen({
           </button>
         ))}
       </div>
-      <p className="caption">Nice. That’s one part done. Take the next when it suits you.</p>
+      <div className="card stack">
+        <button className="btn primary" onClick={onComplete}>
+          {blockIndex === blocks.length - 1 ? "Mark complete & finish day" : "Mark complete & go to next part"}
+        </button>
+        <p className="caption">Recording is optional. You can always mark this part complete or skip ahead.</p>
+      </div>
     </div>
   );
+}
+
+function scrollAppToTop() {
+  if (typeof window === "undefined") return;
+  window.scrollTo({ top: 0 });
+  document.querySelector("main")?.scrollTo({ top: 0 });
+}
+
+/** A session saved by the old build could sit on a block that was already marked complete (timer at 0:00). Move it on. */
+function recoverStalledSession(state: AppState): AppState {
+  const session = state.session;
+  if (!session) return state;
+  const done = new Set([
+    ...(session.completedBlockIds ?? []),
+    ...(state.completedBlockIdsByDay[String(session.day)] ?? []),
+  ]);
+  let planBlocks: Block[];
+  try {
+    planBlocks = blocksFor(session.day, session.mode);
+  } catch {
+    return { ...state, session: null };
+  }
+  if (!planBlocks.some((block) => block.id === session.blockId)) {
+    const fallback = planBlocks.find((block) => !done.has(block.id)) ?? planBlocks[0];
+    if (!fallback) return { ...state, session: null };
+    return { ...state, session: { ...session, blockId: fallback.id, remainingSeconds: fallback.seconds, running: false } };
+  }
+  if (!done.has(session.blockId) || session.remainingSeconds > 0) return state;
+  const nextBlock = planBlocks.find((block) => !done.has(block.id));
+  if (!nextBlock) return { ...state, session: null };
+  return {
+    ...state,
+    currentDay: session.day,
+    session: {
+      ...session,
+      blockId: nextBlock.id,
+      remainingSeconds: nextBlock.seconds,
+      elapsedSeconds: 0,
+      running: false,
+      promptRevealed: false,
+    },
+  };
 }
 
 function ScoreFields({

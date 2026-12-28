@@ -111,7 +111,7 @@ function quickBlocks(day: JsonDay): Block[] {
     kind: kinds[index] ?? "core",
     mode: modes[index] ?? "core",
     instructions: [step.instructions],
-    prompt: index === 2 ? day.liveMicroRep : step.instructions,
+    prompt: index === 2 ? day.liveMicroRep : day.checkpoint && index === 1 ? day.checkpoint.prompt : step.instructions,
     successCue: index === 2 ? "Check this off after you try it later today." : "Short and enough.",
     recording: Boolean(day.checkpoint) && index === 1,
     recordingLabel: day.checkpoint?.saveAs,

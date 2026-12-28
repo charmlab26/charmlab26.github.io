@@ -8,7 +8,12 @@ export type StoredTake = TakeMeta & { blob: Blob };
 
 function openDb(): Promise<IDBDatabase> {
   return new Promise((resolve, reject) => {
+    if (typeof indexedDB === "undefined") {
+      reject(new Error("IndexedDB unavailable"));
+      return;
+    }
     const request = indexedDB.open(DB_NAME, VERSION);
+    request.onblocked = () => reject(new Error("IndexedDB blocked"));
     request.onupgradeneeded = () => {
       const db = request.result;
       if (!db.objectStoreNames.contains(STORE)) {

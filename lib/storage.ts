@@ -92,7 +92,13 @@ export function saveState(state: AppState): void {
       showUpDates: state.showUpDates,
     }),
   };
-  window.localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
+  try {
+    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
+  } catch {
+    // Private mode / quota exceeded: keep the in-memory session working instead of crashing the save effect.
+    return;
+  }
+  try {
   window.localStorage.setItem(CHECKLIST_KEYS.currentDay, String(next.currentDay));
   window.localStorage.setItem(CHECKLIST_KEYS.activeBlock, next.session?.blockId ?? "");
   window.localStorage.setItem(
@@ -111,6 +117,9 @@ export function saveState(state: AppState): void {
   window.localStorage.setItem(CHECKLIST_KEYS.completedDays, JSON.stringify(Object.keys(next.completedDays)));
   window.localStorage.setItem(CHECKLIST_KEYS.lastShowUpDate, next.lastShowUpDate ?? "");
   window.localStorage.setItem(CHECKLIST_KEYS.streakCount, String(next.streakCount));
+  } catch {
+    /* checklist mirror is best-effort */
+  }
 }
 
 export function markShowUp(state: AppState, today = localDateKey()): AppState {
