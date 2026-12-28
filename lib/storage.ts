@@ -1,0 +1,160 @@
+import { localDateKey } from "./dates";
+import { applyShowUp, visibleStreak } from "./streak";
+import type { AppState, SessionMode, SessionState, ThemePreference } from "./types";
+
+export const STORAGE_KEY = "charmlab.v1";
+
+export const CHECKLIST_KEYS = {
+  currentDay: "charmlab.currentDay",
+  activeBlock: "charmlab.activeBlock",
+  remainingSeconds: "charmlab.remainingSeconds",
+  elapsedSeconds: "charmlab.currentBlockElapsedSeconds",
+  completedBlocks: "charmlab.completedBlocks",
+  completedDays: "charmlab.completedDays",
+  lastShowUpDate: "charmlab.lastShowUpDate",
+  streakCount: "charmlab.streakCount",
+  mode: "charmlab.mode",
+} as const;
+
+export function defaultState(): AppState {
+  return {
+    version: 1,
+    theme: "dark",
+    currentDay: 1,
+    unlockedDay: 1,
+    preferredMode: "full",
+    session: null,
+    completedDays: {},
+    completedBlockIdsByDay: {},
+    quickModeCompletedDays: [],
+    liveMicroRepDone: {},
+    quickShowUps: [],
+    showUpDates: [],
+    streakCount: 0,
+    lastShowUpDate: null,
+    scorecards: [],
+    takes: [],
+    day1TakeId: null,
+    day7TakeId: null,
+    day14TakeId: null,
+    lastLabMetrics: null,
+    lastTranscript: "",
+    day14Recorded: false,
+  };
+}
+
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === "object" && value !== null;
+}
+
+export function loadState(): AppState {
+  if (typeof window === "undefined") return defaultState();
+  try {
+    const raw = window.localStorage.getItem(STORAGE_KEY);
+    if (!raw) return hydrateFromChecklist(defaultState());
+    const parsed = JSON.parse(raw) as Partial<AppState>;
+    if (!isRecord(parsed) || parsed.version !== 1) return defaultState();
+    return hydrateFromChecklist({ ...defaultState(), ...parsed, version: 1 });
+  } catch {
+    return defaultState();
+  }
+}
+
+function hydrateFromChecklist(state: AppState): AppState {
+  try {
+    const currentDay = Number(window.localStorage.getItem(CHECKLIST_KEYS.currentDay));
+    const remaining = window.localStorage.getItem(CHECKLIST_KEYS.remainingSeconds);
+    const elapsed = window.localStorage.getItem(CHECKLIST_KEYS.elapsedSeconds);
+    const activeBlock = window.localStorage.getItem(CHECKLIST_KEYS.activeBlock);
+    if (Number.isFinite(currentDay) && currentDay >= 1) state.currentDay = currentDay;
+    if (state.session && remaining != null && remaining !== "") {
+      const seconds = Number(remaining);
+      if (Number.isFinite(seconds)) state.session.remainingSeconds = seconds;
+    }
+    if (state.session && elapsed != null && elapsed !== "") {
+      const seconds = Number(elapsed);
+      if (Number.isFinite(seconds)) state.session.elapsedSeconds = seconds;
+    }
+    if (state.session && activeBlock) state.session.blockId = activeBlock;
+  } catch {
+    /* ignore quota / private mode */
+  }
+  return state;
+}
+
+export function saveState(state: AppState): void {
+  if (typeof window === "undefined") return;
+  const next: AppState = {
+    ...state,
+    streakCount: visibleStreak({
+      streakCount: state.streakCount,
+      lastShowUpDate: state.lastShowUpDate,
+      showUpDates: state.showUpDates,
+    }),
+  };
+  window.localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
+  window.localStorage.setItem(CHECKLIST_KEYS.currentDay, String(next.currentDay));
+  window.localStorage.setItem(CHECKLIST_KEYS.activeBlock, next.session?.blockId ?? "");
+  window.localStorage.setItem(
+    CHECKLIST_KEYS.remainingSeconds,
+    String(next.session?.remainingSeconds ?? ""),
+  );
+  window.localStorage.setItem(
+    CHECKLIST_KEYS.elapsedSeconds,
+    String(next.session?.elapsedSeconds ?? ""),
+  );
+  window.localStorage.setItem(CHECKLIST_KEYS.mode, next.session?.mode ?? next.preferredMode);
+  window.localStorage.setItem(
+    CHECKLIST_KEYS.completedBlocks,
+    JSON.stringify(next.session?.completedBlockIds ?? next.completedBlockIdsByDay[String(next.currentDay)] ?? []),
+  );
+  window.localStorage.setItem(CHECKLIST_KEYS.completedDays, JSON.stringify(Object.keys(next.completedDays)));
+  window.localStorage.setItem(CHECKLIST_KEYS.lastShowUpDate, next.lastShowUpDate ?? "");
+  window.localStorage.setItem(CHECKLIST_KEYS.streakCount, String(next.streakCount));
+}
+
+export function markShowUp(state: AppState, today = localDateKey()): AppState {
+  const streak = applyShowUp(
+    {
+      streakCount: state.streakCount,
+      lastShowUpDate: state.lastShowUpDate,
+      showUpDates: state.showUpDates,
+    },
+    today,
+  );
+  return { ...state, ...streak };
+}
+
+export function createSession(
+  day: number,
+  mode: SessionMode,
+  blockId: string,
+  remainingSeconds: number,
+  completedBlockIds: string[] = [],
+): SessionState {
+  return {
+    day,
+    mode,
+    blockId,
+    remainingSeconds,
+    elapsedSeconds: 0,
+    running: true,
+    completedBlockIds,
+    startedAt: new Date().toISOString(),
+    promptRevealed: false,
+  };
+}
+
+export function setTheme(state: AppState, theme: ThemePreference): AppState {
+  return { ...state, theme };
+}
+
+export function clearAllStorage(): void {
+  if (typeof window === "undefined") return;
+  const keys = Object.keys(window.localStorage).filter((key) => key.startsWith("charmlab."));
+  for (const key of keys) window.localStorage.removeItem(key);
+}
+
+export function dayBlocksDone(state: AppState, day: number): string[] {
+  return state.completedBlockIdsByDay[String(day)] ?? [];
+}

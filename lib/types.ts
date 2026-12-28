@@ -1,0 +1,150 @@
+export type ThemePreference = "light" | "dark" | "system";
+export type SessionMode = "full" | "quick";
+export type BlockKind = "warmup" | "core" | "lab" | "world" | "review";
+export type LabMode = "voice" | "camera" | "both" | "none";
+export type TabId = "today" | "map" | "lab" | "progress";
+export type JsonBlockMode =
+  | "warmup"
+  | "core"
+  | "lab"
+  | "review"
+  | "baseline"
+  | "checkpoint"
+  | "live";
+
+export type Block = {
+  id: string;
+  title: string;
+  minutes: number;
+  seconds: number;
+  kind: BlockKind;
+  mode: JsonBlockMode;
+  instructions: string[];
+  prompt: string;
+  successCue: string;
+  recording: boolean;
+  recordingLabel?: string;
+  promptReveal?: "on_start";
+  unrehearsed?: boolean;
+  allowRetake?: boolean;
+  capturesMetrics?: boolean | string[];
+  timing?: "later_today";
+};
+
+export type Checkpoint = {
+  type: string;
+  prompt: string;
+  promptTheme?: string;
+  unrehearsed: boolean;
+  metrics: string[];
+  selfCheck?: string;
+  compareWith?: string;
+  saveAs: string;
+  recordedBeforeReviewOrRehearsal?: boolean;
+};
+
+export type DayPlan = {
+  day: number;
+  phase: number;
+  title: string;
+  subtitle: string;
+  whyItMatters: string;
+  researchNote: string;
+  labMode: LabMode;
+  scorecard: string[];
+  liveMicroRep: string;
+  fullBlocks: Block[];
+  quickBlocks: Block[];
+  checkpoint?: Checkpoint;
+};
+
+export type SessionState = {
+  day: number;
+  mode: SessionMode;
+  blockId: string;
+  remainingSeconds: number;
+  elapsedSeconds: number;
+  running: boolean;
+  completedBlockIds: string[];
+  startedAt: string;
+  promptRevealed: boolean;
+};
+
+export type DayCompletion = {
+  mode: SessionMode;
+  completedAt: string;
+  blocks: string[];
+  quickComplete: boolean;
+};
+
+export type Scorecard = {
+  id: string;
+  day: number;
+  createdAt: string;
+  scores: Record<string, number>;
+  note: string;
+  kind: "daily" | "checkpoint" | "gci";
+};
+
+export type TakeMeta = {
+  id: string;
+  kind: "audio" | "video";
+  day: number | null;
+  label: string;
+  createdAt: string;
+  mimeType: string;
+  durationSec: number;
+};
+
+export type VoiceMetrics = {
+  durationSec: number;
+  pauseCount: number;
+  volumeMin: number;
+  volumeMax: number;
+  volumeRange: number;
+  pitchMinHz: number | null;
+  pitchMaxHz: number | null;
+  pitchRangeHz: number | null;
+  transcript: string;
+  wpm: number | null;
+  fillerCount: number;
+  fillers: Record<string, number>;
+  speechSupported: boolean;
+};
+
+export type CoachResult = {
+  source: "local" | "llm";
+  fillers: Record<string, number>;
+  fillerCount: number;
+  wpm: number | null;
+  questionsAsked: number;
+  wordCount: number;
+  storyConcise: boolean;
+  tips: string[];
+  summary: string;
+};
+
+export type AppState = {
+  version: 1;
+  theme: ThemePreference;
+  currentDay: number;
+  unlockedDay: number;
+  preferredMode: SessionMode;
+  session: SessionState | null;
+  completedDays: Record<string, DayCompletion>;
+  completedBlockIdsByDay: Record<string, string[]>;
+  quickModeCompletedDays: number[];
+  liveMicroRepDone: Record<string, boolean>;
+  quickShowUps: string[];
+  showUpDates: string[];
+  streakCount: number;
+  lastShowUpDate: string | null;
+  scorecards: Scorecard[];
+  takes: TakeMeta[];
+  day1TakeId: string | null;
+  day7TakeId: string | null;
+  day14TakeId: string | null;
+  lastLabMetrics: VoiceMetrics | null;
+  lastTranscript: string;
+  day14Recorded: boolean;
+};
