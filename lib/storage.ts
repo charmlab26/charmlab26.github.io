@@ -1,5 +1,6 @@
 import { localDateKey } from "./dates";
 import { applyShowUp, visibleStreak } from "./streak";
+import { defaultDecode, normalizeDecode } from "./decode";
 import type { AppState, SessionMode, SessionState, ThemePreference } from "./types";
 
 export const STORAGE_KEY = "charmlab.v1";
@@ -40,6 +41,7 @@ export function defaultState(): AppState {
     lastLabMetrics: null,
     lastTranscript: "",
     day14Recorded: false,
+    decode: defaultDecode(),
   };
 }
 
@@ -54,7 +56,12 @@ export function loadState(): AppState {
     if (!raw) return hydrateFromChecklist(defaultState());
     const parsed = JSON.parse(raw) as Partial<AppState>;
     if (!isRecord(parsed) || parsed.version !== 1) return defaultState();
-    return hydrateFromChecklist({ ...defaultState(), ...parsed, version: 1 });
+    return hydrateFromChecklist({
+      ...defaultState(),
+      ...parsed,
+      version: 1,
+      decode: normalizeDecode(parsed.decode),
+    });
   } catch {
     return defaultState();
   }

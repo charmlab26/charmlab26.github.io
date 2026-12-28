@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { CameraLab } from "@/components/CameraLab";
+import { DecodeCardView, DecodeCharisma } from "@/components/DecodeCharisma";
 import { CoachPanel } from "@/components/CoachPanel";
 import { VoiceLab } from "@/components/VoiceLab";
 import { GCI_ITEMS, RATED_METRICS, blocksFor, getDay, CURRICULUM } from "@/lib/curriculum";
@@ -17,7 +18,8 @@ import {
   saveState,
 } from "@/lib/storage";
 import { streakHint, visibleStreak } from "@/lib/streak";
-import type { AppState, Block, Scorecard, SessionMode, TabId, TakeMeta, ThemePreference, VoiceMetrics } from "@/lib/types";
+import { buildDecodeCard, defaultDecode } from "@/lib/decode";
+import type { AppState, Block, DecodeFriction, DecodeGoal, DecodeState, Scorecard, SessionMode, TabId, TakeMeta, ThemePreference, VoiceMetrics } from "@/lib/types";
 
 const TABS: { id: TabId; label: string }[] = [
   { id: "today", label: "Today" },
@@ -37,6 +39,7 @@ export function CharmApp() {
   const [scores, setScores] = useState<Record<string, number>>({});
   const [note, setNote] = useState("");
   const [dayDoneNotice, setDayDoneNotice] = useState<number | null>(null);
+  const [decodeOpen, setDecodeOpen] = useState(false);
   const [compareUrls, setCompareUrls] = useState<{ day1?: string; day14?: string }>({});
   const lastTick = useRef<number>(Date.now());
   const stateRef = useRef(state);
@@ -46,6 +49,20 @@ export function CharmApp() {
     const loaded = recoverStalledSession(loadState());
     setState(loaded);
     // If the app was closed mid-session, reopen straight into that part (paused) instead of the Today list.
+    const decode = loaded.decode ?? defaultDecode();
+    const hasProgress =
+      Object.keys(loaded.completedDays).length > 0 ||
+      Object.values(loaded.completedBlockIdsByDay).some((ids) => ids.length > 0) ||
+      loaded.takes.length > 0 ||
+      loaded.currentDay > 1;
+    if (decode.open) {
+      // Reload while the warmup was showing: return to the same step.
+      setDecodeOpen(true);
+    } else if (decode.status === "not_started" && !loaded.session && !hasProgress) {
+      // First-time learner: start with the Decode Charisma warmup, before the Day 1 baseline.
+      setDecodeOpen(true);
+      setState({ ...loaded, decode: { ...decode, open: true, status: "in_progress" } });
+    }
     if (loaded.session) {
       setInSession(true);
       if (loaded.session.running) {
@@ -315,6 +332,81 @@ export function CharmApp() {
     setNote("");
   }
 
+  function changeDecode(patch: Partial<DecodeState>) {
+    update((prev) => ({ ...prev, decode: { ...(prev.decode ?? defaultDecode()), ...patch } }));
+  }
+
+  function openDecode(replay = false) {
+    if (state.session?.running) pauseSession();
+    const decode = state.decode ?? defaultDecode();
+    const fresh = replay || decode.status === "completed";
+    changeDecode({
+      open: true,
+      step: fresh ? 1 : decode.step,
+      answers: fresh ? {} : decode.answers,
+      friction: fresh ? null : decode.friction,
+      goal: fresh ? null : decode.goal,
+      status: decode.status === "completed" ? "completed" : "in_progress",
+    });
+    setDecodeOpen(true);
+    setTab("today");
+    setInSession(false);
+    scrollAppToTop();
+  }
+
+  function pauseDecode() {
+    const decode = state.decode ?? defaultDecode();
+    changeDecode({ open: false, status: decode.status === "completed" ? "completed" : "paused" });
+    setDecodeOpen(false);
+    setTab("today");
+    scrollAppToTop();
+  }
+
+  function skipDecode() {
+    const decode = state.decode ?? defaultDecode();
+    changeDecode({ open: false, status: decode.status === "completed" ? "completed" : "skipped" });
+    setDecodeOpen(false);
+    setTab("today");
+    setInSession(false);
+    scrollAppToTop();
+  }
+
+  function finishDecode(friction: DecodeFriction, goal: DecodeGoal) {
+    changeDecode({
+      friction,
+      goal,
+      card: buildDecodeCard(friction, goal),
+      status: "completed",
+      step: 7,
+      open: true,
+      completedAt: new Date().toISOString(),
+    });
+  }
+
+  function startBaselineFromDecode() {
+    const decode = state.decode ?? defaultDecode();
+    changeDecode({ open: false, status: decode.status === "completed" ? "completed" : decode.status === "skipped" ? "skipped" : "paused" });
+    setDecodeOpen(false);
+    const day1Done = Boolean(state.completedDays["1"]);
+    if (state.session) {
+      resumeSession();
+      return;
+    }
+    if (day1Done || state.currentDay > 1) {
+      setTab("today");
+      scrollAppToTop();
+      return;
+    }
+    const mode = state.preferredMode;
+    const blocks = blocksFor(1, mode);
+    const done = new Set(dayBlocksDone(state, 1));
+    const next = blocks.find((block) => !done.has(block.id)) ?? blocks[0];
+    if (next) startBlock(1, mode, next);
+  }
+
+  const decodeState = state.decode ?? defaultDecode();
+  const day1BaselineDone = Boolean(state.completedDays["1"]);
+
   if (!ready) {
     return (
       <div className="app-shell splash-shell">
@@ -343,7 +435,18 @@ export function CharmApp() {
           </button>
         </header>
         <main className="app-main">
-          {tab === "today" && !inSession ? (
+          {tab === "today" && decodeOpen ? (
+            <DecodeCharisma
+              decode={decodeState}
+              onChange={changeDecode}
+              onPause={pauseDecode}
+              onSkip={skipDecode}
+              onFinish={finishDecode}
+              onStartBaseline={startBaselineFromDecode}
+              baselineDone={day1BaselineDone || state.currentDay > 1}
+            />
+          ) : null}
+          {tab === "today" && !inSession && !decodeOpen ? (
             <TodayScreen
               dayDoneNotice={dayDoneNotice}
               state={state}
@@ -354,6 +457,8 @@ export function CharmApp() {
               onMode={(mode) => update({ preferredMode: mode })}
               onStart={(block) => startBlock(state.currentDay, state.preferredMode, block)}
               onResume={resumeSession}
+              onOpenDecode={() => openDecode(false)}
+              onReplayDecode={() => openDecode(true)}
               onCheckLive={() =>
                 update({
                   liveMicroRepDone: { ...state.liveMicroRepDone, [String(state.currentDay)]: true },
@@ -361,7 +466,7 @@ export function CharmApp() {
               }
             />
           ) : null}
-          {tab === "today" && inSession && session && activeBlock ? (
+          {tab === "today" && inSession && !decodeOpen && session && activeBlock ? (
             <SessionScreen
               state={state}
               block={activeBlock}
@@ -411,7 +516,7 @@ export function CharmApp() {
             />
           ) : null}
           {tab === "progress" ? (
-            <ProgressScreen state={state} streak={streak} compareUrls={compareUrls} />
+            <ProgressScreen state={state} streak={streak} compareUrls={compareUrls} onOpenDecode={() => openDecode(decodeState.status === "completed")} />
           ) : null}
         </main>
         <nav className="bottom-nav" aria-label="Primary">
@@ -425,6 +530,10 @@ export function CharmApp() {
                 setTab(item.id);
                 if (item.id === "today") setInSession(false);
                 if (item.id !== "today") setInSession(false);
+                if (item.id !== "today" && decodeOpen) {
+                  setDecodeOpen(false);
+                  changeDecode({ open: false });
+                }
               }}
             >
               <span>{item.label === "14-Day Map" ? "Map" : item.label === "Practice Lab" ? "Lab" : item.label}</span>
@@ -485,6 +594,8 @@ function TodayScreen({
   onStart,
   onResume,
   onCheckLive,
+  onOpenDecode,
+  onReplayDecode,
 }: {
   dayDoneNotice: number | null;
   state: AppState;
@@ -496,6 +607,8 @@ function TodayScreen({
   onStart: (block: Block) => void;
   onResume: () => void;
   onCheckLive: () => void;
+  onOpenDecode: () => void;
+  onReplayDecode: () => void;
 }) {
   const plan = getDay(state.currentDay);
   const blocks = blocksFor(state.currentDay, state.preferredMode);
@@ -513,6 +626,7 @@ function TodayScreen({
           </p>
         </div>
       ) : null}
+      <DecodeTodayCard decode={state.decode ?? defaultDecode()} onOpen={onOpenDecode} onReplay={onReplayDecode} />
       <p className="micro">Day {plan.day} · Phase {plan.phase}</p>
       <h1 className="screen-title">{planTitle}</h1>
       <p className="muted">{planTheme}</p>
@@ -573,6 +687,44 @@ function TodayScreen({
           {state.liveMicroRepDone[String(plan.day)] ? "Checked off" : "Mark tried later today"}
         </button>
       </div>
+    </div>
+  );
+}
+
+function DecodeTodayCard({
+  decode,
+  onOpen,
+  onReplay,
+}: {
+  decode: DecodeState;
+  onOpen: () => void;
+  onReplay: () => void;
+}) {
+  if (decode.status === "completed" && decode.card) {
+    return (
+      <div className="stack decode-today">
+        <DecodeCardView decode={decode} compact />
+        <button className="btn" onClick={onReplay}>
+          Replay Decode Charisma · 3 min
+        </button>
+      </div>
+    );
+  }
+  const started = decode.status === "paused" || decode.status === "in_progress";
+  return (
+    <div className="card spread decode-entry">
+      <div>
+        <p className="micro">Decode Charisma · 3 min</p>
+        <p className="card-title">{started ? `Paused at step ${Math.min(decode.step, 6)} of 6` : "Warmth × Presence, decoded"}</p>
+        <p className="caption">
+          {decode.status === "skipped"
+            ? "Skipped for now. Try the quick tap-to-decode warmup anytime."
+            : "Tap through real 1-on-1 moments and spot the charisma signals."}
+        </p>
+      </div>
+      <button className="btn primary" onClick={onOpen}>
+        {started ? "Resume" : "Start"}
+      </button>
     </div>
   );
 }
@@ -920,16 +1072,30 @@ function ProgressScreen({
   state,
   streak,
   compareUrls,
+  onOpenDecode,
 }: {
   state: AppState;
   streak: number;
   compareUrls: { day1?: string; day14?: string };
+  onOpenDecode: () => void;
 }) {
+  const decode = state.decode ?? defaultDecode();
   const completed = Object.keys(state.completedDays).length;
   const blocks = Object.values(state.completedBlockIdsByDay).reduce((sum, ids) => sum + ids.length, 0);
   return (
     <div className="stack">
       <h1 className="screen-title">Progress</h1>
+      {decode.card ? (
+        <DecodeCardView decode={decode} compact />
+      ) : (
+        <div className="card stack">
+          <p className="micro">Decode Charisma</p>
+          <p className="caption">Your Personal Charisma Decode Card appears here after the 3-minute warmup.</p>
+        </div>
+      )}
+      <button className="btn" onClick={onOpenDecode}>
+        {decode.card ? "Replay Decode Charisma" : decode.status === "paused" || decode.status === "in_progress" ? "Resume Decode Charisma" : "Start Decode Charisma · 3 min"}
+      </button>
       <div className="card">
         <p className="micro">Never miss twice</p>
         <p className="card-title">{streak} day streak</p>

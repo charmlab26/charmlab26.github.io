@@ -147,4 +147,34 @@ export type AppState = {
   lastLabMetrics: VoiceMetrics | null;
   lastTranscript: string;
   day14Recorded: boolean;
+  decode: DecodeState;
+};
+
+export type DecodeStatus = "not_started" | "in_progress" | "paused" | "completed" | "skipped";
+export type DecodeFriction = "rushing" | "blank" | "stiff" | "groups";
+export type DecodeGoal = "dating" | "confidence" | "work";
+
+export type DecodeCard = {
+  friction: DecodeFriction;
+  goal: DecodeGoal;
+  frictionLabel: string;
+  goalLabel: string;
+  lever: string;
+  focus: string;
+  goalLine: string;
+  days: string;
+  createdAt: string;
+};
+
+export type DecodeState = {
+  status: DecodeStatus;
+  /** 1-6 are exercise steps; 7 is the Personal Charisma Decode Card. */
+  step: number;
+  /** True while the warmup screen is showing, so a reload returns to it. */
+  open: boolean;
+  answers: Record<string, string>;
+  friction: DecodeFriction | null;
+  goal: DecodeGoal | null;
+  card: DecodeCard | null;
+  completedAt: string | null;
 };
