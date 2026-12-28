@@ -19,7 +19,7 @@ import {
 } from "@/lib/storage";
 import { streakHint, visibleStreak } from "@/lib/streak";
 import { buildDecodeCard, defaultDecode } from "@/lib/decode";
-import { hapticComplete, hapticDayDone } from "@/lib/feedback";
+import { haptic, hapticComplete, hapticDayDone } from "@/lib/feedback";
 import { specificWin } from "@/lib/wins";
 import { daysBetween } from "@/lib/dates";
 import type { AppState, Block, DayCompleteMoment, DecodeFriction, DecodeGoal, DecodeState, Scorecard, SessionMode, TabId, TakeMeta, ThemePreference, VoiceMetrics } from "@/lib/types";
@@ -288,6 +288,19 @@ export function CharmApp() {
 
   useEffect(() => () => {
     if (flashTimer.current) window.clearTimeout(flashTimer.current);
+  }, []);
+
+  // Q3: light haptic on taps where the device supports vibration (Android). Guarded; visual press feedback is the baseline.
+  useEffect(() => {
+    const onDown = (event: PointerEvent) => {
+      const target = event.target as HTMLElement | null;
+      const button = target?.closest?.("button");
+      if (!button || (button as HTMLButtonElement).disabled) return;
+      if (button.closest(".session-actions")) return; // completion has its own haptic
+      haptic(8);
+    };
+    document.addEventListener("pointerdown", onDown, { passive: true });
+    return () => document.removeEventListener("pointerdown", onDown);
   }, []);
 
   function dismissDayComplete() {
