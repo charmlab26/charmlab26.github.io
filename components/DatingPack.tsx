@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { CameraLab } from "@/components/CameraLab";
 import { VoiceLab } from "@/components/VoiceLab";
+import { BreathingPacer, shouldShowDatingPacer } from "@/components/BreathingPacer";
 import {
   DATING_PACK_META,
   DATING_PACK_SESSIONS,
@@ -398,6 +399,14 @@ export function DatingPackSessionScreen({
         </div>
       </div>
 
+      {shouldShowDatingPacer(session.sessionId, block) ? (
+        <BreathingPacer
+          title={session.sessionId === 1 ? "Pre-date nerves reset" : "Pre-call calm pacer"}
+          subtitle="4-4-6 slow rhythm · settle your voice before you speak"
+          compact
+        />
+      ) : null}
+
       {block.instructions.map((line) => (
         <p key={line}>{line}</p>
       ))}
@@ -569,14 +578,15 @@ export function DatingPackCompleteScreen({
 }: {
   pack: DatingPackState;
   moment: PackSessionCompleteMoment;
-  onDone: () => void;
+  onDone: (note?: string) => void;
 }) {
+  const [winNote, setWinNote] = useState("");
   const sessionId = moment.sessionId;
   const next = sessionId < DATING_PACK_SESSIONS.length ? getPackSession(sessionId + 1) : null;
   const mode = pack.completedSessions[String(sessionId)]?.mode;
 
   return (
-    <div className="stack day-complete" role="status">
+    <div className="stack day-complete" role="status" data-pack-complete="true">
       <div className="orbit-done" aria-hidden="true">
         <svg viewBox="0 0 120 120" width="120" height="120">
           <ellipse className="orbit-a" cx="60" cy="60" rx="44" ry="26" transform="rotate(-28 60 60)" />
@@ -590,8 +600,20 @@ export function DatingPackCompleteScreen({
       </p>
       <h1 className="screen-title center">Nice work showing up.</h1>
       <div className="card active stack">
-        <p className="micro">One win from this session</p>
+        <p className="micro accent">One Win recap</p>
         <p className="card-title">{moment.win}</p>
+        <label className="stack" style={{ gap: 4 }}>
+          <span className="caption">Add a one-line note to save to Progress (optional)</span>
+          <input
+            type="text"
+            className="win-note-input"
+            maxLength={160}
+            value={winNote}
+            onChange={(event) => setWinNote(event.target.value)}
+            placeholder="What felt a little easier in this session?"
+            aria-label="One-line win note"
+          />
+        </label>
       </div>
       <div className="card stack">
         <p className="micro">{next ? "Up next in this pack" : "Pack complete"}</p>
@@ -609,8 +631,8 @@ export function DatingPackCompleteScreen({
           </p>
         )}
       </div>
-      <button className="btn primary" onClick={onDone}>
-        Back to Dating &amp; 1-on-1
+      <button className="btn primary" onClick={() => onDone(winNote)}>
+        {winNote.trim() ? "Save win & continue" : "Back to Dating & 1-on-1"}
       </button>
     </div>
   );

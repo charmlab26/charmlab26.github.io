@@ -3,7 +3,7 @@ import { applyShowUp, visibleStreak } from "./streak";
 import { defaultDecode, normalizeDecode } from "./decode";
 import { defaultDatingPack, normalizeDatingPack } from "./dating-pack";
 import { defaultDecodeLibrary, normalizeDecodeLibrary } from "./decode-library";
-import type { AppState, SessionMode, SessionState, ThemePreference } from "./types";
+import type { AppState, OneWinEntry, SessionMode, SessionState, ThemePreference } from "./types";
 
 export const STORAGE_KEY = "charmlab.v1";
 
@@ -46,11 +46,32 @@ export function defaultState(): AppState {
     decode: defaultDecode(),
     datingPack: defaultDatingPack(),
     decodeLibrary: defaultDecodeLibrary(),
+    wins: [],
   };
 }
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null;
+}
+
+export function normalizeWins(raw: unknown): OneWinEntry[] {
+  if (!Array.isArray(raw)) return [];
+  const out: OneWinEntry[] = [];
+  for (const item of raw) {
+    if (!isRecord(item)) continue;
+    const id = typeof item.id === "string" ? item.id : "";
+    const date = typeof item.date === "string" ? item.date : "";
+    const createdAt = typeof item.createdAt === "string" ? item.createdAt : new Date().toISOString();
+    const source = item.source === "dating" ? "dating" : "sprint";
+    const dayOrSession = typeof item.dayOrSession === "number" && Number.isFinite(item.dayOrSession) ? item.dayOrSession : 1;
+    const title = typeof item.title === "string" ? item.title : (source === "dating" ? `Dating Session ${dayOrSession}` : `Day ${dayOrSession}`);
+    const metricWin = typeof item.metricWin === "string" ? item.metricWin : "";
+    const note = typeof item.note === "string" ? item.note : "";
+    const metrics = Array.isArray(item.metrics) ? item.metrics.filter((m): m is string => typeof m === "string") : undefined;
+    if (!id || (!metricWin && !note)) continue;
+    out.push({ id, date, createdAt, source, dayOrSession, title, metricWin, metrics, note });
+  }
+  return out;
 }
 
 export function loadState(): AppState {
@@ -67,6 +88,7 @@ export function loadState(): AppState {
       decode: normalizeDecode(parsed.decode),
       datingPack: normalizeDatingPack(parsed.datingPack),
       decodeLibrary: normalizeDecodeLibrary(parsed.decodeLibrary),
+      wins: normalizeWins(parsed.wins),
     });
   } catch {
     return defaultState();

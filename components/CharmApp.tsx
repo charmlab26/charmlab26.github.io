@@ -8,6 +8,8 @@ import { DecodeCardView, DecodeCharisma } from "@/components/DecodeCharisma";
 import { DailyDecodeTodayCard, DecodeHubScreen, DecodeRunScreen } from "@/components/DecodeHub";
 import { CoachPanel } from "@/components/CoachPanel";
 import { VoiceLab } from "@/components/VoiceLab";
+import { BreathingPacer, shouldShowSprintPacer } from "@/components/BreathingPacer";
+import { GrowthArc } from "@/components/GrowthArc";
 import { GCI_ITEMS, RATED_METRICS, blocksFor, getDay, CURRICULUM } from "@/lib/curriculum";
 import { formatClock, localDateKey, uid } from "@/lib/dates";
 import { clearTakes, getTake } from "@/lib/idb";
@@ -33,11 +35,11 @@ import {
   recordScenarioAttempt,
   refreshDailyIfUnstarted,
 } from "@/lib/decode-library";
-import { createPackSession, defaultDatingPack, packBlocksDone, packBlocksFor, packWin } from "@/lib/dating-pack";
+import { createPackSession, defaultDatingPack, packBlocksDone, packBlocksFor, packWin , getPackSession } from "@/lib/dating-pack";
 import { haptic, hapticComplete, hapticDayDone } from "@/lib/feedback";
-import { specificWin } from "@/lib/wins";
+import { specificWin, winMetricChips } from "@/lib/wins";
 import { daysBetween } from "@/lib/dates";
-import type { AppState, Block, DatingPackState, DayCompleteMoment, DecodeFriction, DecodeGoal, DecodeLibraryState, DecodeState, PackBlock, PackSessionCompleteMoment, Scorecard, SessionMode, TabId, TakeMeta, ThemePreference, VoiceMetrics } from "@/lib/types";
+import type { AppState, Block, DatingPackState, DayCompleteMoment, OneWinEntry, DecodeFriction, DecodeGoal, DecodeLibraryState, DecodeState, PackBlock, PackSessionCompleteMoment, Scorecard, SessionMode, TabId, TakeMeta, ThemePreference, VoiceMetrics } from "@/lib/types";
 
 const TABS: { id: TabId; label: string }[] = [
   { id: "today", label: "Today" },
@@ -52,7 +54,7 @@ export function CharmApp() {
   const [tab, setTab] = useState<TabId>("today");
   const [inSession, setInSession] = useState(false);
   const [settingsOpen, setSettingsOpen] = useState(false);
-  const [labTab, setLabTab] = useState<"voice" | "camera" | "coach">("voice");
+  const [labTab, setLabTab] = useState<"voice" | "camera" | "pacer" | "coach">("voice");
   const [mapDay, setMapDay] = useState<number | null>(null);
   const [scores, setScores] = useState<Record<string, number>>({});
   const [note, setNote] = useState("");
@@ -320,6 +322,29 @@ export function CharmApp() {
     }, 650);
   }
 
+  function upsertWin(list: OneWinEntry[] | undefined, entry: OneWinEntry): OneWinEntry[] {
+    const current = list ?? [];
+    const existingIdx = current.findIndex(
+      (item) =>
+        item.source === entry.source &&
+        item.dayOrSession === entry.dayOrSession &&
+        item.date === entry.date,
+    );
+    if (existingIdx >= 0) {
+      const prev = current[existingIdx]!;
+      const merged: OneWinEntry = {
+        ...prev,
+        ...entry,
+        id: prev.id,
+        note: entry.note !== "" ? entry.note : prev.note,
+      };
+      const copy = [...current];
+      copy[existingIdx] = merged;
+      return copy;
+    }
+    return [entry, ...current];
+  }
+
   function finishAdvance(startNext: boolean) {
     const prev = stateRef.current;
     if (!prev.session) return;
@@ -327,7 +352,25 @@ export function CharmApp() {
     let next = advanceAfterBlock(prev, startNext);
     if (!next.session) {
       const date = localDateKey();
-      next = { ...next, dayComplete: { day: finishedDay, date, win: specificWin(next, finishedDay, date), dismissed: false } };
+      const winText = specificWin(next, finishedDay, date);
+      const chips = winMetricChips(next, finishedDay, date);
+      const dayTitle = getDay(finishedDay).title;
+      const winEntry: OneWinEntry = {
+        id: uid("win"),
+        date,
+        createdAt: new Date().toISOString(),
+        source: "sprint",
+        dayOrSession: finishedDay,
+        title: `Day ${finishedDay}: ${dayTitle}`,
+        metricWin: winText,
+        metrics: chips,
+        note: "",
+      };
+      next = {
+        ...next,
+        dayComplete: { day: finishedDay, date, win: winText, dismissed: false },
+        wins: upsertWin(next.wins, winEntry),
+      };
       hapticDayDone();
       setInSession(false);
       setTab("today");
@@ -382,8 +425,30 @@ export function CharmApp() {
     return () => document.removeEventListener("pointerdown", onDown);
   }, []);
 
-  function dismissDayComplete() {
-    setState((prev) => (prev.dayComplete && !prev.dayComplete.dismissed ? { ...prev, dayComplete: { ...prev.dayComplete, dismissed: true } } : prev));
+  function dismissDayComplete(learnerNote?: string) {
+    const trimmed = (learnerNote ?? "").trim();
+    setState((prev) => {
+      if (!prev.dayComplete || prev.dayComplete.dismissed) return prev;
+      const moment = prev.dayComplete;
+      const dayTitle = getDay(moment.day).title;
+      const chips = winMetricChips(prev, moment.day, moment.date);
+      const updatedWins = upsertWin(prev.wins, {
+        id: uid("win"),
+        date: moment.date,
+        createdAt: new Date().toISOString(),
+        source: "sprint",
+        dayOrSession: moment.day,
+        title: `Day ${moment.day}: ${dayTitle}`,
+        metricWin: moment.win,
+        metrics: chips,
+        note: trimmed,
+      });
+      return {
+        ...prev,
+        dayComplete: { ...moment, dismissed: true },
+        wins: updatedWins,
+      };
+    });
   }
 
   function completeBlock(prev: AppState): AppState {
@@ -976,15 +1041,32 @@ export function CharmApp() {
         quickModeCompletedSessions,
       };
       const date = localDateKey();
+      const winText = packWin(finishedPack, sid);
       const moment: PackSessionCompleteMoment = {
         sessionId: sid,
         date,
-        win: packWin(finishedPack, sid),
+        win: winText,
         dismissed: false,
       };
+      const sessionMeta = getPackSession(sid);
+      const packChips = [
+        active.mode === "quick" ? "5-min Quick Mode" : "4 parts done",
+        "Dating & 1-on-1",
+      ];
       const finalState: AppState = {
         ...marked,
         datingPack: { ...finishedPack, sessionComplete: moment },
+        wins: upsertWin(marked.wins, {
+          id: uid("win"),
+          date,
+          createdAt: new Date().toISOString(),
+          source: "dating",
+          dayOrSession: sid,
+          title: `Dating S${sid}: ${sessionMeta.title}`,
+          metricWin: winText,
+          metrics: packChips,
+          note: "",
+        }),
       };
       hapticDayDone();
       scrollAppToTop();
@@ -1013,10 +1095,31 @@ export function CharmApp() {
     setState(nextState);
   }
 
-  function dismissPackComplete() {
-    updatePack((prev) =>
-      prev.sessionComplete ? { ...prev, sessionComplete: { ...prev.sessionComplete, dismissed: true } } : prev,
-    );
+  function dismissPackComplete(learnerNote?: string) {
+    const trimmed = (learnerNote ?? "").trim();
+    update((prev) => {
+      const pack = prev.datingPack ?? defaultDatingPack();
+      const moment = pack.sessionComplete;
+      if (!moment) return prev;
+      const sessionMeta = getPackSession(moment.sessionId);
+      const mode = pack.completedSessions[String(moment.sessionId)]?.mode;
+      const updatedWins = upsertWin(prev.wins, {
+        id: uid("win"),
+        date: moment.date,
+        createdAt: new Date().toISOString(),
+        source: "dating",
+        dayOrSession: moment.sessionId,
+        title: `Dating S${moment.sessionId}: ${sessionMeta.title}`,
+        metricWin: moment.win,
+        metrics: [mode === "quick" ? "5-min Quick Mode" : "4 parts done", "Dating & 1-on-1"],
+        note: trimmed,
+      });
+      return {
+        ...prev,
+        datingPack: { ...pack, sessionComplete: { ...moment, dismissed: true } },
+        wins: updatedWins,
+      };
+    });
   }
 
   function visiblePackComplete(pack: DatingPackState): PackSessionCompleteMoment | null {
@@ -1464,7 +1567,7 @@ function TodayScreen({
   onOpenDecodeDeck: (deckId: string) => void;
   onOpenDatingPack: () => void;
   onResumeDatingPack: () => void;
-  onDismissDayComplete: () => void;
+  onDismissDayComplete: (note?: string) => void;
 }) {
   const plan = getDay(state.currentDay);
   const blocks = blocksFor(state.currentDay, state.preferredMode);
@@ -1594,12 +1697,22 @@ function TodayScreen({
 }
 
 /** Q2: calm day-complete moment. Orbit rings settle into one ring, one specific win, tomorrow's preview, one button. */
-function DayCompleteScreen({ state, moment, onDone }: { state: AppState; moment: DayCompleteMoment; onDone: () => void }) {
+function DayCompleteScreen({
+  state,
+  moment,
+  onDone,
+}: {
+  state: AppState;
+  moment: DayCompleteMoment;
+  onDone: (note?: string) => void;
+}) {
+  const [winNote, setWinNote] = useState("");
   const day = moment.day;
   const next = day < 14 ? getDay(day + 1) : null;
   const mode = state.completedDays[String(day)]?.mode;
+  const chips = winMetricChips(state, day, moment.date);
   return (
-    <div className="stack day-complete" role="status">
+    <div className="stack day-complete" role="status" data-day-complete="true">
       <div className="orbit-done" aria-hidden="true">
         <svg viewBox="0 0 120 120" width="120" height="120">
           <ellipse className="orbit-a" cx="60" cy="60" rx="44" ry="26" transform="rotate(-28 60 60)" />
@@ -1611,8 +1724,27 @@ function DayCompleteScreen({ state, moment, onDone }: { state: AppState; moment:
       <p className="micro accent center">Day {day} complete{mode === "quick" ? " · Quick Mode" : ""}</p>
       <h1 className="screen-title center">Nice work showing up.</h1>
       <div className="card active stack">
-        <p className="micro">One win from today</p>
+        <p className="micro accent">One Win recap</p>
         <p className="card-title">{moment.win}</p>
+        {chips.length > 0 ? (
+          <div className="win-chips">
+            {chips.map((chip) => (
+              <span key={chip} className="win-chip">{chip}</span>
+            ))}
+          </div>
+        ) : null}
+        <label className="stack" style={{ gap: 4 }}>
+          <span className="caption">Add a one-line note to save to Progress (optional)</span>
+          <input
+            type="text"
+            className="win-note-input"
+            maxLength={160}
+            value={winNote}
+            onChange={(event) => setWinNote(event.target.value)}
+            placeholder="What felt a little easier today?"
+            aria-label="One-line win note"
+          />
+        </label>
       </div>
       <div className="card stack">
         <p className="micro">{next ? "Up next" : "The sprint"}</p>
@@ -1626,8 +1758,8 @@ function DayCompleteScreen({ state, moment, onDone }: { state: AppState; moment:
           <p className="caption">You finished the 14-day sprint. Your Day 1 vs Day 14 comparison is on the Progress tab.</p>
         )}
       </div>
-      <button className="btn primary" onClick={onDone}>
-        Done for today
+      <button className="btn primary" onClick={() => onDone(winNote)}>
+        {winNote.trim() ? "Save win & finish" : "Done for today"}
       </button>
     </div>
   );
@@ -1820,6 +1952,17 @@ function SessionScreen({
             <p className="caption">Start talking within about 5 seconds. About 60 seconds is plenty.</p>
           ) : null}
         </div>
+      ) : null}
+      {shouldShowSprintPacer(block) ? (
+        <BreathingPacer
+          title={block.mode === "warmup" ? "Breathing warm-up" : "Calm pause pacer"}
+          subtitle={
+            block.mode === "warmup"
+              ? "4-4-6 slow rhythm · settle your voice and shoulders"
+              : "Use one slow cycle to practice letting a silence land"
+          }
+          compact
+        />
       ) : null}
       {instructions.map((line) => (
         <p key={line}>{line}</p>
@@ -2069,8 +2212,8 @@ function LabScreen({
   onTakeSaved,
   onTranscript,
 }: {
-  labTab: "voice" | "camera" | "coach";
-  setLabTab: (tab: "voice" | "camera" | "coach") => void;
+  labTab: "voice" | "camera" | "pacer" | "coach";
+  setLabTab: (tab: "voice" | "camera" | "pacer" | "coach") => void;
   day: number;
   transcript: string;
   metrics: VoiceMetrics | null;
@@ -2087,12 +2230,21 @@ function LabScreen({
         <button aria-pressed={labTab === "camera"} onClick={() => setLabTab("camera")}>
           Camera
         </button>
+        <button aria-pressed={labTab === "pacer"} onClick={() => setLabTab("pacer")}>
+          Pacer
+        </button>
         <button aria-pressed={labTab === "coach"} onClick={() => setLabTab("coach")}>
           Coach
         </button>
       </div>
       {labTab === "voice" ? <VoiceLab day={day} onSaved={onTakeSaved} /> : null}
       {labTab === "camera" ? <CameraLab day={day} onSaved={(take) => onTakeSaved(take)} /> : null}
+      {labTab === "pacer" ? (
+        <BreathingPacer
+          title="Breathing & pause pacer"
+          subtitle="4-4-6 slow rhythm · open anytime before a date, call, or conversation"
+        />
+      ) : null}
       {labTab === "coach" ? (
         <CoachPanel transcript={transcript} durationSec={metrics?.durationSec ?? 0} metrics={metrics} onTranscript={onTranscript} />
       ) : null}
@@ -2167,26 +2319,37 @@ function ProgressScreen({
         </p>
         <p className="caption">Last practice: {state.lastShowUpDate ?? "Not yet"}</p>
       </div>
-      <div className="card stack">
-        <p className="card-title">Day 1 vs Day 14</p>
-        {!state.day1TakeId && !state.day14TakeId ? <p className="caption">Your first recording will show up here.</p> : null}
-        {state.day14Recorded || state.currentDay < 14 ? (
-          <div className="compare">
-            <div>
-              <p className="caption">Day 1</p>
-              {compareUrls.day1 ? <video src={compareUrls.day1} controls playsInline /> : <p className="caption">No Day 1 video yet.</p>}
-            </div>
-            <div>
-              <p className="caption">Day 14</p>
-              {state.day14Recorded && compareUrls.day14 ? (
-                <video src={compareUrls.day14} controls playsInline />
-              ) : (
-                <p className="caption">Day 14 stays hidden until the unrehearsed take is saved.</p>
-              )}
-            </div>
+      <GrowthArc state={state} compareUrls={compareUrls} />
+      <div className="card stack" data-wins-list="true">
+        <div className="spread">
+          <div>
+            <p className="micro accent">Daily One Wins</p>
+            <p className="card-title">Your wins</p>
           </div>
+          <span className="caption">{(state.wins ?? []).length} saved</span>
+        </div>
+        {(state.wins ?? []).length === 0 ? (
+          <p className="caption">Finish a day or Dating Pack session and your daily One Win cards will collect here.</p>
         ) : (
-          <p className="caption">Record Day 14 before reviewing Day 1.</p>
+          <div className="wins-scroll stack">
+            {(state.wins ?? []).map((item) => (
+              <div key={item.id} className="win-item stack">
+                <div className="spread">
+                  <span className="micro accent">{item.title}</span>
+                  <span className="caption">{item.date}</span>
+                </div>
+                <p>{item.metricWin}</p>
+                {item.note ? <p className="win-user-note">“{item.note}”</p> : null}
+                {item.metrics && item.metrics.length > 0 ? (
+                  <div className="win-chips">
+                    {item.metrics.map((chip) => (
+                      <span key={chip} className="win-chip">{chip}</span>
+                    ))}
+                  </div>
+                ) : null}
+              </div>
+            ))}
+          </div>
         )}
       </div>
       <div className="stack">

@@ -49,3 +49,29 @@ export function specificWin(state: AppState, day: number, dateKey: string): stri
   const count = blocksFor(day, state.preferredMode).length;
   return "You finished all " + count + " parts of " + getDay(day).title + ".";
 }
+
+/** Short local-only metric tags for the One Win recap card. */
+export function winMetricChips(state: AppState, day: number, dateKey: string): string[] {
+  const chips: string[] = [];
+  const completion = state.completedDays[String(day)];
+  if (completion?.mode === "quick") {
+    chips.push("5-min Quick Mode");
+  } else {
+    const count = blocksFor(day, "full").length;
+    chips.push(count + " parts done");
+  }
+  const metrics = state.lastLabMetrics;
+  const voiceTakeToday = state.takes.some(
+    (take) => take.kind === "audio" && take.day === day && sameLocalDay(take.createdAt, dateKey),
+  );
+  if (metrics && voiceTakeToday) {
+    if (metrics.wpm) chips.push("~" + metrics.wpm + " WPM est.");
+    if (metrics.pauseCount > 0) {
+      chips.push(metrics.pauseCount + (metrics.pauseCount === 1 ? " calm pause" : " calm pauses"));
+    }
+  }
+  if (state.liveMicroRepDone[String(day)]) {
+    chips.push("Live micro-rep");
+  }
+  return chips;
+}

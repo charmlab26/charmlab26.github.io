@@ -107,6 +107,7 @@ export type VoiceMetrics = {
   pitchRangeHz: number | null;
   transcript: string;
   wpm: number | null;
+  wpmSource?: "transcript" | "estimate";
   fillerCount: number;
   fillers: Record<string, number>;
   speechSupported: boolean;
@@ -161,6 +162,10 @@ export type AppState = {
    * Optional (added in Decode Charisma Library expansion). Safely migrated for older saves.
    */
   decodeLibrary?: DecodeLibraryState;
+  /**
+   * Optional (added in Phase 2). Saved daily One Win recap cards shown on Progress.
+   */
+  wins?: OneWinEntry[];
 };
 
 export type DayCompleteMoment = {
@@ -169,6 +174,18 @@ export type DayCompleteMoment = {
   date: string;
   win: string;
   dismissed: boolean;
+};
+
+export type OneWinEntry = {
+  id: string;
+  date: string;
+  createdAt: string;
+  source: "sprint" | "dating";
+  dayOrSession: number;
+  title: string;
+  metricWin: string;
+  metrics?: string[];
+  note: string;
 };
 
 export type DecodeStatus = "not_started" | "in_progress" | "paused" | "completed" | "skipped";
