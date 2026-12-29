@@ -1,0 +1,1402 @@
+{
+  "schemaVersion": "1.0.0",
+  "product": "CharmLab",
+  "programId": "charmlab-level2-16day",
+  "title": "CharmLab Level 2 (Days 15–30)",
+  "subtitle": "Deepen your presence: storytelling, group gravity, playful banter, recovery, and calm leadership.",
+  "audience": "Adults who finished the 14-day sprint and want deeper everyday social and dating confidence",
+  "dailyMinutes": 16,
+  "blocksPerDay": [
+    2,
+    5,
+    5,
+    4
+  ],
+  "quickModeMinutes": 5,
+  "unlocksAfterDay": 14,
+  "phases": [
+    {
+      "phase": 4,
+      "days": [
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22
+      ],
+      "title": "Story, Wit & Group Gravity",
+      "goal": "Turn everyday moments into crisp stories, build callbacks, hold a room warmly, and bounce back from awkwardness."
+    },
+    {
+      "phase": 5,
+      "days": [
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30
+      ],
+      "title": "Pressure, Leadership & Mastery",
+      "goal": "Stay steady under pressure, disagree with warmth, lead a conversation cleanly, and prove your growth on Day 30."
+    }
+  ],
+  "credits": [
+    {
+      "id": "misner-carr-2023",
+      "title": "Messages that Matter: Public Speaking in the Information Age (3rd ed.)",
+      "author": "Josh Misner & Geoff Carr (North Idaho College, 2023)",
+      "url": "https://nic.pressbooks.pub/messagesthatmatter/",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "Licensed under CC BY 4.0. Narrative structure, vocal delivery, and audience-connection principles inspired original Level 2 storytelling and framing drills.",
+      "usedIn": "Level 2 (Days 15, 17, 25, 27)"
+    },
+    {
+      "id": "rose-2025-level2",
+      "title": "Communication in Practice (2025)",
+      "author": "Jeremy Rose (University of Minnesota Libraries Publishing)",
+      "url": "https://open.lib.umn.edu/communicationinpractice/",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "attribution": "Licensed under CC BY-SA 4.0. Listening, conflict climate, and group-dynamics concepts inspired original Level 2 drills; any text adapted from this source is shared under CC BY-SA 4.0.",
+      "usedIn": "Level 2 (Days 16, 17, 24, 28)"
+    },
+    {
+      "id": "aristotle-cicero-pd",
+      "title": "Rhetoric (Aristotle, trans. J. H. Freese, 1926) & De Oratore (Cicero, trans. J. S. Watson, 1871)",
+      "author": "Aristotle / Cicero (Public Domain translations)",
+      "url": "https://www.gutenberg.org/ebooks/6763",
+      "license": "Public Domain (US)",
+      "licenseUrl": "https://www.gutenberg.org/ebooks/6763",
+      "attribution": "Public domain in the USA. Classical principles of ethos (warm credibility), contrast, and concise framing inspired original Level 2 leadership and pacing drills.",
+      "usedIn": "Level 2 (Days 20, 23, 25)"
+    },
+    {
+      "id": "franklin-autobiography-pd",
+      "title": "The Autobiography of Benjamin Franklin",
+      "author": "Benjamin Franklin",
+      "url": "https://www.gutenberg.org/ebooks/20203",
+      "license": "Public Domain (US)",
+      "licenseUrl": "https://www.gutenberg.org/ebooks/20203",
+      "attribution": "Public domain in the USA. Franklin's habit of expressing disagreement with modest curiosity rather than blunt contradiction inspired Day 24.",
+      "usedIn": "Level 2 (Day 24)"
+    }
+  ],
+  "days": [
+    {
+      "day": 15,
+      "phase": 4,
+      "title": "Three-Beat Story Arcs",
+      "theme": "Turn an ordinary moment into a 45-second story with a setup, a turn, and a clean landing.",
+      "skillFocus": [
+        "storytelling",
+        "pacing",
+        "vocal contrast"
+      ],
+      "scienceNote": "Short, vivid stories outperform abstract summaries for holding attention (Misner & Carr, 2023, CC BY 4.0; Antonakis et al., 2011). Three beats — setup, turn, landing — keep you from rambling.",
+      "blocks": [
+        {
+          "id": "d15-b1",
+          "title": "Breath & Story Posture Warm-Up",
+          "minutes": 2,
+          "mode": "warmup",
+          "instructions": [
+            "Run two cycles of the 4-4-6 breathing pacer below. Drop your shoulders and soften your jaw.",
+            "Hum one comfortable note, then say: \"So here is the part I did not expect\" — slow down on the last four words."
+          ],
+          "recording": false
+        },
+        {
+          "id": "d15-b2",
+          "title": "Build the Three-Beat Arc",
+          "minutes": 5,
+          "mode": "core",
+          "instructions": [
+            "Picture this: your friend asks how your weekend went, and instead of saying \"Good, busy,\" you drop them right into a tiny scene where you accidentally raced a toddler for the last croissant.",
+            "Pick one tiny real moment from the past week. Outline it out loud in three beats: (1) Setup in one sentence, (2) The turn or surprise, (3) A one-sentence landing that stops cleanly.",
+            "Trim every unnecessary backstory detail (no street names, no exact timestamps). Practice it twice out loud."
+          ],
+          "recording": false
+        },
+        {
+          "id": "d15-b3",
+          "title": "Voice Lab: Land the Turn",
+          "minutes": 5,
+          "mode": "lab",
+          "instructions": [
+            "Record your 45-second story in Voice Lab. Watch the live pace bar and aim for the calm 120–160 WPM zone.",
+            "Right before your turn (beat 2), hold a silent pause longer than 1 second so the pause badge lights up.",
+            "Play it back once. Check whether your final sentence lands downward with ease instead of trailing off with \"so yeah.\""
+          ],
+          "recording": true,
+          "recordingLabel": "Day 15 Story Arc"
+        },
+        {
+          "id": "d15-b4",
+          "title": "Live Micro-Rep: One 30-Second Story",
+          "minutes": 4,
+          "mode": "live",
+          "instructions": [
+            "Today, when someone asks how your day or week is going, skip \"pretty good\" and share one 30-second three-beat moment instead.",
+            "Stop cleanly after the landing and toss the ball back with a light question."
+          ],
+          "recording": false,
+          "timing": "later_today"
+        }
+      ],
+      "quickMode5Min": {
+        "totalMinutes": 5,
+        "steps": [
+          {
+            "title": "Quick warm-up",
+            "minutes": 1,
+            "instructions": "One 4-4-6 breath cycle and one slow sentence."
+          },
+          {
+            "title": "Single story rep",
+            "minutes": 2,
+            "instructions": "Tell one 35-second three-beat story (setup, 1-second pause, turn, clean landing) in Voice Lab."
+          },
+          {
+            "title": "Live micro-rep",
+            "minutes": 2,
+            "instructions": "Answer one \"how's it going?\" today with a 30-second three-beat moment instead of \"good.\""
+          }
+        ]
+      },
+      "liveMicroRep": "Answer one \"how's it going?\" today with a 30-second three-beat story (setup, turn, clean landing)."
+    },
+    {
+      "day": 16,
+      "phase": 4,
+      "title": "Callbacks & Running Threads",
+      "theme": "Build instant rapport by circling back to a small detail someone shared earlier.",
+      "skillFocus": [
+        "callbacks",
+        "active listening",
+        "rapport"
+      ],
+      "scienceNote": "Confirming and recalling another person's details signals genuine attentiveness — one of the strongest drivers of interpersonal warmth (ASCCC OERI Interpersonal Communication, CC BY 4.0; Rose, 2025, CC BY-SA 4.0).",
+      "blocks": [
+        {
+          "id": "d16-b1",
+          "title": "Listening Reset Warm-Up",
+          "minutes": 2,
+          "mode": "warmup",
+          "instructions": [
+            "Take two slow 4-4-6 breaths. Let your attention shift outward: notice three quiet sounds in the room.",
+            "Say out loud: \"I remember you mentioned...\" in a warm, unhurried tone."
+          ],
+          "recording": false
+        },
+        {
+          "id": "d16-b2",
+          "title": "The Callback Drill",
+          "minutes": 5,
+          "mode": "core",
+          "instructions": [
+            "Picture this: ten minutes ago your date mentioned their dog hates the mail truck. Now a loud delivery van rumbles past the café window — you smile and say, \"Looks like Barnaby's arch-nemesis just arrived.\"",
+            "Practice three lightweight callback templates out loud: (1) Playful echo (\"Wait, is this another Barnaby situation?\"), (2) Warm follow-through (\"How did that Tuesday pitch end up going?\"), (3) Next-day text callback (\"Saw a giant lemon tart and immediately thought of your bakery quest\").",
+            "Optional bonus: open the Listening & Follow-Ups deck in the Decode Hub for 2 quick scenarios."
+          ],
+          "recording": false
+        },
+        {
+          "id": "d16-b3",
+          "title": "Voice Lab: Warm Callback Delivery",
+          "minutes": 5,
+          "mode": "lab",
+          "instructions": [
+            "Record three 15-second callbacks in Voice Lab as if you are speaking to a friend or date you saw earlier this week.",
+            "Keep your volume in the clear zone and smile slightly before speaking so the callback sounds affectionate, never like a quiz."
+          ],
+          "recording": true,
+          "recordingLabel": "Day 16 Callbacks"
+        },
+        {
+          "id": "d16-b4",
+          "title": "Live Micro-Rep: One Genuine Callback",
+          "minutes": 4,
+          "mode": "live",
+          "instructions": [
+            "In one conversation or text today, bring back a small detail the other person mentioned earlier — either 10 minutes ago or last week.",
+            "Notice how their face or energy shifts when they realize you actually listened."
+          ],
+          "recording": false,
+          "timing": "later_today"
+        }
+      ],
+      "quickMode5Min": {
+        "totalMinutes": 5,
+        "steps": [
+          {
+            "title": "Quick warm-up",
+            "minutes": 1,
+            "instructions": "One slow exhale and soften your expression."
+          },
+          {
+            "title": "Callback rep",
+            "minutes": 2,
+            "instructions": "Speak two natural callbacks out loud — one playful, one warm follow-through."
+          },
+          {
+            "title": "Live micro-rep",
+            "minutes": 2,
+            "instructions": "Drop one genuine callback into a chat or text today."
+          }
+        ]
+      },
+      "liveMicroRep": "Bring back one small detail someone shared earlier in a conversation or text today."
+    },
+    {
+      "day": 17,
+      "phase": 4,
+      "title": "Holding Attention in a Group",
+      "theme": "Speak to the whole table, land your point cleanly, and pull quieter voices in.",
+      "skillFocus": [
+        "group presence",
+        "eye scan",
+        "inclusion"
+      ],
+      "scienceNote": "In groups, people track both vocal clarity and who makes others feel included (Rose, 2025, CC BY-SA 4.0; Misner & Carr, 2023, CC BY 4.0). Sharing eye contact across the group builds effortless gravity.",
+      "blocks": [
+        {
+          "id": "d17-b1",
+          "title": "Open-Room Breath Warm-Up",
+          "minutes": 2,
+          "mode": "warmup",
+          "instructions": [
+            "Stand or sit tall with open shoulders. Take two 4-4-6 breaths.",
+            "Project one friendly sentence to the far wall — clear and relaxed, not shouting."
+          ],
+          "recording": false
+        },
+        {
+          "id": "d17-b2",
+          "title": "Triangle Eye Scan & Pass-the-Mic",
+          "minutes": 5,
+          "mode": "core",
+          "instructions": [
+            "Picture this: you are telling a story to four people at dinner, accidentally lock onto only the person holding the bread basket, and the other three slowly start reading the dessert menu.",
+            "Pick three objects across the room (left, center, right) as three listeners. Deliver a 30-second point while giving each \"listener\" one full thought before shifting your gaze smoothly.",
+            "End by passing the mic to a quieter person: \"Sam, you have been to Lisbon — did you hit the same tram line?\"",
+            "Optional bonus: try 2 cards in the Group & Workplace Presence Decode deck."
+          ],
+          "recording": false
+        },
+        {
+          "id": "d17-b3",
+          "title": "Camera Lab: Group Gravity Take",
+          "minutes": 5,
+          "mode": "lab",
+          "instructions": [
+            "Record a 35-second take in Camera Lab using the eye-line ring as your center listener, glancing gently to an imaginary left and right listener on new sentences.",
+            "Watch muted first: do your head turns look calm and unhurried, and do your hands stay open?"
+          ],
+          "recording": true,
+          "recordingLabel": "Day 17 Group Presence"
+        },
+        {
+          "id": "d17-b4",
+          "title": "Live Micro-Rep: Include One Quiet Voice",
+          "minutes": 4,
+          "mode": "live",
+          "instructions": [
+            "In a group chat, meeting, or table conversation today, share eye contact across the group when you speak and invite one quieter person in with a warm, easy question."
+          ],
+          "recording": false,
+          "timing": "later_today"
+        }
+      ],
+      "quickMode5Min": {
+        "totalMinutes": 5,
+        "steps": [
+          {
+            "title": "Quick warm-up",
+            "minutes": 1,
+            "instructions": "Stand tall, one slow breath, one clear sentence."
+          },
+          {
+            "title": "Triangle scan rep",
+            "minutes": 2,
+            "instructions": "Deliver a 30-second point across three imaginary listeners and end by inviting someone in."
+          },
+          {
+            "title": "Live micro-rep",
+            "minutes": 2,
+            "instructions": "In one group moment today, include a quieter person with an easy question."
+          }
+        ]
+      },
+      "liveMicroRep": "In a group conversation or meeting today, share eye contact across the room and invite one quieter voice in."
+    },
+    {
+      "day": 18,
+      "phase": 4,
+      "title": "Playful Banter & Warm Teasing",
+      "theme": "Use improv's 'Yes, and' to heighten a playful moment without ever poking a sore spot.",
+      "skillFocus": [
+        "banter",
+        "yes-and",
+        "playfulness"
+      ],
+      "scienceNote": "Improv's Accept-and-Extend ('Yes, and') principle keeps banter collaborative and light (LearnImprov.com, CC BY-SA 4.0). Warm teasing targets harmless choices or funny situations — never insecurities.",
+      "blocks": [
+        {
+          "id": "d18-b1",
+          "title": "Loosen Up Warm-Up",
+          "minutes": 2,
+          "mode": "warmup",
+          "instructions": [
+            "Shake out your hands, roll your shoulders back, and take two easy 4-4-6 breaths.",
+            "Let a half-smile reach your eyes before you say a word — banter needs warmth in the face first."
+          ],
+          "recording": false
+        },
+        {
+          "id": "d18-b2",
+          "title": "Heighten Without Biting",
+          "minutes": 5,
+          "mode": "core",
+          "instructions": [
+            "Picture this: your date confesses they alphabetize their spice rack by region and heat level. Instead of saying \"That's intense,\" you lean in deadpan and say, \"Honestly, I respect a paprika filing system — do I need a library card for the cumin?\"",
+            "Practice 'Yes, and' heightening on three harmless prompts out loud: (1) \"I always get to the airport three hours early,\" (2) \"I have never finished a whole tube of chapstick,\" (3) \"I judge cafés by their ice cubes.\"",
+            "Keep every riff short (1–2 sentences) and friendly. For extra reps, pair this with Dating Pack Session 6 or the Humor & Recovery Decode deck."
+          ],
+          "recording": false
+        },
+        {
+          "id": "d18-b3",
+          "title": "Voice Lab: Timing the Beat",
+          "minutes": 5,
+          "mode": "lab",
+          "instructions": [
+            "Record two playful 20-second banter riffs in Voice Lab. Aim for the calm pace zone and drop a half-second beat before the funny turn.",
+            "Play back: does your voice sound relaxed and amused rather than trying hard to get a laugh?"
+          ],
+          "recording": true,
+          "recordingLabel": "Day 18 Banter Timing"
+        },
+        {
+          "id": "d18-b4",
+          "title": "Live Micro-Rep: One 'Yes, And' Riff",
+          "minutes": 4,
+          "mode": "live",
+          "instructions": [
+            "Once today, when someone shares a quirky habit or tiny complaint, accept it and add one light, playful extension instead of a plain \"haha yeah.\""
+          ],
+          "recording": false,
+          "timing": "later_today"
+        }
+      ],
+      "quickMode5Min": {
+        "totalMinutes": 5,
+        "steps": [
+          {
+            "title": "Quick warm-up",
+            "minutes": 1,
+            "instructions": "Relax shoulders, easy half-smile, one slow breath."
+          },
+          {
+            "title": "Banter rep",
+            "minutes": 2,
+            "instructions": "Riff out loud on two harmless prompts using 'Yes, and' in 1–2 sentences each."
+          },
+          {
+            "title": "Live micro-rep",
+            "minutes": 2,
+            "instructions": "Use one light 'Yes, and' extension in a chat or text today."
+          }
+        ]
+      },
+      "liveMicroRep": "Accept one quirky comment today and extend it with a short, warm 'Yes, and' riff."
+    },
+    {
+      "day": 19,
+      "phase": 4,
+      "title": "Recovering From Awkwardness",
+      "theme": "Turn a stumble, misheard name, or silent gap into effortless ease in two seconds.",
+      "skillFocus": [
+        "recovery",
+        "composure",
+        "self-compassion"
+      ],
+      "scienceNote": "Socially skilled people do not avoid awkward moments — they stay warm and unbothered inside them, which immediately puts everyone else at ease (Carnegie & Esenwein, 1915, Public Domain; LearnImprov.com, CC BY-SA 4.0).",
+      "blocks": [
+        {
+          "id": "d19-b1",
+          "title": "Calm Reset Warm-Up",
+          "minutes": 2,
+          "mode": "warmup",
+          "instructions": [
+            "Run two cycles of the 4-4-6 breathing pacer. Notice how one long exhale drops physical tension fast."
+          ],
+          "recording": false
+        },
+        {
+          "id": "d19-b2",
+          "title": "The 1-Second Smile & Name-It-Lightly",
+          "minutes": 5,
+          "mode": "core",
+          "instructions": [
+            "Picture this: you wave enthusiastically at someone across the lobby, realize they were waving at the person behind you, and your hand is now frozen mid-air like a malfunctioning traffic cop.",
+            "Practice the 3-step recovery out loud on three classic stumbles: (1) Blanked on someone's name (\"I am blanking on your name for a second — remind me?\"), (2) Talked over someone (\"Sorry, go ahead — I stepped right on your punchline\"), (3) Awkward silence (smile, breathe once, ask a fresh easy question).",
+            "Rule: never over-apologize or spiral. One calm beat, one light line, move on."
+          ],
+          "recording": false
+        },
+        {
+          "id": "d19-b3",
+          "title": "Camera Lab: Unbothered Recovery",
+          "minutes": 5,
+          "mode": "lab",
+          "instructions": [
+            "Record a 30-second take in Camera Lab where you intentionally pause mid-sentence, pretend you lost your train of thought, smile calmly for one full second, and say: \"My brain just took a quick coffee break — anyway, the good part was...\"",
+            "Watch back: notice how calm and likeable a relaxed recovery looks compared to panicking."
+          ],
+          "recording": true,
+          "recordingLabel": "Day 19 Awkward Recovery"
+        },
+        {
+          "id": "d19-b4",
+          "title": "Live Micro-Rep: Stay Loose in a Glitch",
+          "minutes": 4,
+          "mode": "live",
+          "instructions": [
+            "The next time a tiny conversational glitch happens today (a pause, a mispronounced word, a crossed signal), hold a relaxed half-smile, take one breath, and keep going without apologizing twice."
+          ],
+          "recording": false,
+          "timing": "later_today"
+        }
+      ],
+      "quickMode5Min": {
+        "totalMinutes": 5,
+        "steps": [
+          {
+            "title": "Quick reset",
+            "minutes": 1,
+            "instructions": "One 4-4-6 breath cycle to drop shoulder tension."
+          },
+          {
+            "title": "Recovery rep",
+            "minutes": 2,
+            "instructions": "Practice two calm recovery lines out loud with a 1-second smile and zero over-apologizing."
+          },
+          {
+            "title": "Live micro-rep",
+            "minutes": 2,
+            "instructions": "Handle one tiny awkward beat today with a calm smile and one light line."
+          }
+        ]
+      },
+      "liveMicroRep": "Meet the next small conversational glitch with a 1-second smile and one light line — no double-apologizing."
+    },
+    {
+      "day": 20,
+      "phase": 4,
+      "title": "Reading the Room & Pacing",
+      "theme": "Match the other person's tempo first, then gently lead the energy where it feels best.",
+      "skillFocus": [
+        "pacing",
+        "energy calibration",
+        "vocal flexibility"
+      ],
+      "scienceNote": "Classical rhetoric (Cicero, De Oratore, Public Domain) and modern vocal research (Babel et al., 2014) agree: delivery lands best when pace and volume fit the moment and the listener's state.",
+      "blocks": [
+        {
+          "id": "d20-b1",
+          "title": "Tempo Shift Warm-Up",
+          "minutes": 2,
+          "mode": "warmup",
+          "instructions": [
+            "Take two 4-4-6 breaths. Say \"Good to see you\" once brisk and upbeat, then once slow and grounded."
+          ],
+          "recording": false
+        },
+        {
+          "id": "d20-b2",
+          "title": "Match, Then Lead",
+          "minutes": 5,
+          "mode": "core",
+          "instructions": [
+            "Picture this: your coworker just sprinted out of a chaotic meeting at 190 words a minute, and you either match their panic forever or drop into a sleepy whisper that makes them feel ignored.",
+            "Practice the Match-Then-Lead shift out loud: start two sentences at a brisk, engaged tempo (\"Sounds like that call was a wild ride — what threw them off?\"), then intentionally slow your third sentence down into a steady, grounding rhythm.",
+            "Now flip it: imagine a quiet, low-energy coffee chat. Start gentle and calm, then bring a touch of bright curiosity to lift the energy."
+          ],
+          "recording": false
+        },
+        {
+          "id": "d20-b3",
+          "title": "Voice Lab: Two-Gear Control",
+          "minutes": 5,
+          "mode": "lab",
+          "instructions": [
+            "Record a 40-second take in Voice Lab: spend 15 seconds slightly lively, take a clear >1s pause, then settle squarely into the 120–160 WPM calm zone with clear volume for the last 25 seconds.",
+            "Check your plain-language read after the take to verify you hit both calm pacing and clean pauses."
+          ],
+          "recording": true,
+          "recordingLabel": "Day 20 Pacing Gears"
+        },
+        {
+          "id": "d20-b4",
+          "title": "Live Micro-Rep: Calibrate One Chat",
+          "minutes": 4,
+          "mode": "live",
+          "instructions": [
+            "In one conversation today, spend the first 20 seconds matching the other person's energy and volume, then gently steer the pace slightly calmer or warmer."
+          ],
+          "recording": false,
+          "timing": "later_today"
+        }
+      ],
+      "quickMode5Min": {
+        "totalMinutes": 5,
+        "steps": [
+          {
+            "title": "Quick warm-up",
+            "minutes": 1,
+            "instructions": "One slow breath and two tempo variations of one greeting."
+          },
+          {
+            "title": "Two-gear rep",
+            "minutes": 2,
+            "instructions": "Record one 30-second Match-Then-Lead take in Voice Lab."
+          },
+          {
+            "title": "Live micro-rep",
+            "minutes": 2,
+            "instructions": "Match someone's energy for 20 seconds today, then gently steady the pace."
+          }
+        ]
+      },
+      "liveMicroRep": "Match someone's tempo for the first 20 seconds of a chat today, then gently lead it calmer or warmer."
+    },
+    {
+      "day": 21,
+      "phase": 4,
+      "title": "Status Flexibility & Ease",
+      "theme": "Blend relaxed authority with genuine warmth so you feel comfortable in any room.",
+      "skillFocus": [
+        "warmth and competence",
+        "posture",
+        "status ease"
+      ],
+      "scienceNote": "Charisma combines influence (calm competence) and affability (approachable warmth) — the two pillars of the General Charisma Inventory (Tskhay et al., 2018) and improv status work (LearnImprov.com, CC BY-SA 4.0).",
+      "blocks": [
+        {
+          "id": "d21-b1",
+          "title": "Grounded Spine Warm-Up",
+          "minutes": 2,
+          "mode": "warmup",
+          "instructions": [
+            "Stand with weight even on both feet. Run one 4-4-6 breath cycle and let your elbows hang loose."
+          ],
+          "recording": false
+        },
+        {
+          "id": "d21-b2",
+          "title": "Warm Authority Switch",
+          "minutes": 5,
+          "mode": "core",
+          "instructions": [
+            "Picture this: you walk into an upscale rooftop bar and either shrink into the potted fern or puff up like you are about to audit everyone's taxes.",
+            "Practice holding both signals at once: still, unhurried body (competence) + soft eyes and an easy smile (warmth).",
+            "Deliver two short lines out loud: (1) Asking for what you want cleanly (\"Could we grab the corner booth by the window?\"), (2) Welcoming someone warmly (\"Glad you made it — come on in\").",
+            "Optional bonus: try 2 scenarios in the Body Signals Decode deck."
+          ],
+          "recording": false
+        },
+        {
+          "id": "d21-b3",
+          "title": "Camera Lab: Stillness + Warmth",
+          "minutes": 5,
+          "mode": "lab",
+          "instructions": [
+            "Record a 30-second take in Camera Lab speaking into the eye-line ring. Keep your head and shoulders noticeably still while letting your face stay warm and expressive.",
+            "Watch muted: notice how stillness reads as confidence while a relaxed smile keeps it approachable."
+          ],
+          "recording": true,
+          "recordingLabel": "Day 21 Warm Authority"
+        },
+        {
+          "id": "d21-b4",
+          "title": "Live Micro-Rep: Enter a Room Slowly",
+          "minutes": 4,
+          "mode": "live",
+          "instructions": [
+            "Once today, when entering a café, office, or gathering, slow your walking pace by 15%, keep your chin level, and greet the first person you see with relaxed eye contact."
+          ],
+          "recording": false,
+          "timing": "later_today"
+        }
+      ],
+      "quickMode5Min": {
+        "totalMinutes": 5,
+        "steps": [
+          {
+            "title": "Quick warm-up",
+            "minutes": 1,
+            "instructions": "Balanced stance, relaxed shoulders, one slow exhale."
+          },
+          {
+            "title": "Camera rep",
+            "minutes": 2,
+            "instructions": "Record one 25-second take combining a still posture with a warm expression."
+          },
+          {
+            "title": "Live micro-rep",
+            "minutes": 2,
+            "instructions": "Enter one room today 15% slower with level chin and an easy hello."
+          }
+        ]
+      },
+      "liveMicroRep": "Enter one room today 15% slower, shoulders relaxed, and offer an unhurried hello."
+    },
+    {
+      "day": 22,
+      "phase": 4,
+      "title": "Mid-Level Field Challenge",
+      "theme": "Combine a crisp story, a genuine callback, and a warm exit in one real conversation.",
+      "skillFocus": [
+        "integration",
+        "real-world transfer",
+        "warm exit"
+      ],
+      "scienceNote": "Skill transfer happens when drills move off the screen into unscripted everyday interactions (Antonakis et al., 2011; Baker, 1907, Public Domain).",
+      "blocks": [
+        {
+          "id": "d22-b1",
+          "title": "Pre-Rep Breathing Warm-Up",
+          "minutes": 2,
+          "mode": "warmup",
+          "instructions": [
+            "Run two 4-4-6 cycles on the pacer. Pick one real person you will see or call today."
+          ],
+          "recording": false
+        },
+        {
+          "id": "d22-b2",
+          "title": "Rehearse Your Three-Move Combo",
+          "minutes": 5,
+          "mode": "core",
+          "instructions": [
+            "Plan a light, natural 3-move combo for one conversation today: (1) Open with curiosity, (2) Share one 30-second three-beat story or callback, (3) Close with a warm exit (\"Really glad I caught you — let's pick this up next week\").",
+            "Say your warm exit line out loud twice so it feels effortless instead of lingering awkwardly."
+          ],
+          "recording": false
+        },
+        {
+          "id": "d22-b3",
+          "title": "Voice Lab: Warm Exit Polish",
+          "minutes": 5,
+          "mode": "lab",
+          "instructions": [
+            "Record a 30-second practice run of your story + warm exit in Voice Lab. Check that your pace stays in the calm zone and your closing sentence lands cleanly."
+          ],
+          "recording": true,
+          "recordingLabel": "Day 22 Field Combo"
+        },
+        {
+          "id": "d22-b4",
+          "title": "Live Micro-Rep: Run the Field Combo",
+          "minutes": 4,
+          "mode": "live",
+          "instructions": [
+            "Have your real-world conversation today using at least two of the three moves (story, callback, warm exit). Jot down one quick win afterward."
+          ],
+          "recording": false,
+          "timing": "later_today"
+        }
+      ],
+      "quickMode5Min": {
+        "totalMinutes": 5,
+        "steps": [
+          {
+            "title": "Quick warm-up",
+            "minutes": 1,
+            "instructions": "One 4-4-6 breath and pick your person for today."
+          },
+          {
+            "title": "Exit polish",
+            "minutes": 2,
+            "instructions": "Say your warm exit line twice out loud at a relaxed pace."
+          },
+          {
+            "title": "Live micro-rep",
+            "minutes": 2,
+            "instructions": "Use a story or callback plus a clean warm exit in one real chat today."
+          }
+        ]
+      },
+      "liveMicroRep": "Use a 30-second story or callback plus a clean warm exit in one real conversation today."
+    },
+    {
+      "day": 23,
+      "phase": 5,
+      "title": "Presence Under Pressure",
+      "theme": "Keep your voice steady and your first sentence slow when the stakes feel high.",
+      "skillFocus": [
+        "composure",
+        "anxiety reappraisal",
+        "slow opening"
+      ],
+      "scienceNote": "Reappraising nerves as excitement improves performance under pressure (Brooks, 2014). Pairing a long exhale with a deliberately slow first sentence breaks the adrenaline rush (Carnegie & Esenwein, 1915, Public Domain).",
+      "blocks": [
+        {
+          "id": "d23-b1",
+          "title": "4-4-6 Pressure Reset",
+          "minutes": 2,
+          "mode": "warmup",
+          "instructions": [
+            "Run three full 4-4-6 cycles on the breathing pacer. On the last exhale, say out loud: \"I'm excited to handle this cleanly.\""
+          ],
+          "recording": false
+        },
+        {
+          "id": "d23-b2",
+          "title": "The Slow First Sentence",
+          "minutes": 5,
+          "mode": "core",
+          "instructions": [
+            "Picture this: you are unexpectedly asked \"What do you think?\" in front of ten people while you were mid-sip of iced coffee.",
+            "Practice buying two calm seconds without saying \"um\": take one quiet breath, look at the questioner, and open with a steady first sentence (\"Good question — here is how I see it.\").",
+            "Rehearse three high-stakes openers out loud: a tough question at work, a first-date pause, and a polite pushback."
+          ],
+          "recording": false
+        },
+        {
+          "id": "d23-b3",
+          "title": "Voice Lab: Steady Under Stakes",
+          "minutes": 5,
+          "mode": "lab",
+          "instructions": [
+            "Record a 40-second take in Voice Lab answering: \"Why should we go with your idea?\" Force your first sentence to stay below 140 WPM and hold a >1s pause before your main point.",
+            "Review the plain-language voice read: aim for zero rush and a clear volume band."
+          ],
+          "recording": true,
+          "recordingLabel": "Day 23 Under Pressure"
+        },
+        {
+          "id": "d23-b4",
+          "title": "Live Micro-Rep: Slow Your First Line",
+          "minutes": 4,
+          "mode": "live",
+          "instructions": [
+            "In the highest-stakes moment of your day (a call, meeting, or important text/chat), pause one full beat before replying and deliver your first sentence 15% slower than usual."
+          ],
+          "recording": false,
+          "timing": "later_today"
+        }
+      ],
+      "quickMode5Min": {
+        "totalMinutes": 5,
+        "steps": [
+          {
+            "title": "Quick reset",
+            "minutes": 1,
+            "instructions": "Two 4-4-6 breath cycles and say \"I'm excited.\""
+          },
+          {
+            "title": "Slow opener rep",
+            "minutes": 2,
+            "instructions": "Record one 30-second high-stakes answer in Voice Lab with a slow first sentence."
+          },
+          {
+            "title": "Live micro-rep",
+            "minutes": 2,
+            "instructions": "Pause one beat and slow your first sentence in one pressured moment today."
+          }
+        ]
+      },
+      "liveMicroRep": "In one pressured moment today, pause one calm beat and deliver your first sentence 15% slower."
+    },
+    {
+      "day": 24,
+      "phase": 5,
+      "title": "Disagreeing Without Friction",
+      "theme": "Hold your view clearly while making the other person feel respected, not cornered.",
+      "skillFocus": [
+        "tact",
+        "confirming climate",
+        "assertiveness"
+      ],
+      "scienceNote": "Benjamin Franklin credited much of his persuasion to dropping blunt words like 'certainly' and 'undoubtedly' in favor of curious framing (Autobiography, Public Domain). Confirming the person while disagreeing with the idea preserves warmth (Rose, 2025, CC BY-SA 4.0).",
+      "blocks": [
+        {
+          "id": "d24-b1",
+          "title": "Soft-Jaw Warm-Up",
+          "minutes": 2,
+          "mode": "warmup",
+          "instructions": [
+            "Unclench your jaw, drop your shoulders, and run two 4-4-6 breaths. Tension in the jaw makes even polite words sound sharp."
+          ],
+          "recording": false
+        },
+        {
+          "id": "d24-b2",
+          "title": "Validate, Pivot, Offer",
+          "minutes": 5,
+          "mode": "core",
+          "instructions": [
+            "Picture this: your friend passionately insists the best pizza in town is a soggy mall slice, and you want to survive dinner without starting a culinary civil war.",
+            "Practice the 3-part formula out loud: (1) Validate what makes sense (\"I see why you like the crust there\"), (2) Use 'and' instead of 'but' (\"and the one thing I'd weigh differently is...\"), (3) Offer your view calmly without lecturing.",
+            "Try it on two real scenarios: a movie/restaurant disagreement and a workplace plan you would change."
+          ],
+          "recording": false
+        },
+        {
+          "id": "d24-b3",
+          "title": "Voice Lab: Warm Firmness",
+          "minutes": 5,
+          "mode": "lab",
+          "instructions": [
+            "Record two 25-second polite disagreements in Voice Lab. Keep your volume steady in the clear zone and end with a calm downward inflection.",
+            "Listen back: do you sound both firm and easy to talk to?"
+          ],
+          "recording": true,
+          "recordingLabel": "Day 24 Warm Disagreement"
+        },
+        {
+          "id": "d24-b4",
+          "title": "Live Micro-Rep: Swap 'But' for 'And'",
+          "minutes": 4,
+          "mode": "live",
+          "instructions": [
+            "Once today, when you see something differently from someone else, validate one part of their view first and bridge with \"and\" instead of \"actually\" or \"but.\""
+          ],
+          "recording": false,
+          "timing": "later_today"
+        }
+      ],
+      "quickMode5Min": {
+        "totalMinutes": 5,
+        "steps": [
+          {
+            "title": "Quick warm-up",
+            "minutes": 1,
+            "instructions": "Soften your jaw and take one long exhale."
+          },
+          {
+            "title": "Validate-and-pivot rep",
+            "minutes": 2,
+            "instructions": "Speak two calm disagreements out loud using Validate → 'and' → Offer."
+          },
+          {
+            "title": "Live micro-rep",
+            "minutes": 2,
+            "instructions": "Bridge one difference of opinion today with a validation and 'and' instead of 'but.'"
+          }
+        ]
+      },
+      "liveMicroRep": "Validate one part of someone's point before sharing a different view, bridging with 'and' instead of 'but.'"
+    },
+    {
+      "day": 25,
+      "phase": 5,
+      "title": "Warm Leadership & Framing",
+      "theme": "Make an idea magnetic in 30 seconds using contrast, a clear headline, and an invitation.",
+      "skillFocus": [
+        "framing",
+        "contrast",
+        "warm leadership"
+      ],
+      "scienceNote": "Charismatic leadership tactics (Antonakis et al., 2011; Maran, 2024) and classical rhetoric (Aristotle, Rhetoric, Public Domain; Misner & Carr, 2023, CC BY 4.0) rely on contrast, crisp lists of three, and inviting shared ownership.",
+      "blocks": [
+        {
+          "id": "d25-b1",
+          "title": "Resonant Voice Warm-Up",
+          "minutes": 2,
+          "mode": "warmup",
+          "instructions": [
+            "Take two 4-4-6 breaths, hum for 15 seconds, then say one crisp headline sentence with clear energy."
+          ],
+          "recording": false
+        },
+        {
+          "id": "d25-b2",
+          "title": "Contrast + Invite",
+          "minutes": 5,
+          "mode": "core",
+          "instructions": [
+            "Pick one small plan you want someone to say yes to (a weekend outing, a project approach, or a dinner spot).",
+            "Frame it in three lines: (1) Contrast (\"Instead of spending Saturday stuck in traffic, we could...\"), (2) One vivid picture of why it's great, (3) Warm invitation (\"How does that sound to you?\").",
+            "Practice it twice out loud, cutting any hedging like \"I don't know, maybe we could kind of...\""
+          ],
+          "recording": false
+        },
+        {
+          "id": "d25-b3",
+          "title": "Camera Lab: 30-Second Pitch",
+          "minutes": 5,
+          "mode": "lab",
+          "instructions": [
+            "Record your 30-second Contrast + Invite pitch in Camera Lab, keeping eyes on the guide ring and one open hand gesture on the contrast.",
+            "Watch once with sound: does it feel decisive without feeling pushy?"
+          ],
+          "recording": true,
+          "recordingLabel": "Day 25 Warm Framing"
+        },
+        {
+          "id": "d25-b4",
+          "title": "Live Micro-Rep: Propose One Clear Plan",
+          "minutes": 4,
+          "mode": "live",
+          "instructions": [
+            "Today, instead of asking \"What do you want to do?\", propose one clear, appealing option with a warm \"How does that sound?\""
+          ],
+          "recording": false,
+          "timing": "later_today"
+        }
+      ],
+      "quickMode5Min": {
+        "totalMinutes": 5,
+        "steps": [
+          {
+            "title": "Quick warm-up",
+            "minutes": 1,
+            "instructions": "One slow breath and 15 seconds of humming."
+          },
+          {
+            "title": "Framing rep",
+            "minutes": 2,
+            "instructions": "Deliver one 30-second Contrast + Invite plan out loud with zero hedging."
+          },
+          {
+            "title": "Live micro-rep",
+            "minutes": 2,
+            "instructions": "Propose one clear plan today instead of \"whatever you want.\""
+          }
+        ]
+      },
+      "liveMicroRep": "Propose one clear, appealing plan today (contrast + warm invitation) instead of \"whatever you want.\""
+    },
+    {
+      "day": 26,
+      "phase": 5,
+      "title": "Deepening 1-on-1 Chemistry",
+      "theme": "Move past surface small talk with emotional labeling and matched self-disclosure.",
+      "skillFocus": [
+        "emotional labeling",
+        "self-disclosure",
+        "1-on-1 depth"
+      ],
+      "scienceNote": "Reciprocal self-disclosure and naming the feeling behind a story deepen closeness faster than trading résumé facts (ASCCC OERI Interpersonal Communication, CC BY 4.0).",
+      "blocks": [
+        {
+          "id": "d26-b1",
+          "title": "Warm Presence Warm-Up",
+          "minutes": 2,
+          "mode": "warmup",
+          "instructions": [
+            "Run two 4-4-6 cycles on the pacer. Soften your gaze and think of one person you genuinely enjoy talking with."
+          ],
+          "recording": false
+        },
+        {
+          "id": "d26-b2",
+          "title": "Name the Feeling, Share One Layer Deeper",
+          "minutes": 5,
+          "mode": "core",
+          "instructions": [
+            "Picture this: your date says they finally quit a draining job to freelance. Surface reply: \"Cool, what software do you use?\" Deeper reply: \"That sounds both thrilling and a little wild — what finally tipped the scale for you?\"",
+            "Practice two moves out loud: (1) Emotional label + curiosity (\"Sounds like you were genuinely proud of that — what was the hardest part?\"), (2) One-step-deeper share of your own (share how something felt, not just what happened).",
+            "Optional bonus: revisit Dating Pack Session 4 (Self-Disclosure Ladder) for extra examples."
+          ],
+          "recording": false
+        },
+        {
+          "id": "d26-b3",
+          "title": "Voice Lab: Warmth & Lower Tempo",
+          "minutes": 5,
+          "mode": "lab",
+          "instructions": [
+            "Record two 25-second 1-on-1 responses in Voice Lab (one emotional label + question, one honest personal share). Keep your pace on the relaxed side of the 120–160 WPM zone."
+          ],
+          "recording": true,
+          "recordingLabel": "Day 26 1-on-1 Depth"
+        },
+        {
+          "id": "d26-b4",
+          "title": "Live Micro-Rep: Ask About the Feeling",
+          "minutes": 4,
+          "mode": "live",
+          "instructions": [
+            "In one 1-on-1 conversation today, respond to the feeling behind someone's update instead of only the logistics, and share one honest feeling of your own."
+          ],
+          "recording": false,
+          "timing": "later_today"
+        }
+      ],
+      "quickMode5Min": {
+        "totalMinutes": 5,
+        "steps": [
+          {
+            "title": "Quick warm-up",
+            "minutes": 1,
+            "instructions": "One 4-4-6 breath and soften your gaze."
+          },
+          {
+            "title": "Depth rep",
+            "minutes": 2,
+            "instructions": "Practice one emotional-label question and one honest 2-sentence share out loud."
+          },
+          {
+            "title": "Live micro-rep",
+            "minutes": 2,
+            "instructions": "Respond to the feeling behind one person's story today."
+          }
+        ]
+      },
+      "liveMicroRep": "In one 1-on-1 chat today, name the feeling behind someone's story instead of only asking about logistics."
+    },
+    {
+      "day": 27,
+      "phase": 5,
+      "title": "Crisp 20-Second Introductions",
+      "theme": "Answer 'What do you do?' with a memorable hook and an effortless pivot back to them.",
+      "skillFocus": [
+        "introductions",
+        "memorable hooks",
+        "curiosity pivot"
+      ],
+      "scienceNote": "Memorable introductions give the listener an easy conversational hook rather than a dry job title (Misner & Carr, 2023, CC BY 4.0; Baker, 1907, Public Domain).",
+      "blocks": [
+        {
+          "id": "d27-b1",
+          "title": "Bright Greeting Warm-Up",
+          "minutes": 2,
+          "mode": "warmup",
+          "instructions": [
+            "Take two 4-4-6 breaths and say your name clearly twice, with a gentle pause right after your name."
+          ],
+          "recording": false
+        },
+        {
+          "id": "d27-b2",
+          "title": "Craft Two 20-Second Hooks",
+          "minutes": 5,
+          "mode": "core",
+          "instructions": [
+            "Picture this: someone asks \"So what do you do?\" and you answer with a three-word job title that makes both of you stare at the ice in your drinks.",
+            "Draft two 20-second answers out loud — one for social/dating settings and one for work: (1) Plain-English what you do, (2) One human detail or what you enjoy outside work, (3) An easy pivot question back to them.",
+            "Optional bonus: try 2 cards in the First Impressions & Openers Decode deck."
+          ],
+          "recording": false
+        },
+        {
+          "id": "d27-b3",
+          "title": "Camera Lab: 20-Second Intro Takes",
+          "minutes": 5,
+          "mode": "lab",
+          "instructions": [
+            "Record both 20-second introductions in Camera Lab. Keep eyes on the guide ring, smile naturally as you say your name, and hold a calm beat after your closing question."
+          ],
+          "recording": true,
+          "recordingLabel": "Day 27 Crisp Intro"
+        },
+        {
+          "id": "d27-b4",
+          "title": "Live Micro-Rep: Use Your Human Hook",
+          "minutes": 4,
+          "mode": "live",
+          "instructions": [
+            "Use your human-detail intro (or share one real non-work detail) the next time someone asks what you've been up to."
+          ],
+          "recording": false,
+          "timing": "later_today"
+        }
+      ],
+      "quickMode5Min": {
+        "totalMinutes": 5,
+        "steps": [
+          {
+            "title": "Quick warm-up",
+            "minutes": 1,
+            "instructions": "One slow breath and say your name clearly with a beat after it."
+          },
+          {
+            "title": "Intro rep",
+            "minutes": 2,
+            "instructions": "Record one 20-second social intro with a human hook and pivot question."
+          },
+          {
+            "title": "Live micro-rep",
+            "minutes": 2,
+            "instructions": "Share one vivid human detail instead of a flat one-word answer today."
+          }
+        ]
+      },
+      "liveMicroRep": "Answer one \"what do you do?\" or \"what's new?\" with a 20-second human hook and a warm question back."
+    },
+    {
+      "day": 28,
+      "phase": 5,
+      "title": "Listening Between the Lines",
+      "theme": "Catch the unspoken subtext in a conversation and reflect it back cleanly.",
+      "skillFocus": [
+        "subtext",
+        "paraphrasing",
+        "attuned listening"
+      ],
+      "scienceNote": "Active paraphrasing — checking what you heard beneath the surface words — builds trust faster than offering quick advice (Rose, 2025, CC BY-SA 4.0; ASCCC OERI, CC BY 4.0).",
+      "blocks": [
+        {
+          "id": "d28-b1",
+          "title": "Quiet-Mind Warm-Up",
+          "minutes": 2,
+          "mode": "warmup",
+          "instructions": [
+            "Run two 4-4-6 cycles on the pacer. Decide that for the next 15 minutes you do not need to fix anyone's problem — only understand it."
+          ],
+          "recording": false
+        },
+        {
+          "id": "d28-b2",
+          "title": "Subtext Check-Ins",
+          "minutes": 5,
+          "mode": "core",
+          "instructions": [
+            "Picture this: your friend says \"Yeah, the new apartment is fine, I guess, just really far from everything\" — and instead of launching into transit apps, you pause and say, \"Sounds like you're missing your old neighborhood a bit.\"",
+            "Practice three non-preachy subtext check-ins out loud: (1) \"It sounds like the frustrating part isn't the hours, it's not feeling heard,\" (2) \"Wait — it seems like you're actually pretty excited about this,\" (3) \"Do you want ideas on it, or mostly to vent for a minute?\"",
+            "Optional bonus: open the Listening & Follow-Ups Decode deck for 2 scenarios."
+          ],
+          "recording": false
+        },
+        {
+          "id": "d28-b3",
+          "title": "Voice Lab: Unhurried Paraphrase",
+          "minutes": 5,
+          "mode": "lab",
+          "instructions": [
+            "Record three 15-second subtext check-ins in Voice Lab. Leave a >1s pause before your reflection so it lands gently and unhurried."
+          ],
+          "recording": true,
+          "recordingLabel": "Day 28 Subtext Listening"
+        },
+        {
+          "id": "d28-b4",
+          "title": "Live Micro-Rep: Reflect Before Advising",
+          "minutes": 4,
+          "mode": "live",
+          "instructions": [
+            "Once today, when someone shares a problem or mixed feeling, reflect the subtext in one calm sentence before offering any advice."
+          ],
+          "recording": false,
+          "timing": "later_today"
+        }
+      ],
+      "quickMode5Min": {
+        "totalMinutes": 5,
+        "steps": [
+          {
+            "title": "Quick warm-up",
+            "minutes": 1,
+            "instructions": "One 4-4-6 breath — set the intention to understand before fixing."
+          },
+          {
+            "title": "Paraphrase rep",
+            "minutes": 2,
+            "instructions": "Speak two calm subtext check-ins out loud with a 1-second pause beforehand."
+          },
+          {
+            "title": "Live micro-rep",
+            "minutes": 2,
+            "instructions": "Reflect someone's unspoken feeling once today before giving advice."
+          }
+        ]
+      },
+      "liveMicroRep": "Reflect the unspoken feeling behind someone's update in one sentence before offering any advice."
+    },
+    {
+      "day": 29,
+      "phase": 5,
+      "title": "Real-World Mastery Challenge",
+      "theme": "Put Level 2 together in one unscripted conversation — calm arrival, curiosity, and ease.",
+      "skillFocus": [
+        "mastery",
+        "unscripted flow",
+        "presence"
+      ],
+      "scienceNote": "Real confidence solidifies when you stop monitoring individual techniques and trust your habits in live conversation (Antonakis et al., 2011; Cabane).",
+      "blocks": [
+        {
+          "id": "d29-b1",
+          "title": "Full-Body Grounding Warm-Up",
+          "minutes": 2,
+          "mode": "warmup",
+          "instructions": [
+            "Run two 4-4-6 cycles on the pacer. Pick one intention for today's conversation: warmth, calm pace, or curiosity — just one."
+          ],
+          "recording": false
+        },
+        {
+          "id": "d29-b2",
+          "title": "Pre-Game Visualization",
+          "minutes": 5,
+          "mode": "core",
+          "instructions": [
+            "Pick one real conversation you will have today (a date, a coffee chat, a team call, or a friendly catch-up).",
+            "Mentally walk through the first 30 seconds: relaxed shoulders, warm eye contact, slow first sentence, genuine curiosity. Say your opening hello out loud twice.",
+            "Remember: if a moment gets awkward, smile for one beat and keep rolling."
+          ],
+          "recording": false
+        },
+        {
+          "id": "d29-b3",
+          "title": "Voice Lab: One-Take Free Talk",
+          "minutes": 5,
+          "mode": "lab",
+          "instructions": [
+            "Do a single 60-second unscripted talk in Voice Lab about something you are genuinely looking forward to. Do not plan it — just stay in the calm pace zone and let pauses breathe."
+          ],
+          "recording": true,
+          "recordingLabel": "Day 29 Free Talk"
+        },
+        {
+          "id": "d29-b4",
+          "title": "Live Micro-Rep: The Unscripted Conversation",
+          "minutes": 4,
+          "mode": "live",
+          "instructions": [
+            "Have your real conversation today focusing on your single chosen intention (warmth, calm pace, or curiosity). Let the rest happen naturally."
+          ],
+          "recording": false,
+          "timing": "later_today"
+        }
+      ],
+      "quickMode5Min": {
+        "totalMinutes": 5,
+        "steps": [
+          {
+            "title": "Quick warm-up",
+            "minutes": 1,
+            "instructions": "One 4-4-6 breath and pick one intention for today."
+          },
+          {
+            "title": "Free-talk rep",
+            "minutes": 2,
+            "instructions": "Do one 45-second unscripted talk in Voice Lab with calm pacing."
+          },
+          {
+            "title": "Live micro-rep",
+            "minutes": 2,
+            "instructions": "Carry your single chosen intention into one real conversation today."
+          }
+        ]
+      },
+      "liveMicroRep": "Carry one chosen intention (warmth, calm pace, or curiosity) into a real unscripted conversation today."
+    },
+    {
+      "day": 30,
+      "phase": 5,
+      "title": "Day 30 Proof: Your Level 2 Checkpoint",
+      "theme": "Record one unrehearsed take on the Day 1 theme, then compare your full 30-day arc.",
+      "skillFocus": [
+        "level 2 checkpoint",
+        "before-and-after proof",
+        "habit maintenance"
+      ],
+      "scienceNote": "Repeating the same everyday prompt unrehearsed at Day 1, Day 14, and Day 30 shows durable, internalized charisma growth rather than rehearsed delivery (Antonakis et al., 2011; Shavit et al., 2024).",
+      "checkpoint": {
+        "type": "level2-final",
+        "prompt": "Tell the story of a small, good moment from your past week or so — something that happened to you, what you did, and why it stuck with you.",
+        "promptTheme": "A small, good moment from your recent life (same theme as Day 1 and Day 14)",
+        "unrehearsed": true,
+        "recordedBeforeReviewOrRehearsal": true,
+        "metrics": [
+          "wordsPerMinute",
+          "fillerWordCount",
+          "silentPausesOver1s",
+          "eyeContactFeel_1to5",
+          "warmth_1to5",
+          "facialExpressivity_1to5"
+        ],
+        "compareWith": "Day 1 Baseline",
+        "selfCheck": "General Charisma Inventory: 3 influence items + 3 affability items, each 1–5",
+        "saveAs": "Day 30 Final"
+      },
+      "blocks": [
+        {
+          "id": "d30-b1",
+          "title": "Breath Warm-Up (No Review)",
+          "minutes": 2,
+          "mode": "warmup",
+          "instructions": [
+            "Important: do not watch your Day 1 or Day 14 videos before recording so the Day 30 comparison stays fair.",
+            "Run two calm 4-4-6 cycles on the pacer, hum gently for 15 seconds, and set your phone at eye level."
+          ],
+          "recording": false
+        },
+        {
+          "id": "d30-b2",
+          "title": "Unrehearsed Day 30 Take",
+          "minutes": 5,
+          "mode": "baseline",
+          "instructions": [
+            "Do NOT rehearse. The prompt appears only when you tap Start. One natural take, about 60 seconds.",
+            "Prompt (shown at start, same theme as Day 1 & Day 14): \"Tell the story of a small, good moment from your past week or so — something that happened to you, what you did, and why it stuck with you.\"",
+            "Record in Camera Lab or Voice Lab. When finished, move straight to the review block."
+          ],
+          "prompt": "Tell the story of a small, good moment from your past week or so — something that happened to you, what you did, and why it stuck with you.",
+          "promptReveal": "on_start",
+          "unrehearsed": true,
+          "allowRetake": false,
+          "recording": true,
+          "recordingLabel": "Day 30 Final",
+          "capturesMetrics": true
+        },
+        {
+          "id": "d30-b3",
+          "title": "Day 1 → 14 → 30 Comparison & Scores",
+          "minutes": 5,
+          "mode": "review",
+          "instructions": [
+            "Now watch your Day 1 Baseline, Day 14 Final, and Day 30 Final takes side by side.",
+            "Score yourself 1–5 on Warmth, Eye-contact feel, Facial expressivity, and the General Charisma Inventory items below, then save your Day 30 scorecard.",
+            "Notice what now feels automatic compared to Day 1."
+          ],
+          "recording": false
+        },
+        {
+          "id": "d30-b4",
+          "title": "Live Micro-Rep: Keep the Rhythm",
+          "minutes": 4,
+          "mode": "live",
+          "instructions": [
+            "Pick your two favorite drills (for example, Daily Decode + a 2-minute Voice Lab warm-up before big moments) to keep as a light weekly habit.",
+            "Celebrate completing all 30 days — you can also save a private Day 30 milestone card on Progress."
+          ],
+          "recording": false,
+          "timing": "later_today"
+        }
+      ],
+      "quickMode5Min": {
+        "totalMinutes": 5,
+        "steps": [
+          {
+            "title": "Quick warm-up",
+            "minutes": 1,
+            "instructions": "Two 4-4-6 breaths — no watching earlier videos yet."
+          },
+          {
+            "title": "Unrehearsed Day 30 take",
+            "minutes": 2,
+            "instructions": "Tap Start to reveal the prompt and record one 60-second unrehearsed take."
+          },
+          {
+            "title": "Compare & score",
+            "minutes": 2,
+            "instructions": "Watch Day 1 vs Day 30 and save your Day 30 scorecard."
+          }
+        ]
+      },
+      "liveMicroRep": "Choose two favorite CharmLab habits to keep on a light weekly rhythm after Day 30."
+    }
+  ]
+}

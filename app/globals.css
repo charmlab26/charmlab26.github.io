@@ -1106,3 +1106,120 @@ button:active:not(:disabled) { transform: scale(0.98); }
     animation: none !important;
   }
 }
+
+
+/* --- Phase 3 Launch Polish (D1–D5) & Level 2 --- */
+
+/* D1: User-selected reduced motion override */
+:root[data-motion="reduce"] *,
+:root[data-motion="reduce"] *::before,
+:root[data-motion="reduce"] *::after {
+  transition: none !important;
+  animation: none !important;
+}
+
+/* D4: Micro-animation pass (tab crossfade 120ms, sheet slide 180ms, meter ease 80ms) */
+.tab-view {
+  animation: tab-fade 120ms ease-out both;
+}
+@keyframes tab-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.sheet {
+  animation: fade-in 120ms ease-out both;
+}
+.sheet-card {
+  animation: sheet-slide 180ms ease-out both;
+}
+@keyframes sheet-slide {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.meter > span {
+  transition: width 80ms ease-out;
+}
+
+/* D2: Calm Milestone card */
+.milestone-banner {
+  border-color: var(--accent-bright);
+  background: linear-gradient(180deg, var(--surface-tint), var(--surface));
+}
+.milestone-ring {
+  display: grid;
+  place-items: center;
+  margin: 4px auto 0;
+}
+.milestone-ring svg {
+  overflow: visible;
+}
+.milestone-ring .m-ring-outer {
+  fill: none;
+  stroke: var(--border);
+  stroke-width: 2.5;
+}
+.milestone-ring .m-ring-fill {
+  fill: none;
+  stroke: var(--accent-bright);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-dasharray: 252;
+  stroke-dashoffset: 0;
+  animation: milestone-draw 200ms ease-out both;
+}
+@keyframes milestone-draw {
+  from { stroke-dashoffset: 72; opacity: 0.4; }
+  to { stroke-dashoffset: 0; opacity: 1; }
+}
+.milestone-chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+/* D3: Opt-in shareable milestone card modal */
+.share-sheet {
+  max-height: 90dvh;
+  overflow-y: auto;
+}
+.share-canvas-wrap {
+  width: 100%;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: #0A1128;
+}
+.share-canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* D5: Install prompt card */
+.install-card {
+  border-color: var(--accent-primary);
+}
+
+/* Level 2 Map section */
+.level2-header {
+  margin-top: 8px;
+}
+.level2-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  background: var(--surface-tint);
+  color: var(--accent-bright);
+  border: 1px solid var(--accent-primary);
+}
+.level2-preview-list {
+  margin: 0;
+  padding-left: 18px;
+  display: grid;
+  gap: 4px;
+}

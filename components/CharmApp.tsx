@@ -10,13 +10,27 @@ import { CoachPanel } from "@/components/CoachPanel";
 import { VoiceLab } from "@/components/VoiceLab";
 import { BreathingPacer, shouldShowSprintPacer } from "@/components/BreathingPacer";
 import { GrowthArc } from "@/components/GrowthArc";
-import { GCI_ITEMS, RATED_METRICS, blocksFor, getDay, CURRICULUM } from "@/lib/curriculum";
+import { MilestoneShareModal } from "@/components/MilestoneShareModal";
+import {
+  GCI_ITEMS,
+  LEVEL2_CURRICULUM,
+  LEVEL2_PHASES,
+  RATED_METRICS,
+  SPRINT_CURRICULUM,
+  SPRINT_DAYS,
+  TOTAL_DAYS,
+  blocksFor,
+  getDay,
+  isLevel2Unlocked,
+} from "@/lib/curriculum";
+import { buildMilestoneSummary, earnedMilestones, isMilestoneDay, type MilestoneDay } from "@/lib/milestones";
 import { formatClock, localDateKey, uid } from "@/lib/dates";
 import { clearTakes, getTake } from "@/lib/idb";
 import {
   clearAllStorage,
   createSession,
   dayBlocksDone,
+  defaultPreferences,
   defaultState,
   loadState,
   markShowUp,
@@ -36,10 +50,15 @@ import {
   refreshDailyIfUnstarted,
 } from "@/lib/decode-library";
 import { createPackSession, defaultDatingPack, packBlocksDone, packBlocksFor, packWin , getPackSession } from "@/lib/dating-pack";
-import { haptic, hapticComplete, hapticDayDone } from "@/lib/feedback";
+import { haptic, hapticComplete, hapticDayDone, hapticsSupported, setFeedbackPreferences } from "@/lib/feedback";
 import { specificWin, winMetricChips } from "@/lib/wins";
 import { daysBetween } from "@/lib/dates";
-import type { AppState, Block, DatingPackState, DayCompleteMoment, OneWinEntry, DecodeFriction, DecodeGoal, DecodeLibraryState, DecodeState, PackBlock, PackSessionCompleteMoment, Scorecard, SessionMode, TabId, TakeMeta, ThemePreference, VoiceMetrics } from "@/lib/types";
+import type { AppState, Block, DatingPackState, DayCompleteMoment, MotionPreference, OneWinEntry, DecodeFriction, DecodeGoal, DecodeLibraryState, DecodeState, PackBlock, PackSessionCompleteMoment, Scorecard, SessionMode, TabId, TakeMeta, ThemePreference, UserPreferences, VoiceMetrics } from "@/lib/types";
+
+type BeforeInstallPromptEvent = Event & {
+  prompt: () => Promise<void>;
+  userChoice: Promise<{ outcome: "accepted" | "dismissed" }>;
+};
 
 const TABS: { id: TabId; label: string }[] = [
   { id: "today", label: "Today" },
@@ -68,7 +87,11 @@ export function CharmApp() {
   const packFlashTimer = useRef<number | null>(null);
   const packPendingAdvance = useRef<{ startNext: boolean } | null>(null);
   const packLastTick = useRef<number>(Date.now());
-  const [compareUrls, setCompareUrls] = useState<{ day1?: string; day14?: string }>({});
+  const [compareUrls, setCompareUrls] = useState<{ day1?: string; day14?: string; day30?: string }>({});
+  const [shareMilestoneDay, setShareMilestoneDay] = useState<MilestoneDay | null>(null);
+  const [deferredInstall, setDeferredInstall] = useState<BeforeInstallPromptEvent | null>(null);
+  const [isIosInstall, setIsIosInstall] = useState(false);
+  const [isStandalone, setIsStandalone] = useState(false);
   const lastTick = useRef<number>(Date.now());
   const stateRef = useRef(state);
   stateRef.current = state;
@@ -119,7 +142,38 @@ export function CharmApp() {
     if (!ready) return;
     saveState(state);
     applyTheme(state.theme);
+    const prefs = state.preferences ?? defaultPreferences();
+    setFeedbackPreferences(prefs);
+    applyMotion(prefs.motion);
   }, [ready, state]);
+
+  // D5: Capture beforeinstallprompt and detect iOS Safari / standalone mode.
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const standalone =
+      window.matchMedia?.("(display-mode: standalone)").matches ||
+      Boolean((window.navigator as Navigator & { standalone?: boolean }).standalone);
+    setIsStandalone(standalone);
+    const ua = window.navigator.userAgent || "";
+    const ios = /iPad|iPhone|iPod/.test(ua) && !("MSStream" in window);
+    setIsIosInstall(ios && !standalone);
+
+    const onBeforeInstall = (event: Event) => {
+      event.preventDefault();
+      setDeferredInstall(event as BeforeInstallPromptEvent);
+    };
+    const onInstalled = () => {
+      setDeferredInstall(null);
+      setIsStandalone(true);
+      setState((prev) => ({ ...prev, installPromptDismissed: true }));
+    };
+    window.addEventListener("beforeinstallprompt", onBeforeInstall);
+    window.addEventListener("appinstalled", onInstalled);
+    return () => {
+      window.removeEventListener("beforeinstallprompt", onBeforeInstall);
+      window.removeEventListener("appinstalled", onInstalled);
+    };
+  }, []);
 
   useEffect(() => {
     const onHide = () => {
@@ -210,7 +264,7 @@ export function CharmApp() {
   useEffect(() => {
     let revoke: string[] = [];
     async function loadCompare() {
-      const next: { day1?: string; day14?: string } = {};
+      const next: { day1?: string; day14?: string; day30?: string } = {};
       if (state.day1TakeId) {
         const take = await getTake(state.day1TakeId);
         if (take) {
@@ -225,11 +279,18 @@ export function CharmApp() {
           revoke.push(next.day14);
         }
       }
+      if (state.day30TakeId && state.day30Recorded) {
+        const take = await getTake(state.day30TakeId);
+        if (take) {
+          next.day30 = URL.createObjectURL(take.blob);
+          revoke.push(next.day30);
+        }
+      }
       setCompareUrls(next);
     }
-    if (tab === "progress" || (inSession && state.session?.day === 14)) loadCompare();
+    if (tab === "progress" || (inSession && (state.session?.day === 14 || state.session?.day === 30))) loadCompare();
     return () => revoke.forEach((url) => URL.revokeObjectURL(url));
-  }, [tab, inSession, state.day1TakeId, state.day14TakeId, state.day14Recorded, state.session?.day]);
+  }, [tab, inSession, state.day1TakeId, state.day14TakeId, state.day14Recorded, state.day30TakeId, state.day30Recorded, state.session?.day]);
 
   const currentPlan = getDay(state.currentDay);
   const session = state.session;
@@ -371,7 +432,7 @@ export function CharmApp() {
         dayComplete: { day: finishedDay, date, win: winText, dismissed: false },
         wins: upsertWin(next.wins, winEntry),
       };
-      hapticDayDone();
+      hapticDayDone(isMilestoneDay(finishedDay));
       setInSession(false);
       setTab("today");
     }
@@ -521,8 +582,8 @@ export function CharmApp() {
       mode === "quick" && !prev.quickModeCompletedDays.includes(day)
         ? [...prev.quickModeCompletedDays, day]
         : prev.quickModeCompletedDays;
-    const unlockedDay = Math.max(prev.unlockedDay, Math.min(14, day + 1));
-    const currentDay = day < 14 ? day + 1 : 14;
+    const unlockedDay = Math.max(prev.unlockedDay, Math.min(TOTAL_DAYS, day + 1));
+    const currentDay = day < TOTAL_DAYS ? day + 1 : TOTAL_DAYS;
     return {
       ...prev,
       completedDays,
@@ -552,6 +613,10 @@ export function CharmApp() {
       if (take.day === 14 && take.kind === "video") {
         next.day14TakeId = take.id;
         next.day14Recorded = true;
+      }
+      if (take.label === "Day 30 Final" || (take.day === 30 && take.kind === "video")) {
+        next.day30TakeId = take.id;
+        next.day30Recorded = true;
       }
       return next;
     });
@@ -1291,30 +1356,53 @@ export function CharmApp() {
             )
           ) : null}
           {tab === "today" && !inSession && !decodeOpen && !packState.open && !decodeLibState.open ? (
-            <TodayScreen
-              onDismissDayComplete={dismissDayComplete}
-              state={state}
-              planTitle={currentPlan.title}
-              planTheme={currentPlan.subtitle}
-              streak={streak}
-              remainingToday={remainingToday}
-              onMode={(mode) => update({ preferredMode: mode })}
-              onStart={(block) => startBlock(state.currentDay, state.preferredMode, block)}
-              onResume={resumeSession}
-              onOpenDecode={() => openDecode(false)}
-              onReplayDecode={() => openDecode(true)}
-              onRetakeDecode={retakeDecodeCard}
-              onOpenDecodeHub={() => openDecodeHub("today")}
-              onStartDailyDecode={() => startDailyDecode("today")}
-              onOpenDecodeDeck={(deckId) => startDeckRun(deckId, false)}
-              onOpenDatingPack={openPackHub}
-              onResumeDatingPack={resumePackSession}
-              onCheckLive={() =>
-                update({
-                  liveMicroRepDone: { ...state.liveMicroRepDone, [String(state.currentDay)]: true },
-                })
-              }
-            />
+            <div key="tab-today" className="tab-view">
+              <TodayScreen
+                onDismissDayComplete={dismissDayComplete}
+                onShareMilestone={(day) => setShareMilestoneDay(day)}
+                state={state}
+                planTitle={currentPlan.title}
+                planTheme={currentPlan.subtitle}
+                streak={streak}
+                remainingToday={remainingToday}
+                canShowInstall={
+                  Object.keys(state.completedDays).length >= 1 &&
+                  !state.installPromptDismissed &&
+                  !isStandalone &&
+                  (Boolean(deferredInstall) || isIosInstall)
+                }
+                isIosInstall={isIosInstall && !deferredInstall}
+                onTriggerInstall={async () => {
+                  if (!deferredInstall) return;
+                  try {
+                    await deferredInstall.prompt();
+                    await deferredInstall.userChoice;
+                  } catch {
+                    /* ignore */
+                  } finally {
+                    setDeferredInstall(null);
+                    update({ installPromptDismissed: true });
+                  }
+                }}
+                onDismissInstall={() => update({ installPromptDismissed: true })}
+                onMode={(mode) => update({ preferredMode: mode })}
+                onStart={(block) => startBlock(state.currentDay, state.preferredMode, block)}
+                onResume={resumeSession}
+                onOpenDecode={() => openDecode(false)}
+                onReplayDecode={() => openDecode(true)}
+                onRetakeDecode={retakeDecodeCard}
+                onOpenDecodeHub={() => openDecodeHub("today")}
+                onStartDailyDecode={() => startDailyDecode("today")}
+                onOpenDecodeDeck={(deckId) => startDeckRun(deckId, false)}
+                onOpenDatingPack={openPackHub}
+                onResumeDatingPack={resumePackSession}
+                onCheckLive={() =>
+                  update({
+                    liveMicroRepDone: { ...state.liveMicroRepDone, [String(state.currentDay)]: true },
+                  })
+                }
+              />
+            </div>
           ) : null}
           {tab === "today" && inSession && !decodeOpen && !packState.open && !decodeLibState.open && session && activeBlock ? (
             <SessionScreen
@@ -1341,12 +1429,12 @@ export function CharmApp() {
               setScores={setScores}
               note={note}
               setNote={setNote}
-              onSaveScore={() => saveScorecard(session.day, session.day === 1 || session.day === 7 || session.day === 14 ? "checkpoint" : "daily")}
+              onSaveScore={() => saveScorecard(session.day, session.day === 1 || session.day === 7 || session.day === 14 || session.day === 30 ? "checkpoint" : "daily")}
               compareUrls={compareUrls}
             />
           ) : null}
           {tab === "map" ? (
-            <div className="stack">
+            <div key="tab-map" className="stack tab-view">
               <MapScreen
                 state={state}
                 selected={mapDay}
@@ -1383,7 +1471,8 @@ export function CharmApp() {
             </div>
           ) : null}
           {tab === "lab" ? (
-            <LabScreen
+            <div key="tab-lab" className="tab-view">
+              <LabScreen
               labTab={labTab}
               setLabTab={setLabTab}
               day={state.currentDay}
@@ -1391,19 +1480,23 @@ export function CharmApp() {
               metrics={state.lastLabMetrics}
               onTakeSaved={onTakeSaved}
               onTranscript={(value) => update({ lastTranscript: value })}
-            />
+              />
+            </div>
           ) : null}
           {tab === "progress" ? (
-            <ProgressScreen
-              state={state}
-              streak={streak}
-              compareUrls={compareUrls}
-              onOpenDecode={() => openDecode(decodeState.status === "completed")}
-              onRetakeDecode={retakeDecodeCard}
-              onOpenDecodeHub={() => openDecodeHub("progress")}
-              onOpenDecodeDeck={(deckId) => startDeckRun(deckId, false)}
-              onOpenCredits={() => setCreditsOpen(true)}
-            />
+            <div key="tab-progress" className="tab-view">
+              <ProgressScreen
+                state={state}
+                streak={streak}
+                compareUrls={compareUrls}
+                onOpenDecode={() => openDecode(decodeState.status === "completed")}
+                onRetakeDecode={retakeDecodeCard}
+                onOpenDecodeHub={() => openDecodeHub("progress")}
+                onOpenDecodeDeck={(deckId) => startDeckRun(deckId, false)}
+                onOpenCredits={() => setCreditsOpen(true)}
+                onShareMilestone={(day) => setShareMilestoneDay(day)}
+              />
+            </div>
           ) : null}
         </main>
         <nav className="bottom-nav" aria-label="Primary">
@@ -1438,17 +1531,90 @@ export function CharmApp() {
         </nav>
       </div>
       {settingsOpen ? (
-        <div className="sheet" onClick={() => setSettingsOpen(false)}>
+        <div className="sheet" onClick={() => setSettingsOpen(false)} role="dialog" aria-modal="true" aria-label="Settings" data-settings-sheet="true">
           <div className="sheet-card stack" onClick={(event) => event.stopPropagation()}>
             <p className="section-title">Settings</p>
             <p className="caption">Appearance</p>
-            <div className="toggle">
+            <div className="toggle" role="group" aria-label="Appearance">
               {(["dark", "light", "system"] as ThemePreference[]).map((theme) => (
                 <button key={theme} aria-pressed={state.theme === theme} onClick={() => update({ theme })}>
                   {theme}
                 </button>
               ))}
             </div>
+
+            <p className="caption">Sound (gentle completion chime, off by default)</p>
+            <div className="toggle" role="group" aria-label="Sound" data-pref-sound="true">
+              <button
+                aria-pressed={!(state.preferences ?? defaultPreferences()).sound}
+                onClick={() =>
+                  update((prev) => ({
+                    ...prev,
+                    preferences: { ...(prev.preferences ?? defaultPreferences()), sound: false },
+                  }))
+                }
+              >
+                Off
+              </button>
+              <button
+                aria-pressed={(state.preferences ?? defaultPreferences()).sound}
+                onClick={() =>
+                  update((prev) => ({
+                    ...prev,
+                    preferences: { ...(prev.preferences ?? defaultPreferences()), sound: true },
+                  }))
+                }
+              >
+                On
+              </button>
+            </div>
+
+            <p className="caption">
+              Haptics {hapticsSupported() ? "(light tap on supported devices)" : "(not supported in this browser)"}
+            </p>
+            <div className="toggle" role="group" aria-label="Haptics" data-pref-haptics="true">
+              <button
+                aria-pressed={(state.preferences ?? defaultPreferences()).haptics}
+                onClick={() =>
+                  update((prev) => ({
+                    ...prev,
+                    preferences: { ...(prev.preferences ?? defaultPreferences()), haptics: true },
+                  }))
+                }
+              >
+                On
+              </button>
+              <button
+                aria-pressed={!(state.preferences ?? defaultPreferences()).haptics}
+                onClick={() =>
+                  update((prev) => ({
+                    ...prev,
+                    preferences: { ...(prev.preferences ?? defaultPreferences()), haptics: false },
+                  }))
+                }
+              >
+                Off
+              </button>
+            </div>
+
+            <p className="caption">Motion</p>
+            <div className="toggle" role="group" aria-label="Motion" data-pref-motion="true">
+              {(["system", "reduce"] as MotionPreference[]).map((motion) => (
+                <button
+                  key={motion}
+                  aria-pressed={(state.preferences ?? defaultPreferences()).motion === motion}
+                  onClick={() =>
+                    update((prev) => ({
+                      ...prev,
+                      preferences: { ...(prev.preferences ?? defaultPreferences()), motion },
+                    }))
+                  }
+                >
+                  {motion === "system" ? "Follow system" : "Reduce"}
+                </button>
+              ))}
+            </div>
+
             <p className="privacy">100% Private — Stays on Your Device</p>
             <p className="caption">Recordings stay in this browser. Nothing is uploaded.</p>
             <button
@@ -1479,6 +1645,13 @@ export function CharmApp() {
         </div>
       ) : null}
       {creditsOpen ? <CreditsModal onClose={() => setCreditsOpen(false)} /> : null}
+      {shareMilestoneDay ? (
+        <MilestoneShareModal
+          state={state}
+          day={shareMilestoneDay}
+          onClose={() => setShareMilestoneDay(null)}
+        />
+      ) : null}
     </div>
   );
 }
@@ -1487,6 +1660,12 @@ function applyTheme(theme: ThemePreference) {
   const root = document.documentElement;
   if (theme === "system") root.removeAttribute("data-theme");
   else root.setAttribute("data-theme", theme);
+}
+
+function applyMotion(motion: MotionPreference) {
+  const root = document.documentElement;
+  if (motion === "reduce") root.setAttribute("data-motion", "reduce");
+  else root.removeAttribute("data-motion");
 }
 
 function visibleDayComplete(state: AppState): DayCompleteMoment | null {
@@ -1536,6 +1715,10 @@ function TodayScreen({
   planTheme,
   streak,
   remainingToday,
+  canShowInstall,
+  isIosInstall,
+  onTriggerInstall,
+  onDismissInstall,
   onMode,
   onStart,
   onResume,
@@ -1549,12 +1732,17 @@ function TodayScreen({
   onOpenDatingPack,
   onResumeDatingPack,
   onDismissDayComplete,
+  onShareMilestone,
 }: {
   state: AppState;
   planTitle: string;
   planTheme: string;
   streak: number;
   remainingToday: number;
+  canShowInstall: boolean;
+  isIosInstall: boolean;
+  onTriggerInstall: () => void;
+  onDismissInstall: () => void;
   onMode: (mode: SessionMode) => void;
   onStart: (block: Block) => void;
   onResume: () => void;
@@ -1568,6 +1756,7 @@ function TodayScreen({
   onOpenDatingPack: () => void;
   onResumeDatingPack: () => void;
   onDismissDayComplete: (note?: string) => void;
+  onShareMilestone: (day: MilestoneDay) => void;
 }) {
   const plan = getDay(state.currentDay);
   const blocks = blocksFor(state.currentDay, state.preferredMode);
@@ -1582,7 +1771,14 @@ function TodayScreen({
   const dayMatchesDecode = decodePersonalization.matchingDays.includes(plan.day);
 
   if (moment) {
-    return <DayCompleteScreen state={state} moment={moment} onDone={onDismissDayComplete} />;
+    return (
+      <DayCompleteScreen
+        state={state}
+        moment={moment}
+        onDone={onDismissDayComplete}
+        onShareMilestone={onShareMilestone}
+      />
+    );
   }
 
   return (
@@ -1609,7 +1805,9 @@ function TodayScreen({
       ) : (
         <div className="card active stack session-hero">
           <div className="spread">
-            <p className="micro">Today’s session · Day {plan.day} · Phase {plan.phase}</p>
+            <p className="micro">
+              {plan.day > SPRINT_DAYS ? "Level 2 · " : "Today’s session · "}Day {plan.day} · Phase {plan.phase}
+            </p>
             {dayMatchesDecode ? <span className="decode-rec-badge">Matches your Decode</span> : null}
           </div>
           <p className="hero-title">{planTitle}</p>
@@ -1628,6 +1826,30 @@ function TodayScreen({
           )}
         </div>
       )}
+
+      {canShowInstall ? (
+        <div className="card stack install-card" data-install-prompt="true">
+          <div className="spread">
+            <p className="micro accent">Add to Home Screen</p>
+            <button className="btn ghost" onClick={onDismissInstall} aria-label="Dismiss install prompt">
+              Not now
+            </button>
+          </div>
+          <p className="card-title">Keep CharmLab one tap away.</p>
+          {isIosInstall ? (
+            <p className="caption">
+              In Safari, tap <strong>Share (□↑)</strong> → <strong>Add to Home Screen</strong> for a discreet, full-screen icon.
+            </p>
+          ) : (
+            <>
+              <p className="caption">Install the app on your home screen for quick offline access. No account needed.</p>
+              <button className="btn primary" onClick={onTriggerInstall}>
+                Add to Home Screen
+              </button>
+            </>
+          )}
+        </div>
+      ) : null}
 
       <div>
         <p className="caption">Short on time? Do the 5-minute version.</p>
@@ -1701,18 +1923,21 @@ function DayCompleteScreen({
   state,
   moment,
   onDone,
+  onShareMilestone,
 }: {
   state: AppState;
   moment: DayCompleteMoment;
   onDone: (note?: string) => void;
+  onShareMilestone: (day: MilestoneDay) => void;
 }) {
   const [winNote, setWinNote] = useState("");
   const day = moment.day;
-  const next = day < 14 ? getDay(day + 1) : null;
+  const next = day < TOTAL_DAYS ? getDay(day + 1) : null;
   const mode = state.completedDays[String(day)]?.mode;
   const chips = winMetricChips(state, day, moment.date);
+  const milestone = isMilestoneDay(day) ? buildMilestoneSummary(state, day) : null;
   return (
-    <div className="stack day-complete" role="status" data-day-complete="true">
+    <div className="stack day-complete" role="status" data-day-complete="true" data-milestone-day={milestone ? String(milestone.day) : undefined}>
       <div className="orbit-done" aria-hidden="true">
         <svg viewBox="0 0 120 120" width="120" height="120">
           <ellipse className="orbit-a" cx="60" cy="60" rx="44" ry="26" transform="rotate(-28 60 60)" />
@@ -1721,8 +1946,36 @@ function DayCompleteScreen({
           <path className="orbit-check" d="M44 61 l11 11 l22 -24" />
         </svg>
       </div>
-      <p className="micro accent center">Day {day} complete{mode === "quick" ? " · Quick Mode" : ""}</p>
-      <h1 className="screen-title center">Nice work showing up.</h1>
+      <p className="micro accent center">
+        {milestone ? milestone.kicker : `Day ${day} complete`}
+        {mode === "quick" ? " · Quick Mode" : ""}
+      </p>
+      <h1 className="screen-title center">{milestone ? milestone.title : "Nice work showing up."}</h1>
+
+      {milestone ? (
+        <div className="card stack milestone-banner" data-milestone-moment="true">
+          <div className="milestone-ring" aria-hidden="true">
+            <svg viewBox="0 0 96 96" width="64" height="64">
+              <circle className="m-ring-outer" cx="48" cy="48" r="40" />
+              <circle className="m-ring-fill" cx="48" cy="48" r="40" transform="rotate(-90 48 48)" />
+              <text x="48" y="54" textAnchor="middle" fill="var(--accent-bright)" fontSize="18" fontWeight="700">
+                D{milestone.day}
+              </text>
+            </svg>
+          </div>
+          <p className="micro accent center">Personal before &amp; after</p>
+          <p className="center">{milestone.beforeAfterLine}</p>
+          <div className="milestone-chip-row">
+            {milestone.stats.map((stat) => (
+              <span key={stat} className="win-chip">{stat}</span>
+            ))}
+          </div>
+          <button className="btn" onClick={() => onShareMilestone(milestone.day)}>
+            Create shareable milestone card
+          </button>
+        </div>
+      ) : null}
+
       <div className="card active stack">
         <p className="micro accent">One Win recap</p>
         <p className="card-title">{moment.win}</p>
@@ -1747,15 +2000,19 @@ function DayCompleteScreen({
         </label>
       </div>
       <div className="card stack">
-        <p className="micro">{next ? "Up next" : "The sprint"}</p>
+        <p className="micro">{day === 14 ? "Level 2 unlocked" : next ? "Up next" : "All 30 days complete"}</p>
         {next ? (
           <>
             <p className="card-title">Day {next.day}: {next.title}</p>
             <p className="caption">{next.subtitle}</p>
-            <p className="caption">Unlocked and ready whenever you are.</p>
+            <p className="caption">
+              {day === 14
+                ? "Days 15–30 (Level 2) are now open whenever you are ready. Your Day 1 vs Day 14 video compare is on Progress."
+                : "Unlocked and ready whenever you are."}
+            </p>
           </>
         ) : (
-          <p className="caption">You finished the 14-day sprint. Your Day 1 vs Day 14 comparison is on the Progress tab.</p>
+          <p className="caption">You finished all 30 days. Your Day 1 → 7 → 14 → 30 growth arc and video comparison are on Progress.</p>
         )}
       </div>
       <button className="btn primary" onClick={() => onDone(winNote)}>
@@ -1851,7 +2108,7 @@ function SessionScreen({
   note: string;
   setNote: (note: string) => void;
   onSaveScore: () => void;
-  compareUrls: { day1?: string; day14?: string };
+  compareUrls: { day1?: string; day14?: string; day30?: string };
 }) {
   const session = state.session!;
   const [showParts, setShowParts] = useState(false);
@@ -1864,7 +2121,9 @@ function SessionScreen({
     (line) => !(hidePrompt && /^prompt \(shown at start\)/i.test(line.trim())),
   );
   const day14LockedReview = session.day === 14 && block.mode === "review" && !state.day14Recorded;
-  const canCompare = session.day === 14 && state.day14Recorded;
+  const day30LockedReview = session.day === 30 && block.mode === "review" && !state.day30Recorded;
+  const lockedReview = day14LockedReview || day30LockedReview;
+  const canCompare = (session.day === 14 && state.day14Recorded) || (session.day === 30 && Boolean(state.day30Recorded));
   const doneIds = new Set([...session.completedBlockIds, ...(state.completedBlockIdsByDay[String(session.day)] ?? [])]);
   const remainingAfter = blocks.filter((item) => item.id !== block.id && !doneIds.has(item.id)).length;
   // Q4 endowed start: on Day 1 the Decode warmup counts as the first filled segment once it's done or skipped.
@@ -1979,7 +2238,7 @@ function SessionScreen({
         ) : (
           <CameraLab
             day={session.day}
-            label={block.recordingLabel ?? (session.day === 1 ? "Day 1 Baseline" : session.day === 14 ? "Day 14 Final" : block.title)}
+            label={block.recordingLabel ?? (session.day === 1 ? "Day 1 Baseline" : session.day === 14 ? "Day 14 Final" : session.day === 30 ? "Day 30 Final" : block.title)}
             allowRetake={block.allowRetake !== false}
             prompt={hidePrompt ? undefined : block.prompt}
             promptHidden={hidePrompt}
@@ -1990,9 +2249,13 @@ function SessionScreen({
       ) : null}
       {block.mode === "review" ? (
         <div className="stack">
-          {day14LockedReview ? (
+          {lockedReview ? (
             <div className="card">
-              <p>Record the Day 14 take before watching Day 1 or reviewing notes.</p>
+              <p>
+                {day30LockedReview
+                  ? "Record the Day 30 take before watching earlier videos or reviewing notes."
+                  : "Record the Day 14 take before watching Day 1 or reviewing notes."}
+              </p>
             </div>
           ) : (
             <>
@@ -2006,9 +2269,15 @@ function SessionScreen({
                     <p className="caption">Day 14</p>
                     {compareUrls.day14 ? <video src={compareUrls.day14} controls playsInline /> : <p className="caption">No Day 14 video yet.</p>}
                   </div>
+                  {session.day === 30 ? (
+                    <div>
+                      <p className="caption">Day 30</p>
+                      {compareUrls.day30 ? <video src={compareUrls.day30} controls playsInline /> : <p className="caption">No Day 30 video yet.</p>}
+                    </div>
+                  ) : null}
                 </div>
               ) : null}
-              <ScoreFields scores={scores} setScores={setScores} includeGci={session.day === 1 || session.day === 7 || session.day === 14} />
+              <ScoreFields scores={scores} setScores={setScores} includeGci={session.day === 1 || session.day === 7 || session.day === 14 || session.day === 30} />
               <textarea value={note} onChange={(event) => setNote(event.target.value)} placeholder="One sentence on what you noticed." />
               <button className="btn primary" onClick={onSaveScore}>
                 Save scorecard
@@ -2153,15 +2422,18 @@ function MapScreen({
   onStartDay: (day: number) => void;
 }) {
   const decodeMatchDays = new Set(getDecodePersonalization(state.decode?.card ?? null).matchingDays);
+  const level2Open = isLevel2Unlocked(state);
+  const level2DoneCount = LEVEL2_CURRICULUM.filter((d) => Boolean(state.completedDays[String(d.day)])).length;
+
   return (
     <div className="stack">
-      <h1 className="screen-title">14-Day Map</h1>
+      <h1 className="screen-title">14-Day Sprint Map</h1>
       <p className="muted">
         {state.lastShowUpDate
           ? "Missed a day? The next session simply continues. No catching up required."
           : "Fourteen short days. Start with Day 1 whenever you are ready."}
       </p>
-      {CURRICULUM.map((day) => {
+      {SPRINT_CURRICULUM.map((day) => {
         const locked = day.day > state.unlockedDay;
         const complete = Boolean(state.completedDays[String(day.day)]);
         const isSelected = selected === day.day;
@@ -2170,7 +2442,7 @@ function MapScreen({
           <div key={day.day} className="stack">
             <button
               className={`map-day ${locked ? "locked" : ""} ${day.day === state.currentDay ? "current" : ""} ${isDecodeMatch ? "decode-match" : ""}`}
-              onClick={() => onSelect(day.day)}
+              onClick={() => onSelect(isSelected ? null : day.day)}
             >
               <div className="spread">
                 <span className="card-title">
@@ -2199,6 +2471,76 @@ function MapScreen({
           </div>
         );
       })}
+
+      <div className="stack level2-header" data-level2-section="true" data-level2-unlocked={level2Open ? "true" : "false"}>
+        <div className="spread">
+          <div>
+            <p className="micro accent">Days 15–30 · 16 deeper sessions</p>
+            <h2 className="section-title">Level 2: Presence &amp; Mastery</h2>
+          </div>
+          <span className="level2-badge">{level2Open ? `${level2DoneCount} / 16` : "Preview"}</span>
+        </div>
+        <p className="muted">
+          {level2Open
+            ? "Storytelling arcs, group gravity, playful banter, awkwardness recovery, and calm leadership — same 16-min or 5-min Quick Mode."
+            : "Unlocks automatically after Day 14. Tap any day below to preview what is waiting."}
+        </p>
+        {LEVEL2_PHASES.map((phase) => (
+          <div key={phase.phase} className="stack">
+            <p className="micro">Phase {phase.phase} · {phase.title}</p>
+            {LEVEL2_CURRICULUM.filter((d) => d.phase === phase.phase).map((day) => {
+              const locked = !level2Open || day.day > state.unlockedDay;
+              const complete = Boolean(state.completedDays[String(day.day)]);
+              const isSelected = selected === day.day;
+              return (
+                <div key={day.day} className="stack">
+                  <button
+                    className={`map-day ${locked ? "locked" : ""} ${day.day === state.currentDay ? "current" : ""}`}
+                    onClick={() => onSelect(isSelected ? null : day.day)}
+                    data-level2-day={String(day.day)}
+                  >
+                    <div className="spread">
+                      <span className="card-title">
+                        Day {day.day}: {day.title}
+                      </span>
+                      <span className="caption">
+                        {!level2Open ? "Preview" : locked ? "Locked" : complete ? "Complete" : "Open"}
+                      </span>
+                    </div>
+                    <p className="caption">{day.subtitle}</p>
+                  </button>
+                  {isSelected ? (
+                    <div className="card stack" data-level2-preview={String(day.day)}>
+                      <p className="caption">{day.whyItMatters}</p>
+                      <ul className="level2-preview-list caption">
+                        {day.fullBlocks.map((b) => (
+                          <li key={b.id}>
+                            {b.title} ({b.minutes} min)
+                          </li>
+                        ))}
+                      </ul>
+                      <p className="caption">
+                        <strong>Real-world rep:</strong> {day.liveMicroRep}
+                      </p>
+                      {locked ? (
+                        <p className="micro">
+                          {!level2Open
+                            ? "Complete Day 14 to unlock Level 2."
+                            : `Complete Day ${day.day - 1} to unlock.`}
+                        </p>
+                      ) : (
+                        <button className="btn primary" onClick={() => onStartDay(day.day)}>
+                          Open Day {day.day}
+                        </button>
+                      )}
+                    </div>
+                  ) : null}
+                </div>
+              );
+            })}
+          </div>
+        ))}
+      </div>
     </div>
   );
 }
@@ -2261,21 +2603,26 @@ function ProgressScreen({
   onOpenDecodeHub,
   onOpenDecodeDeck,
   onOpenCredits,
+  onShareMilestone,
 }: {
   state: AppState;
   streak: number;
-  compareUrls: { day1?: string; day14?: string };
+  compareUrls: { day1?: string; day14?: string; day30?: string };
   onOpenDecode: () => void;
   onRetakeDecode: () => void;
   onOpenDecodeHub: () => void;
   onOpenDecodeDeck: (deckId: string) => void;
   onOpenCredits: () => void;
+  onShareMilestone: (day: MilestoneDay) => void;
 }) {
   const decode = state.decode ?? defaultDecode();
   const decodeLib = state.decodeLibrary ?? defaultDecodeLibrary();
   const decodeOverall = overallDecodeStats(decodeLib);
-  const completed = Object.keys(state.completedDays).length;
+  const sprintCompleted = SPRINT_CURRICULUM.filter((d) => Boolean(state.completedDays[String(d.day)])).length;
+  const level2Completed = LEVEL2_CURRICULUM.filter((d) => Boolean(state.completedDays[String(d.day)])).length;
+  const level2Open = isLevel2Unlocked(state);
   const blocks = Object.values(state.completedBlockIdsByDay).reduce((sum, ids) => sum + ids.length, 0);
+  const milestones = earnedMilestones(state);
   return (
     <div className="stack">
       <h1 className="screen-title">Progress</h1>
@@ -2309,7 +2656,8 @@ function ProgressScreen({
       </div>
       <ShowUpRhythm state={state} />
       <div className="card">
-        <p>Days complete: {completed} / 14</p>
+        <p>14-Day Sprint: {sprintCompleted} / {SPRINT_DAYS}</p>
+        {level2Open || level2Completed > 0 ? <p>Level 2 (Days 15–30): {level2Completed} / 16</p> : null}
         <p>Blocks complete: {blocks}</p>
         <p>Quick Mode days: {state.quickModeCompletedDays.length}</p>
         <p>Dating &amp; 1-on-1 pack: {Object.keys(state.datingPack?.completedSessions ?? {}).length} / 7</p>
@@ -2320,6 +2668,37 @@ function ProgressScreen({
         <p className="caption">Last practice: {state.lastShowUpDate ?? "Not yet"}</p>
       </div>
       <GrowthArc state={state} compareUrls={compareUrls} />
+      <div className="card stack" data-milestones-card="true">
+        <div className="spread">
+          <div>
+            <p className="micro accent">Milestones · Days 7, 14 &amp; 30</p>
+            <p className="card-title">Calm checkpoints</p>
+          </div>
+          <span className="caption">{milestones.length} / 3 earned</span>
+        </div>
+        {milestones.length === 0 ? (
+          <p className="caption">
+            Finish Day 7, Day 14, or Day 30 to unlock your personal before-and-after milestone card (opt-in, rendered locally).
+          </p>
+        ) : (
+          <div className="stack">
+            {milestones.map((day) => {
+              const summary = buildMilestoneSummary(state, day);
+              return (
+                <div key={day} className="win-item stack" data-earned-milestone={String(day)}>
+                  <div className="spread">
+                    <span className="micro accent">{summary.kicker}</span>
+                    <button className="btn ghost" onClick={() => onShareMilestone(day)}>
+                      Share card
+                    </button>
+                  </div>
+                  <p className="caption">{summary.beforeAfterLine}</p>
+                </div>
+              );
+            })}
+          </div>
+        )}
+      </div>
       <div className="card stack" data-wins-list="true">
         <div className="spread">
           <div>

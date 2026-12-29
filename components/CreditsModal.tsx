@@ -2,10 +2,12 @@
 
 import { CREDITS_SOURCES } from "@/lib/dating-pack";
 import { DECODE_EXTRA_CREDITS } from "@/lib/decode-library";
+import { LEVEL2_CREDITS } from "@/lib/curriculum";
 
 export function CreditsModal({ onClose }: { onClose: () => void }) {
+  const allSources = [...CREDITS_SOURCES, ...DECODE_EXTRA_CREDITS, ...LEVEL2_CREDITS];
   return (
-    <div className="sheet" role="dialog" aria-modal="true" aria-label="Credits and Open Sources" onClick={onClose}>
+    <div className="sheet" onClick={onClose} role="dialog" aria-modal="true" aria-label="Credits and open sources">
       <div className="sheet-card credits-sheet stack" onClick={(event) => event.stopPropagation()}>
         <div className="spread">
           <div>
@@ -17,10 +19,10 @@ export function CreditsModal({ onClose }: { onClose: () => void }) {
           </button>
         </div>
         <p className="caption">
-          CharmLab’s Dating &amp; 1-on-1 Expansion and Decode Charisma Library draw on verified Creative Commons (CC BY 4.0, CC BY-SA 4.0, CC BY 3.0) and US public-domain works, rewritten into original practice drills. Any text adapted from a CC BY-SA 4.0 source is shared under CC BY-SA 4.0.
+          CharmLab’s Level 2 (Days 15–30), Dating &amp; 1-on-1 Expansion, and Decode Charisma Library draw on verified Creative Commons (CC BY 4.0, CC BY-SA 4.0, CC BY 3.0) and US public-domain works, rewritten into original practice drills. Any text adapted from a CC BY-SA 4.0 source is shared under CC BY-SA 4.0.
         </p>
         <div className="stack credits-list">
-          {[...CREDITS_SOURCES, ...DECODE_EXTRA_CREDITS].map((source) => (
+          {allSources.map((source) => (
             <div key={source.id} className="card stack credit-item">
               <div className="spread">
                 <span className="card-title">{source.title}</span>

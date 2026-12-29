@@ -60,12 +60,20 @@ export function BreathingPacer({
   const [reducedMotion, setReducedMotion] = useState(false);
 
   useEffect(() => {
-    if (typeof window === "undefined" || !window.matchMedia) return;
-    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const sync = () => setReducedMotion(mq.matches);
+    if (typeof window === "undefined") return;
+    const mq = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : null;
+    const sync = () => {
+      const attrReduce = document.documentElement.getAttribute("data-motion") === "reduce";
+      setReducedMotion(Boolean(mq?.matches) || attrReduce);
+    };
     sync();
-    mq.addEventListener?.("change", sync);
-    return () => mq.removeEventListener?.("change", sync);
+    mq?.addEventListener?.("change", sync);
+    const observer = new MutationObserver(sync);
+    observer.observe(document.documentElement, { attributes: true, attributeFilter: ["data-motion"] });
+    return () => {
+      mq?.removeEventListener?.("change", sync);
+      observer.disconnect();
+    };
   }, []);
 
   // Auto-pause when tab is hidden

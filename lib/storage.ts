@@ -3,7 +3,7 @@ import { applyShowUp, visibleStreak } from "./streak";
 import { defaultDecode, normalizeDecode } from "./decode";
 import { defaultDatingPack, normalizeDatingPack } from "./dating-pack";
 import { defaultDecodeLibrary, normalizeDecodeLibrary } from "./decode-library";
-import type { AppState, OneWinEntry, SessionMode, SessionState, ThemePreference } from "./types";
+import type { AppState, MotionPreference, OneWinEntry, SessionMode, SessionState, ThemePreference, UserPreferences } from "./types";
 
 export const STORAGE_KEY = "charmlab.v1";
 
@@ -40,13 +40,36 @@ export function defaultState(): AppState {
     day1TakeId: null,
     day7TakeId: null,
     day14TakeId: null,
+    day30TakeId: null,
     lastLabMetrics: null,
     lastTranscript: "",
     day14Recorded: false,
+    day30Recorded: false,
     decode: defaultDecode(),
     datingPack: defaultDatingPack(),
     decodeLibrary: defaultDecodeLibrary(),
     wins: [],
+    preferences: defaultPreferences(),
+    installPromptDismissed: false,
+  };
+}
+
+export function defaultPreferences(): UserPreferences {
+  return {
+    sound: false,
+    haptics: true,
+    motion: "system",
+  };
+}
+
+export function normalizePreferences(raw: unknown): UserPreferences {
+  const base = defaultPreferences();
+  if (!isRecord(raw)) return base;
+  const motion: MotionPreference = raw.motion === "reduce" ? "reduce" : "system";
+  return {
+    sound: raw.sound === true,
+    haptics: typeof raw.haptics === "boolean" ? raw.haptics : true,
+    motion,
   };
 }
 
@@ -89,6 +112,10 @@ export function loadState(): AppState {
       datingPack: normalizeDatingPack(parsed.datingPack),
       decodeLibrary: normalizeDecodeLibrary(parsed.decodeLibrary),
       wins: normalizeWins(parsed.wins),
+      day30TakeId: typeof parsed.day30TakeId === "string" ? parsed.day30TakeId : null,
+      day30Recorded: Boolean(parsed.day30Recorded),
+      preferences: normalizePreferences(parsed.preferences),
+      installPromptDismissed: Boolean(parsed.installPromptDismissed),
     });
   } catch {
     return defaultState();

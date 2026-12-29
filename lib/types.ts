@@ -1,4 +1,10 @@
 export type ThemePreference = "light" | "dark" | "system";
+export type MotionPreference = "system" | "reduce";
+export type UserPreferences = {
+  sound: boolean;
+  haptics: boolean;
+  motion: MotionPreference;
+};
 export type SessionMode = "full" | "quick";
 export type BlockKind = "warmup" | "core" | "lab" | "world" | "review";
 export type LabMode = "voice" | "camera" | "both" | "none";
@@ -145,9 +151,11 @@ export type AppState = {
   day1TakeId: string | null;
   day7TakeId: string | null;
   day14TakeId: string | null;
+  day30TakeId?: string | null;
   lastLabMetrics: VoiceMetrics | null;
   lastTranscript: string;
   day14Recorded: boolean;
+  day30Recorded?: boolean;
   decode: DecodeState;
   /**
    * Optional (added in Phase 1). The calm day-complete moment, saved so a reload keeps it
@@ -166,6 +174,14 @@ export type AppState = {
    * Optional (added in Phase 2). Saved daily One Win recap cards shown on Progress.
    */
   wins?: OneWinEntry[];
+  /**
+   * Optional (added in Phase 3, D1). Sound (off by default), Haptics (on where supported), Motion (follow system).
+   */
+  preferences?: UserPreferences;
+  /**
+   * Optional (added in Phase 3, D5). True once the user dismisses or accepts the Add to Home Screen prompt.
+   */
+  installPromptDismissed?: boolean;
 };
 
 export type DayCompleteMoment = {

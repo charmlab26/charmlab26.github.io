@@ -1,5 +1,6 @@
 import raw from "@/data/curriculum-14day.json";
-import type { Block, BlockKind, Checkpoint, DayPlan, JsonBlockMode, LabMode } from "./types";
+import rawLevel2 from "@/data/curriculum-level2.json";
+import type { AppState, Block, BlockKind, Checkpoint, CreditSource, DayPlan, JsonBlockMode, LabMode } from "./types";
 
 type JsonBlock = {
   id: string;
@@ -50,7 +51,22 @@ type JsonCurriculum = {
   };
 };
 
+type JsonLevel2 = {
+  title: string;
+  subtitle: string;
+  unlocksAfterDay: number;
+  phases: { phase: number; days: number[]; title: string; goal: string }[];
+  credits: CreditSource[];
+  days: JsonDay[];
+};
+
 const curriculum = raw as JsonCurriculum;
+const level2 = rawLevel2 as JsonLevel2;
+
+export const SPRINT_DAYS = 14;
+export const TOTAL_DAYS = 30;
+export const LEVEL2_PHASES = level2.phases;
+export const LEVEL2_CREDITS: CreditSource[] = level2.credits;
 
 function kindFor(mode: JsonBlockMode): BlockKind {
   if (mode === "warmup") return "warmup";
@@ -64,8 +80,8 @@ function labModeFor(day: JsonDay): LabMode {
   const recordingBlocks = day.blocks.filter((block) => block.recording);
   if (recordingBlocks.length === 0) return "none";
   const titles = recordingBlocks.map((block) => `${block.title} ${block.mode}`).join(" ").toLowerCase();
-  const camera = /camera|eye|face|baseline|checkpoint|story|intro|expression|flow|awkward|tactics|banter/.test(titles);
-  const voice = /voice|follow|listening|melody|delivery/.test(titles);
+  const camera = /camera|eye|face|baseline|checkpoint|story|intro|expression|flow|awkward|tactics|banter|group|authority|framing/.test(titles);
+  const voice = /voice|follow|listening|melody|delivery|callback|pacing|pressure|disagree|subtext|free talk/.test(titles);
   if (camera && voice) return "both";
   if (voice) return "voice";
   return "camera";
@@ -102,7 +118,8 @@ function toBlock(block: JsonBlock, liveMicroRep: string): Block {
 
 function quickBlocks(day: JsonDay): Block[] {
   const kinds: BlockKind[] = ["warmup", "core", "world"];
-  const modes: JsonBlockMode[] = ["warmup", day.day === 1 || day.day === 7 || day.day === 14 ? "baseline" : "core", "live"];
+  const isCheckpoint = day.day === 1 || day.day === 7 || day.day === 14 || day.day === 30;
+  const modes: JsonBlockMode[] = ["warmup", isCheckpoint ? "baseline" : "core", "live"];
   return day.quickMode5Min.steps.map((step, index) => ({
     id: `d${day.day}-q${index + 1}`,
     title: step.title,
@@ -111,7 +128,7 @@ function quickBlocks(day: JsonDay): Block[] {
     kind: kinds[index] ?? "core",
     mode: modes[index] ?? "core",
     instructions: [step.instructions],
-    prompt: index === 2 ? day.liveMicroRep : day.checkpoint && index === 1 ? day.checkpoint.prompt : step.instructions,
+    prompt: day.checkpoint && index === 1 ? day.checkpoint.prompt : step.instructions,
     successCue: index === 2 ? "Check this off after you try it later today." : "Short and enough.",
     recording: Boolean(day.checkpoint) && index === 1,
     recordingLabel: day.checkpoint?.saveAs,
@@ -122,26 +139,36 @@ function quickBlocks(day: JsonDay): Block[] {
   }));
 }
 
+function mapDay(day: JsonDay): DayPlan {
+  return {
+    day: day.day,
+    phase: day.phase,
+    title: day.title,
+    subtitle: day.theme,
+    whyItMatters: day.theme,
+    researchNote: day.scienceNote,
+    labMode: labModeFor(day),
+    scorecard: day.checkpoint?.metrics ?? ["warmth_1to5", "eyeContactFeel_1to5"],
+    liveMicroRep: day.liveMicroRep,
+    fullBlocks: day.blocks.map((block) => toBlock(block, day.liveMicroRep)),
+    quickBlocks: quickBlocks(day),
+    checkpoint: day.checkpoint,
+  };
+}
+
 export const PROGRAM = {
   title: curriculum.title,
   subtitle: curriculum.subtitle,
   scoringRubric: curriculum.scoringRubric,
 };
 
-export const CURRICULUM: DayPlan[] = curriculum.days.map((day) => ({
-  day: day.day,
-  phase: day.phase,
-  title: day.title,
-  subtitle: day.theme,
-  whyItMatters: day.theme,
-  researchNote: day.scienceNote,
-  labMode: labModeFor(day),
-  scorecard: day.checkpoint?.metrics ?? ["warmth_1to5", "eyeContactFeel_1to5"],
-  liveMicroRep: day.liveMicroRep,
-  fullBlocks: day.blocks.map((block) => toBlock(block, day.liveMicroRep)),
-  quickBlocks: quickBlocks(day),
-  checkpoint: day.checkpoint,
-}));
+export const SPRINT_CURRICULUM: DayPlan[] = curriculum.days.map(mapDay);
+export const LEVEL2_CURRICULUM: DayPlan[] = level2.days.map(mapDay);
+export const CURRICULUM: DayPlan[] = [...SPRINT_CURRICULUM, ...LEVEL2_CURRICULUM];
+
+export function isLevel2Unlocked(state: Pick<AppState, "completedDays" | "unlockedDay">): boolean {
+  return Boolean(state.completedDays["14"]) || state.unlockedDay >= 15;
+}
 
 export function getDay(dayNumber: number): DayPlan {
   const plan = CURRICULUM.find((item) => item.day === dayNumber);

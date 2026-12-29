@@ -1,5 +1,6 @@
 "use client";
 
+import { isLevel2Unlocked } from "@/lib/curriculum";
 import type { AppState, Scorecard } from "@/lib/types";
 
 type RubricDef = {
@@ -14,7 +15,7 @@ const RUBRICS: RubricDef[] = [
   { id: "facialExpressivity_1to5", label: "Facial expressivity", color: "var(--success)" },
 ];
 
-const CHECKPOINT_DAYS = [1, 7, 14] as const;
+const CHECKPOINT_DAYS = [1, 7, 14, 30] as const;
 
 function latestScorecardForDay(scorecards: Scorecard[], day: number): Scorecard | null {
   const matching = scorecards.filter((card) => card.day === day);
@@ -28,7 +29,7 @@ export function GrowthArc({
   compareUrls,
 }: {
   state: AppState;
-  compareUrls: { day1?: string; day14?: string };
+  compareUrls: { day1?: string; day14?: string; day30?: string };
 }) {
   const checkpoints = CHECKPOINT_DAYS.map((day) => ({
     day,
@@ -36,8 +37,8 @@ export function GrowthArc({
   }));
 
   const scoredCount = checkpoints.filter((cp) => cp.card !== null).length;
+  const level2Open = isLevel2Unlocked(state);
 
-  // SVG layout (fits cleanly inside 360px and 390px viewports)
   const W = 320;
   const H = 168;
   const padL = 28;
@@ -47,7 +48,7 @@ export function GrowthArc({
   const innerW = W - padL - padR;
   const innerH = H - padT - padB;
 
-  const xFor = (idx: number) => padL + (idx / 2) * innerW;
+  const xFor = (idx: number) => padL + (idx / (CHECKPOINT_DAYS.length - 1)) * innerW;
   const yFor = (score: number) => {
     const clamped = Math.max(1, Math.min(5, score));
     return padT + ((5 - clamped) / 4) * innerH;
@@ -69,16 +70,17 @@ export function GrowthArc({
   });
 
   const hasAnyPoints = series.some((s) => s.points.length > 0);
-  const canShowCompare = state.day14Recorded || state.currentDay < 14;
+  const canShowDay14Compare = state.day14Recorded || state.currentDay < 14;
+  const canShowDay30Compare = Boolean(state.day30Recorded) || state.currentDay < 30;
 
   return (
     <div className="card stack growth-arc" data-growth-arc="true">
       <div className="spread">
         <div>
-          <p className="micro accent">Day 1 → 7 → 14</p>
+          <p className="micro accent">Day 1 → 7 → 14 → 30</p>
           <p className="card-title">Your growth arc</p>
         </div>
-        <span className="caption">{scoredCount} / 3 checkpoints</span>
+        <span className="caption">{scoredCount} / 4 checkpoints</span>
       </div>
 
       <div className="growth-svg-wrap">
@@ -88,11 +90,10 @@ export function GrowthArc({
           role="img"
           aria-label={
             hasAnyPoints
-              ? `Growth arc across ${scoredCount} of 3 checkpoints on a 1 to 5 scale`
-              : "Empty Day 1, Day 7, and Day 14 growth arc chart"
+              ? `Growth arc across ${scoredCount} of 4 checkpoints on a 1 to 5 scale`
+              : "Empty Day 1, Day 7, Day 14, and Day 30 growth arc chart"
           }
         >
-          {/* Horizontal 1–5 gridlines */}
           {[1, 2, 3, 4, 5].map((level) => {
             const y = yFor(level);
             return (
@@ -112,14 +113,12 @@ export function GrowthArc({
             );
           })}
 
-          {/* X-axis checkpoint labels */}
           {CHECKPOINT_DAYS.map((day, idx) => (
             <text key={day} x={xFor(idx)} y={H - 8} textAnchor="middle" className="growth-axis">
               Day {day}
             </text>
           ))}
 
-          {/* Rubric lines & dots */}
           {series.map(({ rubric, points }) => (
             <g key={rubric.id}>
               {points.length >= 2 ? (
@@ -148,7 +147,6 @@ export function GrowthArc({
         </svg>
       </div>
 
-      {/* Legend + deltas */}
       <div className="growth-legend">
         {series.map(({ rubric, first, last, delta }) => (
           <div key={rubric.id} className="growth-legend-item">
@@ -167,14 +165,15 @@ export function GrowthArc({
 
       {!hasAnyPoints ? (
         <p className="caption">
-          Save your Day 1, Day 7, and Day 14 scorecards to plot your warmth, eye-contact feel, and facial expressivity here.
+          Save your Day 1, Day 7, Day 14, and Day 30 scorecards to plot your warmth, eye-contact feel, and facial expressivity here.
         </p>
       ) : null}
 
-      {/* Peak: Day 1 vs Day 14 side-by-side video compare */}
       <div className="growth-compare-block stack">
-        <p className="micro">Peak moment · Day 1 vs Day 14 video</p>
-        {canShowCompare ? (
+        <p className="micro">
+          {level2Open ? "Peak moment · Day 1 vs Day 14 vs Day 30 video" : "Peak moment · Day 1 vs Day 14 video"}
+        </p>
+        {canShowDay14Compare && canShowDay30Compare ? (
           <div className="compare">
             <div className="compare-slot">
               <p className="caption">Day 1 baseline</p>
@@ -196,10 +195,26 @@ export function GrowthArc({
                 </div>
               )}
             </div>
+            {level2Open || state.day30Recorded ? (
+              <div className="compare-slot">
+                <p className="caption">Day 30 Level 2</p>
+                {state.day30Recorded && compareUrls.day30 ? (
+                  <video src={compareUrls.day30} controls playsInline />
+                ) : (
+                  <div className="compare-empty">
+                    <p className="caption">Unlocks after you record your unrehearsed Day 30 take.</p>
+                  </div>
+                )}
+              </div>
+            ) : null}
           </div>
         ) : (
           <div className="compare-empty">
-            <p className="caption">Record your unrehearsed Day 14 take before watching Day 1, so the comparison stays fair.</p>
+            <p className="caption">
+              {!canShowDay30Compare
+                ? "Record your unrehearsed Day 30 take before watching earlier videos, so the comparison stays fair."
+                : "Record your unrehearsed Day 14 take before watching Day 1, so the comparison stays fair."}
+            </p>
           </div>
         )}
       </div>
