@@ -29,7 +29,7 @@ export function GrowthArc({
   compareUrls,
 }: {
   state: AppState;
-  compareUrls: { day1?: string; day14?: string; day30?: string };
+  compareUrls: { day1?: string; day1Kind?: "audio" | "video"; day14?: string; day30?: string };
 }) {
   const checkpoints = CHECKPOINT_DAYS.map((day) => ({
     day,

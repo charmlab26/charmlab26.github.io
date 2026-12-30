@@ -92,6 +92,33 @@ export type Scorecard = {
   kind: "daily" | "checkpoint" | "gci";
 };
 
+export type BaselineTakeMetrics = {
+  durationSec: number;
+  wpm: number | null;
+  wpmSource?: "transcript" | "estimate";
+  pauseCount: number;
+};
+
+export type PracticeCheckin = "natural" | "stiff";
+
+export type PracticeExample = {
+  id: string;
+  pictureThis: string;
+  prompt: string;
+  stiff?: string;
+  natural?: string;
+  model?: string;
+  sayAloud: string;
+};
+
+export type PracticeGroup = {
+  key: string;
+  source: "sprint" | "level2" | "dating";
+  number: number;
+  title: string;
+  examples: PracticeExample[];
+};
+
 export type TakeMeta = {
   id: string;
   kind: "audio" | "video";
@@ -100,6 +127,7 @@ export type TakeMeta = {
   createdAt: string;
   mimeType: string;
   durationSec: number;
+  metrics?: BaselineTakeMetrics;
 };
 
 export type VoiceMetrics = {
@@ -182,6 +210,23 @@ export type AppState = {
    * Optional (added in Phase 3, D5). True once the user dismisses or accepts the Add to Home Screen prompt.
    */
   installPromptDismissed?: boolean;
+  /**
+   * Optional (added in Focus Group Fixes). True once the 3-screen first-open intro is finished or skipped.
+   * Older saves with existing progress automatically migrate to true.
+   */
+  introSeen?: boolean;
+  /**
+   * Optional (added in Focus Group Fixes). True when the user defers the 30s Before snapshot to Day 2 or 3.
+   */
+  baselineDeferred?: boolean;
+  /**
+   * Optional (added in Focus Group Fixes). Real on-device counts measured during the Before snapshot.
+   */
+  baselineMetrics?: BaselineTakeMetrics | null;
+  /**
+   * Optional (added in Focus Group Fixes). Self-taps on no-recording practice examples.
+   */
+  practiceCheckins?: Record<string, PracticeCheckin>;
 };
 
 export type DayCompleteMoment = {

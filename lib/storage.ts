@@ -3,7 +3,7 @@ import { applyShowUp, visibleStreak } from "./streak";
 import { defaultDecode, normalizeDecode } from "./decode";
 import { defaultDatingPack, normalizeDatingPack } from "./dating-pack";
 import { defaultDecodeLibrary, normalizeDecodeLibrary } from "./decode-library";
-import type { AppState, MotionPreference, OneWinEntry, SessionMode, SessionState, ThemePreference, UserPreferences } from "./types";
+import type { AppState, BaselineTakeMetrics, MotionPreference, OneWinEntry, PracticeCheckin, SessionMode, SessionState, ThemePreference, UserPreferences } from "./types";
 
 export const STORAGE_KEY = "charmlab.v1";
 
@@ -51,6 +51,10 @@ export function defaultState(): AppState {
     wins: [],
     preferences: defaultPreferences(),
     installPromptDismissed: false,
+    introSeen: false,
+    baselineDeferred: false,
+    baselineMetrics: null,
+    practiceCheckins: {},
   };
 }
 
@@ -104,11 +108,33 @@ export function loadState(): AppState {
     if (!raw) return hydrateFromChecklist(defaultState());
     const parsed = JSON.parse(raw) as Partial<AppState>;
     if (!isRecord(parsed) || parsed.version !== 1) return defaultState();
+    const normalizedDecode = normalizeDecode(parsed.decode);
+    const hasPriorActivity =
+      normalizedDecode.status !== "not_started" ||
+      (Array.isArray(parsed.showUpDates) && parsed.showUpDates.length > 0) ||
+      (isRecord(parsed.completedDays) && Object.keys(parsed.completedDays).length > 0) ||
+      (typeof parsed.currentDay === "number" && parsed.currentDay > 1);
+    const introSeen = typeof parsed.introSeen === "boolean" ? parsed.introSeen : hasPriorActivity;
+    const rawCheckins = isRecord(parsed.practiceCheckins) ? parsed.practiceCheckins : {};
+    const practiceCheckins: Record<string, PracticeCheckin> = {};
+    for (const [k, v] of Object.entries(rawCheckins)) {
+      if (v === "natural" || v === "stiff") practiceCheckins[k] = v;
+    }
+    const rawMetrics = isRecord(parsed.baselineMetrics) ? parsed.baselineMetrics : null;
+    const baselineMetrics: BaselineTakeMetrics | null =
+      rawMetrics && typeof rawMetrics.durationSec === "number"
+        ? {
+            durationSec: rawMetrics.durationSec,
+            wpm: typeof rawMetrics.wpm === "number" ? rawMetrics.wpm : null,
+            wpmSource: rawMetrics.wpmSource === "transcript" || rawMetrics.wpmSource === "estimate" ? rawMetrics.wpmSource : undefined,
+            pauseCount: typeof rawMetrics.pauseCount === "number" ? rawMetrics.pauseCount : 0,
+          }
+        : null;
     return hydrateFromChecklist({
       ...defaultState(),
       ...parsed,
       version: 1,
-      decode: normalizeDecode(parsed.decode),
+      decode: normalizedDecode,
       datingPack: normalizeDatingPack(parsed.datingPack),
       decodeLibrary: normalizeDecodeLibrary(parsed.decodeLibrary),
       wins: normalizeWins(parsed.wins),
@@ -116,6 +142,10 @@ export function loadState(): AppState {
       day30Recorded: Boolean(parsed.day30Recorded),
       preferences: normalizePreferences(parsed.preferences),
       installPromptDismissed: Boolean(parsed.installPromptDismissed),
+      introSeen,
+      baselineDeferred: Boolean(parsed.baselineDeferred) && !parsed.day1TakeId,
+      baselineMetrics,
+      practiceCheckins,
     });
   } catch {
     return defaultState();

@@ -3,6 +3,8 @@
 import { useState } from "react";
 import { CameraLab } from "@/components/CameraLab";
 import { VoiceLab } from "@/components/VoiceLab";
+import { PracticeBeforeRecord } from "@/components/PracticeBeforeRecord";
+import { practiceForDatingSession } from "@/lib/practice-examples";
 import { BreathingPacer, shouldShowDatingPacer } from "@/components/BreathingPacer";
 import {
   DATING_PACK_META,
@@ -17,6 +19,7 @@ import type {
   PackBlock,
   PackDecodeScenario,
   PackSessionCompleteMoment,
+  PracticeCheckin,
   SessionMode,
   TakeMeta,
   VoiceMetrics,
@@ -308,6 +311,8 @@ export function DatingPackSessionScreen({
   onAnswerDecode,
   onToggleVideoCheck,
   onTakeSaved,
+  practiceCheckins,
+  onPracticeCheckin,
 }: {
   pack: DatingPackState;
   block: PackBlock;
@@ -321,11 +326,31 @@ export function DatingPackSessionScreen({
   onAnswerDecode: (scenarioId: string, optionId: string) => void;
   onToggleVideoCheck: (itemId: string) => void;
   onTakeSaved: (take: TakeMeta, metrics?: VoiceMetrics) => void;
+  practiceCheckins: Record<string, PracticeCheckin>;
+  onPracticeCheckin: (exampleId: string, value: PracticeCheckin) => void;
 }) {
   const session = pack.activeSession!;
   const plan = getPackSession(session.sessionId);
   const [showParts, setShowParts] = useState(false);
   const [showLab, setShowLab] = useState(false);
+  const [nudgeSkip, setNudgeSkip] = useState(false);
+  const hasScenarios = Boolean(block.scenarios && block.scenarios.length > 0);
+  const unansweredScenarios = (block.scenarios ?? []).filter((s) => !pack.decodeAnswers[s.id]);
+  const practiceExamples = block.kind === "speak" || block.lab === "voice" || block.lab === "camera"
+    ? practiceForDatingSession(session.sessionId)
+    : [];
+
+  function handlePrimaryComplete() {
+    if (unansweredScenarios.length > 0 && !nudgeSkip) {
+      setNudgeSkip(true);
+      const firstId = unansweredScenarios[0]?.id;
+      const el = firstId ? document.getElementById(`pack-scenario-${firstId}`) : null;
+      el?.scrollIntoView({ behavior: "smooth", block: "center" });
+      return;
+    }
+    setNudgeSkip(false);
+    onComplete();
+  }
   const blockIndex = blocks.findIndex((item) => item.id === block.id);
   const doneIds = new Set([...session.completedBlockIds, ...packBlocksDone(pack, session.sessionId)]);
   const blockDone = doneIds.has(block.id);
@@ -407,28 +432,66 @@ export function DatingPackSessionScreen({
         />
       ) : null}
 
-      {block.instructions.map((line) => (
-        <p key={line}>{line}</p>
-      ))}
+      {hasScenarios ? (
+        <>
+          <div className="stack">
+            {block.scenarios!.map((scenario) => (
+              <ScenarioCard
+                key={scenario.id}
+                scenario={scenario}
+                pickedId={pack.decodeAnswers[scenario.id] ?? null}
+                onPick={(optionId) => {
+                  setNudgeSkip(false);
+                  onAnswerDecode(scenario.id, optionId);
+                }}
+              />
+            ))}
+          </div>
+          {block.instructions.length > 0 ? (
+            <details className="card tips-collapse">
+              <summary className="card-title">Tips &amp; context</summary>
+              <div className="stack" style={{ marginTop: 8 }}>
+                {block.instructions.map((line) => (
+                  <p key={line} className="caption">{line}</p>
+                ))}
+                <p className="caption">Success cue: {block.successCue}</p>
+              </div>
+            </details>
+          ) : null}
+        </>
+      ) : (
+        <>
+          {block.instructions.length > 1 ? (
+            <>
+              <p>{block.instructions[0]}</p>
+              <details className="card tips-collapse">
+                <summary className="caption">More tips ({block.instructions.length - 1})</summary>
+                <div className="stack" style={{ marginTop: 8 }}>
+                  {block.instructions.slice(1).map((line) => (
+                    <p key={line} className="caption">{line}</p>
+                  ))}
+                </div>
+              </details>
+            </>
+          ) : (
+            block.instructions.map((line) => <p key={line}>{line}</p>)
+          )}
 
-      <div className="card stack">
-        <p className="micro">Prompt</p>
-        <p className="card-title">{block.prompt}</p>
-        <p className="caption">Success cue: {block.successCue}</p>
-      </div>
-
-      {block.scenarios && block.scenarios.length > 0 ? (
-        <div className="stack">
-          {block.scenarios.map((scenario) => (
-            <ScenarioCard
-              key={scenario.id}
-              scenario={scenario}
-              pickedId={pack.decodeAnswers[scenario.id] ?? null}
-              onPick={(optionId) => onAnswerDecode(scenario.id, optionId)}
+          {practiceExamples.length > 0 ? (
+            <PracticeBeforeRecord
+              examples={practiceExamples}
+              checkins={practiceCheckins}
+              onCheckin={onPracticeCheckin}
             />
-          ))}
-        </div>
-      ) : null}
+          ) : null}
+
+          <div className="card stack">
+            <p className="micro">Your turn</p>
+            <p className="card-title">{block.prompt}</p>
+            <p className="caption">Success cue: {block.successCue}</p>
+          </div>
+        </>
+      )}
 
       {block.videoChecklist && block.videoChecklist.length > 0 ? (
         <div className="card stack">
@@ -513,8 +576,13 @@ export function DatingPackSessionScreen({
       ) : null}
 
       <div className="session-actions">
-        <button className="btn primary" onClick={onComplete} disabled={Boolean(blockDoneFlash)}>
-          {blockDoneFlash ? "Saved" : completeLabel}
+        {nudgeSkip && unansweredScenarios.length > 0 ? (
+          <p className="nudge-banner" role="status">
+            Pick an answer above first — or tap again to skip.
+          </p>
+        ) : null}
+        <button className="btn primary" onClick={handlePrimaryComplete} disabled={Boolean(blockDoneFlash)}>
+          {blockDoneFlash ? "Saved" : nudgeSkip && unansweredScenarios.length > 0 ? "Skip & continue anyway" : completeLabel}
         </button>
       </div>
     </div>
@@ -534,7 +602,7 @@ function ScenarioCard({
   const isSort = scenario.kind === "sort";
 
   return (
-    <div className="card stack pack-scenario">
+    <div id={`pack-scenario-${scenario.id}`} className="card stack pack-scenario">
       <p className="micro accent">{scenario.kicker}</p>
       <p className="caption">{scenario.scene}</p>
       <p className="card-title">{scenario.question}</p>
@@ -588,7 +656,7 @@ export function DatingPackCompleteScreen({
   return (
     <div className="stack day-complete" role="status" data-pack-complete="true">
       <div className="orbit-done" aria-hidden="true">
-        <svg viewBox="0 0 120 120" width="120" height="120">
+        <svg viewBox="0 0 120 120" width="64" height="64">
           <ellipse className="orbit-a" cx="60" cy="60" rx="44" ry="26" transform="rotate(-28 60 60)" />
           <ellipse className="orbit-b" cx="60" cy="60" rx="44" ry="26" transform="rotate(28 60 60)" />
           <circle className="orbit-full" cx="60" cy="60" r="40" />

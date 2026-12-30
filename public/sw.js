@@ -1,4 +1,4 @@
-const CACHE = "charmlab-v10";
+const CACHE = "charmlab-v11";
 const PRECACHE = [
   "/",
   "/manifest.json",

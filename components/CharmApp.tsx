@@ -1,7 +1,11 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
+import { BaselineRecorder } from "@/components/BaselineRecorder";
 import { CameraLab } from "@/components/CameraLab";
+import { FirstOpenIntro } from "@/components/FirstOpenIntro";
+import { PracticeBeforeRecord } from "@/components/PracticeBeforeRecord";
+import { practiceForDay } from "@/lib/practice-examples";
 import { CreditsModal } from "@/components/CreditsModal";
 import { DatingPackCompleteScreen, DatingPackHub, DatingPackMapSection, DatingPackSessionScreen, DatingPackTodayCard } from "@/components/DatingPack";
 import { DecodeCardView, DecodeCharisma } from "@/components/DecodeCharisma";
@@ -40,6 +44,7 @@ import { streakHint, visibleStreak } from "@/lib/streak";
 import { buildDecodeCard, defaultDecode } from "@/lib/decode";
 import {
   createDeckRun,
+  getDecodeDeck,
   defaultDecodeLibrary,
   ensureDailyDecode,
   evaluateScenarioAnswer,
@@ -53,7 +58,7 @@ import { createPackSession, defaultDatingPack, packBlocksDone, packBlocksFor, pa
 import { haptic, hapticComplete, hapticDayDone, hapticsSupported, setFeedbackPreferences } from "@/lib/feedback";
 import { specificWin, winMetricChips } from "@/lib/wins";
 import { daysBetween } from "@/lib/dates";
-import type { AppState, Block, DatingPackState, DayCompleteMoment, MotionPreference, OneWinEntry, DecodeFriction, DecodeGoal, DecodeLibraryState, DecodeState, PackBlock, PackSessionCompleteMoment, Scorecard, SessionMode, TabId, TakeMeta, ThemePreference, UserPreferences, VoiceMetrics } from "@/lib/types";
+import type { AppState, BaselineTakeMetrics, Block, DatingPackState, DayCompleteMoment, MotionPreference, OneWinEntry, DecodeFriction, DecodeGoal, DecodeLibraryState, DecodeState, PackBlock, PackSessionCompleteMoment, PracticeCheckin, Scorecard, SessionMode, TabId, TakeMeta, ThemePreference, UserPreferences, VoiceMetrics } from "@/lib/types";
 
 type BeforeInstallPromptEvent = Event & {
   prompt: () => Promise<void>;
@@ -87,7 +92,10 @@ export function CharmApp() {
   const packFlashTimer = useRef<number | null>(null);
   const packPendingAdvance = useRef<{ startNext: boolean } | null>(null);
   const packLastTick = useRef<number>(Date.now());
-  const [compareUrls, setCompareUrls] = useState<{ day1?: string; day14?: string; day30?: string }>({});
+  const [introOpen, setIntroOpen] = useState(false);
+  const [deferredBaselineOpen, setDeferredBaselineOpen] = useState(false);
+  const [deferredBaselineRevealed, setDeferredBaselineRevealed] = useState(false);
+  const [compareUrls, setCompareUrls] = useState<{ day1?: string; day1Kind?: "audio" | "video"; day14?: string; day30?: string }>({});
   const [shareMilestoneDay, setShareMilestoneDay] = useState<MilestoneDay | null>(null);
   const [deferredInstall, setDeferredInstall] = useState<BeforeInstallPromptEvent | null>(null);
   const [isIosInstall, setIsIosInstall] = useState(false);
@@ -120,10 +128,9 @@ export function CharmApp() {
     } else if (decode.open) {
       // Reload while the warmup was showing: return to the same step.
       setDecodeOpen(true);
-    } else if (decode.status === "not_started" && !loaded.session && !pack.open && !hasProgress) {
-      // First-time learner: start with the Decode Charisma warmup, before the Day 1 baseline.
-      setDecodeOpen(true);
-      setState({ ...loaded, decode: { ...decode, open: true, status: "in_progress" } });
+    } else if (!loaded.introSeen && decode.status === "not_started" && !loaded.session && !pack.open && !hasProgress) {
+      // First-time learner: show the 3-screen skippable intro first, leading into Decode warmup.
+      setIntroOpen(true);
     }
     if (loaded.session && !pack.open && !decodeLib.open) {
       setInSession(true);
@@ -264,11 +271,12 @@ export function CharmApp() {
   useEffect(() => {
     let revoke: string[] = [];
     async function loadCompare() {
-      const next: { day1?: string; day14?: string; day30?: string } = {};
+      const next: { day1?: string; day1Kind?: "audio" | "video"; day14?: string; day30?: string } = {};
       if (state.day1TakeId) {
         const take = await getTake(state.day1TakeId);
         if (take) {
           next.day1 = URL.createObjectURL(take.blob);
+          next.day1Kind = take.kind;
           revoke.push(next.day1);
         }
       }
@@ -288,7 +296,7 @@ export function CharmApp() {
       }
       setCompareUrls(next);
     }
-    if (tab === "progress" || (inSession && (state.session?.day === 14 || state.session?.day === 30))) loadCompare();
+    if (tab === "progress" || (inSession && (state.session?.day === 1 || state.session?.day === 14 || state.session?.day === 30))) loadCompare();
     return () => revoke.forEach((url) => URL.revokeObjectURL(url));
   }, [tab, inSession, state.day1TakeId, state.day14TakeId, state.day14Recorded, state.day30TakeId, state.day30Recorded, state.session?.day]);
 
@@ -594,6 +602,23 @@ export function CharmApp() {
     };
   }
 
+  function onPracticeCheckin(exampleId: string, value: PracticeCheckin) {
+    update((prev) => ({
+      ...prev,
+      practiceCheckins: { ...(prev.practiceCheckins ?? {}), [exampleId]: value },
+    }));
+  }
+
+  function onBaselineSaved(take: TakeMeta, metrics: BaselineTakeMetrics) {
+    update((prev) => ({
+      ...prev,
+      takes: [take, ...prev.takes.filter((item) => item.id !== take.id)],
+      day1TakeId: take.id,
+      baselineDeferred: false,
+      baselineMetrics: metrics,
+    }));
+  }
+
   function onTakeSaved(take: TakeMeta, metrics?: VoiceMetrics) {
     update((prev) => {
       const next: AppState = {
@@ -602,13 +627,18 @@ export function CharmApp() {
         lastLabMetrics: metrics ?? prev.lastLabMetrics,
         lastTranscript: metrics?.transcript || prev.lastTranscript,
       };
-      if (take.label === "Day 1 Baseline" || take.day === 1 && take.kind === "video" && !prev.day1TakeId) next.day1TakeId = take.id;
+      const isBaselineLabel = take.label === "Day 1 Baseline" || take.label === "Before Snapshot";
+      if (isBaselineLabel || (take.day != null && take.day <= 3 && !prev.day1TakeId)) {
+        next.day1TakeId = take.id;
+        next.baselineDeferred = false;
+        if (take.metrics) next.baselineMetrics = take.metrics;
+      }
       if (take.label === "Day 7 Checkpoint") next.day7TakeId = take.id;
       if (take.label === "Day 14 Final") {
         next.day14TakeId = take.id;
         next.day14Recorded = true;
       }
-      if (take.day === 1 && take.kind === "video") next.day1TakeId = take.id;
+      if (take.day === 1 && (take.kind === "video" || take.kind === "audio")) next.day1TakeId = take.id;
       if (take.day === 7 && take.kind === "video") next.day7TakeId = take.id;
       if (take.day === 14 && take.kind === "video") {
         next.day14TakeId = take.id;
@@ -1227,12 +1257,37 @@ export function CharmApp() {
               Charm<span>Lab</span>
             </div>
           </div>
-          <button className="icon-btn" aria-label="Settings" onClick={() => setSettingsOpen(true)}>
-            •••
+          <button className="settings-btn" aria-label="Settings" onClick={() => setSettingsOpen(true)}>
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="3" />
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h.01a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+            </svg>
+            <span>Settings</span>
           </button>
         </header>
         <main className="app-main">
-          {tab === "today" && decodeOpen ? (
+          {tab === "today" && introOpen ? (
+            <FirstOpenIntro
+              onStartDecode={() => {
+                setIntroOpen(false);
+                update((prev) => ({
+                  ...prev,
+                  introSeen: true,
+                  decode: { ...(prev.decode ?? defaultDecode()), open: true, status: "in_progress" },
+                }));
+                setDecodeOpen(true);
+              }}
+              onSkipToToday={() => {
+                setIntroOpen(false);
+                update((prev) => ({
+                  ...prev,
+                  introSeen: true,
+                  decode: { ...(prev.decode ?? defaultDecode()), open: false },
+                }));
+              }}
+            />
+          ) : null}
+          {tab === "today" && !introOpen && decodeOpen ? (
             <DecodeCharisma
               decode={decodeState}
               library={decodeLibState}
@@ -1246,7 +1301,7 @@ export function CharmApp() {
               baselineDone={day1BaselineDone || state.currentDay > 1}
             />
           ) : null}
-          {tab === "today" && decodeLibState.open && !decodeOpen && !packState.open ? (
+          {tab === "today" && !introOpen && decodeLibState.open && !decodeOpen && !packState.open ? (
             decodeLibState.activeRun ? (
               <DecodeRunScreen
                 run={decodeLibState.activeRun}
@@ -1272,7 +1327,7 @@ export function CharmApp() {
               />
             )
           ) : null}
-          {tab === "today" && packState.open && !decodeOpen ? (
+          {tab === "today" && !introOpen && packState.open && !decodeOpen ? (
             packCompleteMoment ? (
               <DatingPackCompleteScreen
                 pack={packState}
@@ -1318,6 +1373,8 @@ export function CharmApp() {
                   }))
                 }
                 onTakeSaved={onTakeSaved}
+                practiceCheckins={state.practiceCheckins ?? {}}
+                onPracticeCheckin={onPracticeCheckin}
               />
             ) : (
               <DatingPackHub
@@ -1355,7 +1412,7 @@ export function CharmApp() {
               />
             )
           ) : null}
-          {tab === "today" && !inSession && !decodeOpen && !packState.open && !decodeLibState.open ? (
+          {tab === "today" && !introOpen && !inSession && !decodeOpen && !packState.open && !decodeLibState.open ? (
             <div key="tab-today" className="tab-view">
               <TodayScreen
                 onDismissDayComplete={dismissDayComplete}
@@ -1396,6 +1453,17 @@ export function CharmApp() {
                 onOpenDecodeDeck={(deckId) => startDeckRun(deckId, false)}
                 onOpenDatingPack={openPackHub}
                 onResumeDatingPack={resumePackSession}
+                deferredBaselineOpen={deferredBaselineOpen}
+                deferredBaselineRevealed={deferredBaselineRevealed}
+                onToggleDeferredBaseline={() => {
+                  setDeferredBaselineOpen((v) => !v);
+                  setDeferredBaselineRevealed(false);
+                }}
+                onRevealDeferredBaseline={() => setDeferredBaselineRevealed(true)}
+                onBaselineSaved={(take, metrics) => {
+                  onBaselineSaved(take, metrics);
+                  setDeferredBaselineOpen(false);
+                }}
                 onCheckLive={() =>
                   update({
                     liveMicroRepDone: { ...state.liveMicroRepDone, [String(state.currentDay)]: true },
@@ -1404,7 +1472,7 @@ export function CharmApp() {
               />
             </div>
           ) : null}
-          {tab === "today" && inSession && !decodeOpen && !packState.open && !decodeLibState.open && session && activeBlock ? (
+          {tab === "today" && !introOpen && inSession && !decodeOpen && !packState.open && !decodeLibState.open && session && activeBlock ? (
             <SessionScreen
               state={state}
               block={activeBlock}
@@ -1425,6 +1493,12 @@ export function CharmApp() {
               }}
               onReveal={() => session && update({ session: { ...session, promptRevealed: true } })}
               onTakeSaved={onTakeSaved}
+              onBaselineSaved={onBaselineSaved}
+              onDeferBaseline={() => {
+                update({ baselineDeferred: true });
+                completeActiveBlock();
+              }}
+              onPracticeCheckin={onPracticeCheckin}
               scores={scores}
               setScores={setScores}
               note={note}
@@ -1733,6 +1807,11 @@ function TodayScreen({
   onResumeDatingPack,
   onDismissDayComplete,
   onShareMilestone,
+  deferredBaselineOpen,
+  deferredBaselineRevealed,
+  onToggleDeferredBaseline,
+  onRevealDeferredBaseline,
+  onBaselineSaved,
 }: {
   state: AppState;
   planTitle: string;
@@ -1757,6 +1836,11 @@ function TodayScreen({
   onResumeDatingPack: () => void;
   onDismissDayComplete: (note?: string) => void;
   onShareMilestone: (day: MilestoneDay) => void;
+  deferredBaselineOpen: boolean;
+  deferredBaselineRevealed: boolean;
+  onToggleDeferredBaseline: () => void;
+  onRevealDeferredBaseline: () => void;
+  onBaselineSaved: (take: TakeMeta, metrics: BaselineTakeMetrics) => void;
 }) {
   const plan = getDay(state.currentDay);
   const blocks = blocksFor(state.currentDay, state.preferredMode);
@@ -1788,21 +1872,148 @@ function TodayScreen({
         <p className="muted">{greeting.line}</p>
       </div>
 
-      {session ? (
-        <div className="card active stack session-hero">
-          <p className="micro">
-            Day {session.day} · {session.mode === "quick" ? "Quick Mode" : "Full session"}
-          </p>
-          <p className="card-title">{session.running ? "Session in progress" : "Paused. Your place is saved."}</p>
+      {(() => {
+        const pack = state.datingPack ?? defaultDatingPack();
+        const todayKey = localDateKey();
+        const pausedDaily =
+          decodeLib.daily &&
+          decodeLib.daily.date === todayKey &&
+          !decodeLib.daily.completed &&
+          Object.keys(decodeLib.daily.answers).length > 0
+            ? decodeLib.daily
+            : null;
+        const pausedDeck = Object.values(decodeLib.deckRuns ?? {}).find(
+          (r) => !r.completed && Object.keys(r.answers).length > 0,
+        ) ?? null;
+        const pausedWarmup = decode.status === "paused" || (decode.status === "in_progress" && !decode.open);
+
+        type ResumeItem = { id: string; kicker: string; title: string; detail: string; actionLabel: string; onAction: () => void };
+        const pausedItems: ResumeItem[] = [];
+        if (session) {
+          const sBlocks = blocksFor(session.day, session.mode);
+          const partIdx = Math.max(0, sBlocks.findIndex((b) => b.id === session.blockId)) + 1;
+          pausedItems.push({
+            id: "sprint",
+            kicker: `Day ${session.day} · ${session.mode === "quick" ? "Quick Mode" : "Full session"}`,
+            title: `Day ${session.day}, part ${partIdx} of ${sBlocks.length}`,
+            detail: `About ${remainingToday} min left today.`,
+            actionLabel: "Continue session",
+            onAction: onResume,
+          });
+        }
+        if (pack.activeSession) {
+          const pSession = getPackSession(pack.activeSession.sessionId);
+          const pBlocks = packBlocksFor(pack.activeSession.sessionId, pack.activeSession.mode);
+          const pIdx = Math.max(0, pBlocks.findIndex((b) => b.id === pack.activeSession!.blockId)) + 1;
+          pausedItems.push({
+            id: "dating",
+            kicker: "Dating & 1-on-1",
+            title: `Session ${pSession.id}: ${pSession.title}`,
+            detail: `Part ${pIdx} of ${pBlocks.length} paused.`,
+            actionLabel: "Continue Dating session",
+            onAction: onResumeDatingPack,
+          });
+        }
+        if (pausedDaily) {
+          const doneN = Object.keys(pausedDaily.answers).length;
+          pausedItems.push({
+            id: "daily-decode",
+            kicker: "Daily Decode",
+            title: `Daily Decode (${doneN}/${pausedDaily.scenarioIds.length})`,
+            detail: "Your answers are saved.",
+            actionLabel: "Resume Daily Decode",
+            onAction: onStartDailyDecode,
+          });
+        } else if (pausedDeck && pausedDeck.deckId) {
+          const dDeck = getDecodeDeck(pausedDeck.deckId);
+          const doneN = Object.keys(pausedDeck.answers).length;
+          pausedItems.push({
+            id: "deck-decode",
+            kicker: "Decode deck",
+            title: `${dDeck?.shortTitle ?? "Decode deck"} (${doneN}/${pausedDeck.scenarioIds.length})`,
+            detail: "Pick up right where you paused.",
+            actionLabel: "Resume deck",
+            onAction: () => onOpenDecodeDeck(pausedDeck.deckId!),
+          });
+        }
+        if (pausedWarmup) {
+          pausedItems.push({
+            id: "warmup",
+            kicker: "Decode warmup",
+            title: `Step ${decode.step} of 6`,
+            detail: "Finish in about 2 minutes to personalize your plan.",
+            actionLabel: "Resume warmup",
+            onAction: onOpenDecode,
+          });
+        }
+        if (pausedItems.length === 0) return null;
+        const primary = pausedItems[0]!;
+        const rest = pausedItems.slice(1);
+        return (
+          <div className="card active stack resume-card" data-resume-card="true">
+            <p className="micro accent">Continue where you left off</p>
+            <p className="card-title">{primary.title}</p>
+            <p className="caption">
+              {primary.kicker} · {primary.detail}
+            </p>
+            <button className="btn primary" onClick={primary.onAction}>
+              {primary.actionLabel}
+            </button>
+            {rest.length > 0 ? (
+              <div className="stack resume-secondary">
+                {rest.map((item) => (
+                  <div key={item.id} className="spread">
+                    <div>
+                      <p className="caption">
+                        <strong>{item.title}</strong> · {item.detail}
+                      </p>
+                    </div>
+                    <button className="btn ghost decode-mini" onClick={item.onAction}>
+                      Resume
+                    </button>
+                  </div>
+                ))}
+              </div>
+            ) : null}
+          </div>
+        );
+      })()}
+
+      {!state.day1TakeId && state.currentDay <= 3 && (state.baselineDeferred || state.currentDay >= 2) ? (
+        <div className="card stack" data-deferred-baseline="true">
+          <div className="spread">
+            <p className="micro accent">Before snapshot · Days 1–3</p>
+            <span className="caption">Optional · 30s</span>
+          </div>
+          <p className="card-title">Ready for your 30-second “before” snapshot?</p>
           <p className="caption">
-            Pick up where you left off: Day {session.day}, part {blocksFor(session.day, session.mode).findIndex((block) => block.id === session.blockId) + 1} of {blocksFor(session.day, session.mode).length}.
+            Recording anytime before Day 4 still counts as your Day 1 baseline. Audio-only by default.
           </p>
-          <p className="caption">Still here when you’re ready. About {remainingToday} minutes left today.</p>
-          <button className="btn primary" onClick={onResume}>
-            Continue
-          </button>
+          {!deferredBaselineOpen ? (
+            <button className="btn" onClick={onToggleDeferredBaseline}>
+              Record 30s Before snapshot
+            </button>
+          ) : (
+            <div className="stack">
+              <BaselineRecorder
+                day={state.currentDay}
+                prompt={getDay(1).checkpoint?.prompt ?? "Tell the story of a small, good moment from your past week — what happened, and why it stuck with you."}
+                label="Day 1 Baseline"
+                targetSeconds={30}
+                promptHidden={!deferredBaselineRevealed}
+                onRevealPrompt={onRevealDeferredBaseline}
+                onSaved={onBaselineSaved}
+                alreadySaved={Boolean(state.day1TakeId)}
+              />
+              <button className="btn ghost" onClick={onToggleDeferredBaseline}>
+                Close for now
+              </button>
+            </div>
+          )}
         </div>
-      ) : (
+      ) : null}
+
+      {session ? null : (
         <div className="card active stack session-hero">
           <div className="spread">
             <p className="micro">
@@ -1939,7 +2150,7 @@ function DayCompleteScreen({
   return (
     <div className="stack day-complete" role="status" data-day-complete="true" data-milestone-day={milestone ? String(milestone.day) : undefined}>
       <div className="orbit-done" aria-hidden="true">
-        <svg viewBox="0 0 120 120" width="120" height="120">
+        <svg viewBox="0 0 120 120" width="64" height="64">
           <ellipse className="orbit-a" cx="60" cy="60" rx="44" ry="26" transform="rotate(-28 60 60)" />
           <ellipse className="orbit-b" cx="60" cy="60" rx="44" ry="26" transform="rotate(28 60 60)" />
           <circle className="orbit-full" cx="60" cy="60" r="40" />
@@ -2085,6 +2296,9 @@ function SessionScreen({
   onLeave,
   onReveal,
   onTakeSaved,
+  onBaselineSaved,
+  onDeferBaseline,
+  onPracticeCheckin,
   scores,
   setScores,
   note,
@@ -2103,17 +2317,28 @@ function SessionScreen({
   onLeave: () => void;
   onReveal: () => void;
   onTakeSaved: (take: TakeMeta, metrics?: VoiceMetrics) => void;
+  onBaselineSaved: (take: TakeMeta, metrics: BaselineTakeMetrics) => void;
+  onDeferBaseline: () => void;
+  onPracticeCheckin: (exampleId: string, value: PracticeCheckin) => void;
   scores: Record<string, number>;
   setScores: (scores: Record<string, number>) => void;
   note: string;
   setNote: (note: string) => void;
   onSaveScore: () => void;
-  compareUrls: { day1?: string; day14?: string; day30?: string };
+  compareUrls: { day1?: string; day1Kind?: "audio" | "video"; day14?: string; day30?: string };
 }) {
   const session = state.session!;
   const [showParts, setShowParts] = useState(false);
   const hidePrompt = block.promptReveal === "on_start" && !session.promptRevealed;
   const isRecordingBlock = Boolean(block.recording || block.kind === "lab");
+  const isDay1Baseline = session.day === 1 && (block.mode === "baseline" || /baseline|before snapshot/i.test(block.title));
+  const isDay1Warmup = session.day === 1 && (block.mode === "warmup" || /warm-up/i.test(block.title));
+  const dayPracticeExamples = practiceForDay(session.day);
+  const showPracticeHere =
+    dayPracticeExamples.length > 0 &&
+    (isDay1Warmup || (isRecordingBlock && !isDay1Baseline));
+  const day1TakeMeta = state.day1TakeId ? state.takes.find((t) => t.id === state.day1TakeId) ?? null : null;
+  const day1Metrics = state.baselineMetrics ?? day1TakeMeta?.metrics ?? null;
   const blockIndex = blocks.findIndex((item) => item.id === block.id);
   const blockDone = session.completedBlockIds.includes(block.id);
   const instructions = block.instructions.filter(
@@ -2189,29 +2414,52 @@ function SessionScreen({
             </button>
           )}
         </div>
-        {hidePrompt ? (
+        {hidePrompt && !isDay1Baseline ? (
           <button className="btn primary" onClick={onReveal}>
             Start — show my prompt
           </button>
         ) : null}
       </div>
-      {hidePrompt ? (
+
+      {showPracticeHere ? (
+        <PracticeBeforeRecord
+          examples={dayPracticeExamples}
+          checkins={state.practiceCheckins ?? {}}
+          onCheckin={onPracticeCheckin}
+          heading={isDay1Warmup ? "Easy practice first — no recording" : "Practice first — no recording"}
+          subtitle={
+            isDay1Warmup
+              ? "Say these 3 short examples out loud once to warm up before anything is recorded."
+              : "Try these quick no-recording reps out loud first so the optional recording feels easy."
+          }
+        />
+      ) : null}
+
+      {isDay1Baseline ? (
+        <BaselineRecorder
+          day={session.day}
+          prompt={block.prompt}
+          label="Day 1 Baseline"
+          targetSeconds={30}
+          promptHidden={hidePrompt}
+          onRevealPrompt={onReveal}
+          onSaved={onBaselineSaved}
+          canDefer={session.day <= 3}
+          onDefer={onDeferBaseline}
+          alreadySaved={Boolean(state.day1TakeId)}
+        />
+      ) : hidePrompt ? (
         <div className="card active stack">
           <p className="card-title">Ready for your unrehearsed take?</p>
-          <p className="muted">The speaking prompt appears when you tap Start. No camera needed — you can do it audio-only or just talk.</p>
-          <button className="btn primary" onClick={onReveal}>
-            Start
-          </button>
+          <p className="muted">Tap Start above to reveal your prompt — no prep needed.</p>
         </div>
       ) : block.promptReveal === "on_start" || isRecordingBlock ? (
         <div className="card active stack" role="status">
           <p className="micro">Your prompt</p>
           <p className="card-title">{block.prompt}</p>
-          {block.promptReveal === "on_start" ? (
-            <p className="caption">Start talking within about 5 seconds. About 60 seconds is plenty.</p>
-          ) : null}
         </div>
       ) : null}
+
       {shouldShowSprintPacer(block) ? (
         <BreathingPacer
           title={block.mode === "warmup" ? "Breathing warm-up" : "Calm pause pacer"}
@@ -2223,30 +2471,46 @@ function SessionScreen({
           compact
         />
       ) : null}
-      {instructions.map((line) => (
-        <p key={line}>{line}</p>
-      ))}
-      {!hidePrompt && !(block.promptReveal === "on_start" || isRecordingBlock) ? (
+
+      {instructions.length > 1 ? (
+        <div className="stack" style={{ gap: 8 }}>
+          <p>{instructions[0]}</p>
+          <details className="card tips-collapse">
+            <summary className="caption">Tips ({instructions.length - 1})</summary>
+            <div className="stack" style={{ marginTop: 8 }}>
+              {instructions.slice(1).map((line) => (
+                <p key={line} className="caption">{line}</p>
+              ))}
+            </div>
+          </details>
+        </div>
+      ) : (
+        instructions.map((line) => <p key={line}>{line}</p>)
+      )}
+
+      {!hidePrompt && !isDay1Baseline && !isDay1Warmup && !(block.promptReveal === "on_start" || isRecordingBlock) && block.mode !== "review" ? (
         <div className="card">
           <p className="micro">Prompt</p>
           <p>{block.prompt}</p>
         </div>
       ) : null}
-      {block.recording || block.kind === "lab" ? (
-        block.mode === "lab" && /voice|follow|melody|delivery/i.test(block.title) ? (
+
+      {!isDay1Baseline && (block.recording || block.kind === "lab") ? (
+        block.mode === "lab" && /voice|follow|melody|delivery|callback|pacing|pressure|disagree|subtext|free talk|turn|beat|tempo|paraphrase/i.test(block.title) ? (
           <VoiceLab day={session.day} label={block.recordingLabel ?? block.title} onSaved={onTakeSaved} />
         ) : (
           <CameraLab
             day={session.day}
-            label={block.recordingLabel ?? (session.day === 1 ? "Day 1 Baseline" : session.day === 14 ? "Day 14 Final" : session.day === 30 ? "Day 30 Final" : block.title)}
+            label={block.recordingLabel ?? (session.day === 14 ? "Day 14 Final" : session.day === 30 ? "Day 30 Final" : block.title)}
             allowRetake={block.allowRetake !== false}
-            prompt={hidePrompt ? undefined : block.prompt}
+            prompt={undefined}
             promptHidden={hidePrompt}
             onRevealPrompt={onReveal}
             onSaved={(take) => onTakeSaved(take)}
           />
         )
       ) : null}
+
       {block.mode === "review" ? (
         <div className="stack">
           {lockedReview ? (
@@ -2259,11 +2523,56 @@ function SessionScreen({
             </div>
           ) : (
             <>
+              {session.day === 1 ? (
+                <div className="card active stack" data-day1-selfcheck="true">
+                  <p className="micro accent">Your Before snapshot</p>
+                  {compareUrls.day1 ? (
+                    compareUrls.day1Kind === "audio" ? (
+                      <audio src={compareUrls.day1} controls style={{ width: "100%" }} />
+                    ) : (
+                      <video src={compareUrls.day1} controls playsInline style={{ width: "100%", borderRadius: 12 }} />
+                    )
+                  ) : (
+                    <p className="caption">
+                      No Before snapshot recorded yet. You can record one anytime in Days 1–3 from Today, or just rate how your practice reps felt below.
+                    </p>
+                  )}
+                  {day1Metrics ? (
+                    <>
+                      <div className="self-check-metrics">
+                        <div className="self-check-stat">
+                          <strong>{day1Metrics.durationSec}s</strong>
+                          <span className="caption">Length</span>
+                        </div>
+                        <div className="self-check-stat">
+                          <strong>{day1Metrics.wpm != null ? `~${day1Metrics.wpm}` : "—"}</strong>
+                          <span className="caption">{day1Metrics.wpm != null ? "WPM (est.)" : "Pace n/a"}</span>
+                        </div>
+                        <div className="self-check-stat">
+                          <strong>{day1Metrics.pauseCount}</strong>
+                          <span className="caption">Calm pauses</span>
+                        </div>
+                      </div>
+                      <p className="caption">
+                        Measured on-device. Filler words and warmth aren’t counted automatically — listen once and rate 3 quick cues below.
+                      </p>
+                    </>
+                  ) : null}
+                </div>
+              ) : null}
               {canCompare ? (
                 <div className="compare">
                   <div>
                     <p className="caption">Day 1</p>
-                    {compareUrls.day1 ? <video src={compareUrls.day1} controls playsInline /> : <p className="caption">No Day 1 video yet.</p>}
+                    {compareUrls.day1 ? (
+                      compareUrls.day1Kind === "audio" ? (
+                        <audio src={compareUrls.day1} controls style={{ width: "100%" }} />
+                      ) : (
+                        <video src={compareUrls.day1} controls playsInline />
+                      )
+                    ) : (
+                      <p className="caption">No Before snapshot yet.</p>
+                    )}
                   </div>
                   <div>
                     <p className="caption">Day 14</p>
@@ -2277,10 +2586,10 @@ function SessionScreen({
                   ) : null}
                 </div>
               ) : null}
-              <ScoreFields scores={scores} setScores={setScores} includeGci={session.day === 1 || session.day === 7 || session.day === 14 || session.day === 30} />
+              <ScoreFields scores={scores} setScores={setScores} includeGci={false} />
               <textarea value={note} onChange={(event) => setNote(event.target.value)} placeholder="One sentence on what you noticed." />
               <button className="btn primary" onClick={onSaveScore}>
-                Save scorecard
+                Save self-check
               </button>
             </>
           )}
@@ -2427,7 +2736,7 @@ function MapScreen({
 
   return (
     <div className="stack">
-      <h1 className="screen-title">14-Day Sprint Map</h1>
+      <h1 className="screen-title">Your Training Map</h1>
       <p className="muted">
         {state.lastShowUpDate
           ? "Missed a day? The next session simply continues. No catching up required."
@@ -2607,7 +2916,7 @@ function ProgressScreen({
 }: {
   state: AppState;
   streak: number;
-  compareUrls: { day1?: string; day14?: string; day30?: string };
+  compareUrls: { day1?: string; day1Kind?: "audio" | "video"; day14?: string; day30?: string };
   onOpenDecode: () => void;
   onRetakeDecode: () => void;
   onOpenDecodeHub: () => void;

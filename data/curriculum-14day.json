@@ -12,7 +12,7 @@
     "Everyday 1-on-1 and dating focus: greetings, eye contact, listening, follow-up questions, short stories, playful banter, and awkward moments. No corporate speech prompts.",
     "Balance warmth (affability) and influence, following the General Charisma Inventory (Tskhay et al., 2018).",
     "Use at most 2–3 natural verbal tactics; higher verbal tactic use showed diminishing and even detrimental effects (Klüser et al., 2026).",
-    "Include breath support and resonance warm-ups, and the 'I'm excited' reappraisal (Brooks, 2014) before timed or on-camera reps.",
+    "Include breath support and warm, full voice warm-ups, and the 'I'm excited' reappraisal (Brooks, 2014) before timed or on-camera reps.",
     "Every day pairs solo practice with one live real-world micro-rep so skills transfer.",
     "Day 1 and Day 14 use the same everyday theme, both unrehearsed, and Day 14 is recorded before any review or rehearsal.",
     "Private by design: recordings and analysis stay on the device unless the user chooses to share."
@@ -78,7 +78,7 @@
     ]
   },
   "modes": {
-    "warmup": "Breath, resonance, face, or intention preparation.",
+    "warmup": "Breath, warm, full voice, face, or intention preparation.",
     "core": "The day's main skill practice, usually without recording.",
     "lab": "Recorded voice/camera rep with on-device feedback.",
     "review": "Watching recordings and scoring.",
@@ -109,7 +109,7 @@
       {
         "id": "pitchVariety",
         "label": "Pitch variety (optional)",
-        "how": "On-device pitch tracking of pitch range/variation.",
+        "how": "On-device pitch tracking of voice variety (high and low notes)/variation.",
         "interpretation": "More natural melody is generally linked with perceived charisma; optional metric."
       }
     ],
@@ -163,8 +163,8 @@
     {
       "day": 1,
       "phase": 1,
-      "title": "Your Day 1 Baseline",
-      "theme": "See where you start: an unrehearsed 60-second everyday story, scored fairly.",
+      "title": "Day 1: Easy Practice & Before Snapshot",
+      "theme": "Start with 3 quick no-recording reps, then capture an optional 30-second 'before' snapshot anytime in your first 3 days.",
       "skillFocus": [
         "baseline",
         "self-awareness",
@@ -174,45 +174,41 @@
       "blocks": [
         {
           "id": "d1-b1",
-          "title": "Welcome & Breath Warm-Up",
-          "minutes": 2,
+          "title": "Warm-Up & Easy Practice",
+          "minutes": 3,
           "mode": "warmup",
           "instructions": [
-            "Read this first: today's goal is an honest starting point, not a good performance. Nobody sees your recordings unless you choose to share them; video and audio stay on your device.",
-            "Breath & resonance warm-up: stand or sit tall with relaxed shoulders. Take 3 slow breaths in through the nose and let each one out on a long, easy 'sss' or 'fff' for as long as is comfortable. Then hum gently ('mmm') on a comfortable pitch, feeling the buzz on your lips, and slide the hum up and down a little. If you have a straw, hum or say 'voo' through it for 20–30 seconds (straw phonation). Finish with one supported sentence said slowly and clearly.",
-            "Set your phone at eye level, arm's length away, with your face and shoulders in frame and light in front of you."
+            "Everything stays on your phone — nothing is uploaded, and recording is always optional.",
+            "Take 3 slow breaths in through your nose and out on a gentle 'sss', then hum softly for 15 seconds to loosen your voice.",
+            "Try the 3 short practice examples below out loud (no recording) so your voice feels warmed up first."
           ],
           "recording": false
         },
         {
           "id": "d1-b2",
-          "title": "Unrehearsed 60-Second Baseline",
-          "minutes": 5,
+          "title": "Optional Before Snapshot (30s)",
+          "minutes": 3,
           "mode": "baseline",
           "instructions": [
-            "Do NOT prepare or rehearse. The prompt appears only when you tap Start, and you get one take.",
-            "Prompt (shown at start): \"Tell the story of a small, good moment from your past week or so — something that happened to you, what you did, and why it stuck with you.\"",
-            "Nerves reset (Brooks, 2014): if you feel nervous before a timed or on-camera rep, say out loud, \"I'm excited.\" Reframing anxiety as excitement helped people perform better than trying to calm down.",
-            "Tap Start and begin talking within about 5 seconds. Talk for about 60 seconds as if telling a friend. Stop when the timer ends. Save this recording as 'Day 1 Baseline'.",
-            "If you freeze, keep going anyway; freezing is part of an honest baseline."
+            "Keep it unrehearsed — it's your 'before' picture so you can hear how much calmer you sound later.",
+            "Audio-only is the default (video is optional). Not ready today? Tap 'Save for Day 2 or 3' — any take before Day 4 counts as your baseline.",
+            "If nerves pop up, say out loud: \"I'm excited.\" Then just talk for about 30 seconds like you're telling a friend."
           ],
           "recording": true,
           "recordingLabel": "Day 1 Baseline",
-          "prompt": "Tell the story of a small, good moment from your past week or so — something that happened to you, what you did, and why it stuck with you.",
+          "prompt": "Tell the story of a small, good moment from your past week — what happened, and why it stuck with you.",
           "promptReveal": "on_start",
           "unrehearsed": true,
-          "allowRetake": false
+          "allowRetake": true
         },
         {
           "id": "d1-b3",
-          "title": "Baseline Counts & Self-Check",
-          "minutes": 5,
+          "title": "Honest Self-Check",
+          "minutes": 4,
           "mode": "review",
           "instructions": [
-            "Watch your baseline once with sound. The app fills in what it can measure on-device: words per minute, filler words (um, uh, like, you know, so), and silent pauses longer than about 1 second. Correct any miscounts by hand.",
-            "Watch again with the sound muted. Rate 1–5: eye-contact feel (how often you looked into the lens, and how relaxed it looked) and warmth (smile, facial expression, friendliness).",
-            "General Charisma Inventory self-check, rate 1–5: presence in a room, ability to influence people, knowing how to lead a group, making people comfortable, smiling at people often, getting along with anyone. Note whether influence or affability is lower.",
-            "Optional: ask one trusted friend to rate warmth and eye contact 1–5 without telling them your scores."
+            "If you recorded your Before snapshot, play it back once below. The app shows what it can measure on-device: length, estimated pace, and calm pauses over 1 second.",
+            "Filler words and warmth aren't measured automatically on-device — just notice them yourself, then tap 3 quick ratings below."
           ],
           "recording": false,
           "capturesMetrics": true
@@ -223,8 +219,7 @@
           "minutes": 4,
           "mode": "live",
           "instructions": [
-            "Later today, in one everyday interaction (barista, coworker, neighbor, a match you're messaging in person), greet the person with eye contact and a genuine smile, and add one friendly sentence beyond the minimum.",
-            "Afterwards, note in one line how it felt and how they responded."
+            "Later today, in one everyday moment (barista, coworker, neighbor), greet someone with eye contact, a genuine smile, and one friendly extra sentence."
           ],
           "recording": false,
           "timing": "later_today"
@@ -232,17 +227,17 @@
       ],
       "quickMode5Min": {
         "totalMinutes": 5,
-        "note": "The baseline recording is the one thing worth keeping even on a busy day.",
+        "note": "Do one easy practice rep, then record your 30-second Before snapshot now or save it for Day 2 or 3.",
         "steps": [
           {
-            "title": "Quick warm-up",
+            "title": "Quick warm-up & 1 practice rep",
             "minutes": 1,
-            "instructions": "Two long 'sss' exhales and 20 seconds of gentle humming."
+            "instructions": "Two slow exhales, 15 seconds of gentle humming, and one out-loud practice example below."
           },
           {
-            "title": "Unrehearsed baseline",
+            "title": "Optional 30s Before snapshot",
             "minutes": 2,
-            "instructions": "Record the unrehearsed 60-second prompt once, no prep. Save as 'Day 1 Baseline'."
+            "instructions": "Record a quick 30-second unrehearsed take (audio-only by default), or save it for Day 2 or 3."
           },
           {
             "title": "Live micro-rep",
@@ -254,18 +249,18 @@
       "liveMicroRep": "Greet one person today with eye contact, a genuine smile, and one friendly sentence beyond the minimum.",
       "checkpoint": {
         "type": "baseline",
-        "prompt": "Tell the story of a small, good moment from your past week or so — something that happened to you, what you did, and why it stuck with you.",
+        "prompt": "Tell the story of a small, good moment from your past week — what happened, and why it stuck with you.",
         "promptTheme": "A small, good moment from your recent life",
         "unrehearsed": true,
         "metrics": [
-          "wordsPerMinute",
-          "fillerWordCount",
-          "silentPausesOver1s",
+          "durationSec",
+          "estimatedWpm",
+          "calmPausesOver1s",
+          "warmth_1to5",
           "eyeContactFeel_1to5",
-          "warmth_1to5"
+          "facialExpressivity_1to5"
         ],
-        "selfCheck": "General Charisma Inventory: 3 influence items + 3 affability items, each 1–5",
-        "optionalOutsideRater": true,
+        "selfCheck": "3 core self-ratings (Warmth, Presence/Eye-contact feel, Expressive comfort), each 1–5",
         "saveAs": "Day 1 Baseline"
       }
     },
@@ -287,7 +282,7 @@
           "minutes": 2,
           "mode": "warmup",
           "instructions": [
-            "Breath & resonance warm-up: stand or sit tall with relaxed shoulders. Take 3 slow breaths in through the nose and let each one out on a long, easy 'sss' or 'fff' for as long as is comfortable. Then hum gently ('mmm') on a comfortable pitch, feeling the buzz on your lips, and slide the hum up and down a little. If you have a straw, hum or say 'voo' through it for 20–30 seconds (straw phonation). Finish with one supported sentence said slowly and clearly.",
+            "Breath & warm-voice warm-up: stand or sit tall with relaxed shoulders. Take 3 slow breaths in through the nose and let each one out on a long, easy 'sss' or 'fff' for as long as is comfortable. Then hum gently ('mmm') on a comfortable pitch, feeling the buzz on your lips, and slide the hum up and down a little. Optional: hum softly through a drinking straw for 20 seconds to relax your voice, or just hum with closed lips. Finish with one supported sentence said slowly and clearly.",
             "Then stand with your weight balanced on both feet, shoulders relaxed, hands open and resting in front of you or at your sides."
           ],
           "recording": false
@@ -371,7 +366,7 @@
           "minutes": 2,
           "mode": "warmup",
           "instructions": [
-            "Breath & resonance warm-up: stand or sit tall with relaxed shoulders. Take 3 slow breaths in through the nose and let each one out on a long, easy 'sss' or 'fff' for as long as is comfortable. Then hum gently ('mmm') on a comfortable pitch, feeling the buzz on your lips, and slide the hum up and down a little. If you have a straw, hum or say 'voo' through it for 20–30 seconds (straw phonation). Finish with one supported sentence said slowly and clearly.",
+            "Breath & warm-voice warm-up: stand or sit tall with relaxed shoulders. Take 3 slow breaths in through the nose and let each one out on a long, easy 'sss' or 'fff' for as long as is comfortable. Then hum gently ('mmm') on a comfortable pitch, feeling the buzz on your lips, and slide the hum up and down a little. Optional: hum softly through a drinking straw for 20 seconds to relax your voice, or just hum with closed lips. Finish with one supported sentence said slowly and clearly.",
             "Look into the camera lens and hold a soft gaze for 10 seconds, three times. Let your eyes be relaxed, as if looking at a friend."
           ],
           "recording": false
@@ -458,7 +453,7 @@
           "minutes": 2,
           "mode": "warmup",
           "instructions": [
-            "Breath & resonance warm-up: stand or sit tall with relaxed shoulders. Take 3 slow breaths in through the nose and let each one out on a long, easy 'sss' or 'fff' for as long as is comfortable. Then hum gently ('mmm') on a comfortable pitch, feeling the buzz on your lips, and slide the hum up and down a little. If you have a straw, hum or say 'voo' through it for 20–30 seconds (straw phonation). Finish with one supported sentence said slowly and clearly.",
+            "Breath & warm-voice warm-up: stand or sit tall with relaxed shoulders. Take 3 slow breaths in through the nose and let each one out on a long, easy 'sss' or 'fff' for as long as is comfortable. Then hum gently ('mmm') on a comfortable pitch, feeling the buzz on your lips, and slide the hum up and down a little. Optional: hum softly through a drinking straw for 20 seconds to relax your voice, or just hum with closed lips. Finish with one supported sentence said slowly and clearly.",
             "In the front camera or a mirror, move through neutral, curiosity, delight, and warmth, holding each for about 8 seconds. Notice what your eyebrows, eyes, and mouth do."
           ],
           "recording": false
@@ -542,7 +537,7 @@
           "minutes": 2,
           "mode": "warmup",
           "instructions": [
-            "Breath & resonance warm-up: stand or sit tall with relaxed shoulders. Take 3 slow breaths in through the nose and let each one out on a long, easy 'sss' or 'fff' for as long as is comfortable. Then hum gently ('mmm') on a comfortable pitch, feeling the buzz on your lips, and slide the hum up and down a little. If you have a straw, hum or say 'voo' through it for 20–30 seconds (straw phonation). Finish with one supported sentence said slowly and clearly.",
+            "Breath & warm-voice warm-up: stand or sit tall with relaxed shoulders. Take 3 slow breaths in through the nose and let each one out on a long, easy 'sss' or 'fff' for as long as is comfortable. Then hum gently ('mmm') on a comfortable pitch, feeling the buzz on your lips, and slide the hum up and down a little. Optional: hum softly through a drinking straw for 20 seconds to relax your voice, or just hum with closed lips. Finish with one supported sentence said slowly and clearly.",
             "Sit still for 30 seconds and notice sounds around you without labeling them. This is practice in giving full attention."
           ],
           "recording": false
@@ -627,7 +622,7 @@
           "minutes": 2,
           "mode": "warmup",
           "instructions": [
-            "Breath & resonance warm-up: stand or sit tall with relaxed shoulders. Take 3 slow breaths in through the nose and let each one out on a long, easy 'sss' or 'fff' for as long as is comfortable. Then hum gently ('mmm') on a comfortable pitch, feeling the buzz on your lips, and slide the hum up and down a little. If you have a straw, hum or say 'voo' through it for 20–30 seconds (straw phonation). Finish with one supported sentence said slowly and clearly.",
+            "Breath & warm-voice warm-up: stand or sit tall with relaxed shoulders. Take 3 slow breaths in through the nose and let each one out on a long, easy 'sss' or 'fff' for as long as is comfortable. Then hum gently ('mmm') on a comfortable pitch, feeling the buzz on your lips, and slide the hum up and down a little. Optional: hum softly through a drinking straw for 20 seconds to relax your voice, or just hum with closed lips. Finish with one supported sentence said slowly and clearly.",
             "Say three questions aloud with a curious, rising-then-settling tone, so they sound interested rather than like an interview."
           ],
           "recording": false
@@ -712,7 +707,7 @@
           "minutes": 2,
           "mode": "warmup",
           "instructions": [
-            "Breath & resonance warm-up: stand or sit tall with relaxed shoulders. Take 3 slow breaths in through the nose and let each one out on a long, easy 'sss' or 'fff' for as long as is comfortable. Then hum gently ('mmm') on a comfortable pitch, feeling the buzz on your lips, and slide the hum up and down a little. If you have a straw, hum or say 'voo' through it for 20–30 seconds (straw phonation). Finish with one supported sentence said slowly and clearly.",
+            "Breath & warm-voice warm-up: stand or sit tall with relaxed shoulders. Take 3 slow breaths in through the nose and let each one out on a long, easy 'sss' or 'fff' for as long as is comfortable. Then hum gently ('mmm') on a comfortable pitch, feeling the buzz on your lips, and slide the hum up and down a little. Optional: hum softly through a drinking straw for 20 seconds to relax your voice, or just hum with closed lips. Finish with one supported sentence said slowly and clearly.",
             "Recall one thing from Days 2–6 that felt useful: grounded greeting, eye contact, genuine smile, listening, or follow-up questions."
           ],
           "recording": false
@@ -820,7 +815,7 @@
           "minutes": 2,
           "mode": "warmup",
           "instructions": [
-            "Breath & resonance warm-up: stand or sit tall with relaxed shoulders. Take 3 slow breaths in through the nose and let each one out on a long, easy 'sss' or 'fff' for as long as is comfortable. Then hum gently ('mmm') on a comfortable pitch, feeling the buzz on your lips, and slide the hum up and down a little. If you have a straw, hum or say 'voo' through it for 20–30 seconds (straw phonation). Finish with one supported sentence said slowly and clearly.",
+            "Breath & warm-voice warm-up: stand or sit tall with relaxed shoulders. Take 3 slow breaths in through the nose and let each one out on a long, easy 'sss' or 'fff' for as long as is comfortable. Then hum gently ('mmm') on a comfortable pitch, feeling the buzz on your lips, and slide the hum up and down a little. Optional: hum softly through a drinking straw for 20 seconds to relax your voice, or just hum with closed lips. Finish with one supported sentence said slowly and clearly.",
             "Think of three small moments from your life that are funny, surprising, or meaningful. Everyday is better than impressive."
           ],
           "recording": false
@@ -902,11 +897,11 @@
       "blocks": [
         {
           "id": "d9-b1",
-          "title": "Breath, Resonance & Melody Warm-Up",
+          "title": "Breath, warm, full voice & Melody Warm-Up",
           "minutes": 2,
           "mode": "warmup",
           "instructions": [
-            "Breath & resonance warm-up: stand or sit tall with relaxed shoulders. Take 3 slow breaths in through the nose and let each one out on a long, easy 'sss' or 'fff' for as long as is comfortable. Then hum gently ('mmm') on a comfortable pitch, feeling the buzz on your lips, and slide the hum up and down a little. If you have a straw, hum or say 'voo' through it for 20–30 seconds (straw phonation). Finish with one supported sentence said slowly and clearly.",
+            "Breath & warm-voice warm-up: stand or sit tall with relaxed shoulders. Take 3 slow breaths in through the nose and let each one out on a long, easy 'sss' or 'fff' for as long as is comfortable. Then hum gently ('mmm') on a comfortable pitch, feeling the buzz on your lips, and slide the hum up and down a little. Optional: hum softly through a drinking straw for 20 seconds to relax your voice, or just hum with closed lips. Finish with one supported sentence said slowly and clearly.",
             "Say \"Really?\" five ways: surprised, amused, doubtful, delighted, warm. Notice how much your pitch moves."
           ],
           "recording": false
@@ -997,7 +992,7 @@
           "minutes": 2,
           "mode": "warmup",
           "instructions": [
-            "Breath & resonance warm-up: stand or sit tall with relaxed shoulders. Take 3 slow breaths in through the nose and let each one out on a long, easy 'sss' or 'fff' for as long as is comfortable. Then hum gently ('mmm') on a comfortable pitch, feeling the buzz on your lips, and slide the hum up and down a little. If you have a straw, hum or say 'voo' through it for 20–30 seconds (straw phonation). Finish with one supported sentence said slowly and clearly.",
+            "Breath & warm-voice warm-up: stand or sit tall with relaxed shoulders. Take 3 slow breaths in through the nose and let each one out on a long, easy 'sss' or 'fff' for as long as is comfortable. Then hum gently ('mmm') on a comfortable pitch, feeling the buzz on your lips, and slide the hum up and down a little. Optional: hum softly through a drinking straw for 20 seconds to relax your voice, or just hum with closed lips. Finish with one supported sentence said slowly and clearly.",
             "Smile and say \"Oh, really?\" and \"Okay, that's impressive\" in a playful tone. Loosen your face and shoulders."
           ],
           "recording": false
@@ -1083,7 +1078,7 @@
           "minutes": 2,
           "mode": "warmup",
           "instructions": [
-            "Breath & resonance warm-up: stand or sit tall with relaxed shoulders. Take 3 slow breaths in through the nose and let each one out on a long, easy 'sss' or 'fff' for as long as is comfortable. Then hum gently ('mmm') on a comfortable pitch, feeling the buzz on your lips, and slide the hum up and down a little. If you have a straw, hum or say 'voo' through it for 20–30 seconds (straw phonation). Finish with one supported sentence said slowly and clearly.",
+            "Breath & warm-voice warm-up: stand or sit tall with relaxed shoulders. Take 3 slow breaths in through the nose and let each one out on a long, easy 'sss' or 'fff' for as long as is comfortable. Then hum gently ('mmm') on a comfortable pitch, feeling the buzz on your lips, and slide the hum up and down a little. Optional: hum softly through a drinking straw for 20 seconds to relax your voice, or just hum with closed lips. Finish with one supported sentence said slowly and clearly.",
             "Nerves reset (Brooks, 2014): if you feel nervous before a timed or on-camera rep, say out loud, \"I'm excited.\" Reframing anxiety as excitement helped people perform better than trying to calm down.",
             "Practice a calm reset: one slow breath, relaxed shoulders, soft eye contact."
           ],
@@ -1170,7 +1165,7 @@
           "minutes": 2,
           "mode": "warmup",
           "instructions": [
-            "Breath & resonance warm-up: stand or sit tall with relaxed shoulders. Take 3 slow breaths in through the nose and let each one out on a long, easy 'sss' or 'fff' for as long as is comfortable. Then hum gently ('mmm') on a comfortable pitch, feeling the buzz on your lips, and slide the hum up and down a little. If you have a straw, hum or say 'voo' through it for 20–30 seconds (straw phonation). Finish with one supported sentence said slowly and clearly.",
+            "Breath & warm-voice warm-up: stand or sit tall with relaxed shoulders. Take 3 slow breaths in through the nose and let each one out on a long, easy 'sss' or 'fff' for as long as is comfortable. Then hum gently ('mmm') on a comfortable pitch, feeling the buzz on your lips, and slide the hum up and down a little. Optional: hum softly through a drinking straw for 20 seconds to relax your voice, or just hum with closed lips. Finish with one supported sentence said slowly and clearly.",
             "Say one ordinary sentence (\"The weekend was busy\") and then make it vivid (\"The weekend flew by like a group chat that never stops\"). Notice the difference."
           ],
           "recording": false
@@ -1255,7 +1250,7 @@
           "minutes": 2,
           "mode": "warmup",
           "instructions": [
-            "Breath & resonance warm-up: stand or sit tall with relaxed shoulders. Take 3 slow breaths in through the nose and let each one out on a long, easy 'sss' or 'fff' for as long as is comfortable. Then hum gently ('mmm') on a comfortable pitch, feeling the buzz on your lips, and slide the hum up and down a little. If you have a straw, hum or say 'voo' through it for 20–30 seconds (straw phonation). Finish with one supported sentence said slowly and clearly.",
+            "Breath & warm-voice warm-up: stand or sit tall with relaxed shoulders. Take 3 slow breaths in through the nose and let each one out on a long, easy 'sss' or 'fff' for as long as is comfortable. Then hum gently ('mmm') on a comfortable pitch, feeling the buzz on your lips, and slide the hum up and down a little. Optional: hum softly through a drinking straw for 20 seconds to relax your voice, or just hum with closed lips. Finish with one supported sentence said slowly and clearly.",
             "Nerves reset (Brooks, 2014): if you feel nervous before a timed or on-camera rep, say out loud, \"I'm excited.\" Reframing anxiety as excitement helped people perform better than trying to calm down.",
             "Set an intention for conversations: 'Be warm, be curious, be myself.'"
           ],
@@ -1340,7 +1335,7 @@
           "mode": "warmup",
           "instructions": [
             "Important: do not watch your Day 1 video, review notes, or practice the prompt before recording. This keeps the comparison fair.",
-            "Breath & resonance warm-up: stand or sit tall with relaxed shoulders. Take 3 slow breaths in through the nose and let each one out on a long, easy 'sss' or 'fff' for as long as is comfortable. Then hum gently ('mmm') on a comfortable pitch, feeling the buzz on your lips, and slide the hum up and down a little. If you have a straw, hum or say 'voo' through it for 20–30 seconds (straw phonation). Finish with one supported sentence said slowly and clearly.",
+            "Breath & warm-voice warm-up: stand or sit tall with relaxed shoulders. Take 3 slow breaths in through the nose and let each one out on a long, easy 'sss' or 'fff' for as long as is comfortable. Then hum gently ('mmm') on a comfortable pitch, feeling the buzz on your lips, and slide the hum up and down a little. Optional: hum softly through a drinking straw for 20 seconds to relax your voice, or just hum with closed lips. Finish with one supported sentence said slowly and clearly.",
             "Set your phone up the same way as Day 1: eye level, arm's length, face and shoulders in frame, light in front."
           ],
           "recording": false

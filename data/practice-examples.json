@@ -1,0 +1,864 @@
+{
+  "version": 1,
+  "totalGroups": 37,
+  "totalExamples": 75,
+  "groups": [
+    {
+      "key": "day-1",
+      "source": "sprint",
+      "number": 1,
+      "title": "Day 1: Low-Stakes Warm-Up Practice",
+      "examples": [
+        {
+          "id": "p-d1-1",
+          "pictureThis": "You walk up to a coffee counter and your brain tries to say 'hi' and 'oat latte' at the same time, producing 'hoat.'",
+          "prompt": "Greet a barista or neighbor with one extra friendly line.",
+          "stiff": "Hi. Medium drip. Thanks.",
+          "natural": "Hey, how's your morning going? Could I get a medium drip? Appreciate it.",
+          "sayAloud": "Say the natural line out loud once — slow enough to hear a smile in your voice."
+        },
+        {
+          "id": "p-d1-2",
+          "pictureThis": "Someone asks 'How was your week?' and your mind suddenly erases the last seven days like a corrupted hard drive.",
+          "prompt": "Share one tiny good moment from your week in two sentences.",
+          "stiff": "It was fine. Just work, you know. Nothing crazy.",
+          "natural": "Pretty good — I finally tried that taco truck on the corner and it was way better than it had any right to be. Made my whole Thursday.",
+          "sayAloud": "Say one small good thing from your own week out loud in two sentences (no recording)."
+        },
+        {
+          "id": "p-d1-3",
+          "pictureThis": "You pause for half a second mid-sentence and immediately panic like the silence is going to swallow the room.",
+          "prompt": "Finish a simple answer and let a one-second pause sit.",
+          "model": "Honestly, I'm just glad the weather finally cooled down. [1-second pause] How's your week been treating you?",
+          "sayAloud": "Say the model line out loud and actually count 'one' in your head during the pause."
+        }
+      ]
+    },
+    {
+      "key": "day-2",
+      "source": "sprint",
+      "number": 2,
+      "title": "Day 2: Calm Presence & First Impressions",
+      "examples": [
+        {
+          "id": "p-d2-1",
+          "pictureThis": "You enter a room and immediately speed-walk like you're late to diffuse a bomb, even though you're just grabbing a seat.",
+          "prompt": "Introduce yourself to someone new at a casual gathering.",
+          "stiff": "Hi-I'm-Alex-sorry-I'm-late-nice-to-meet-you!",
+          "natural": "[Drop shoulders, exhale] Hey, I'm Alex. Good to meet you — how do you know Jordan?",
+          "sayAloud": "Exhale first, drop your shoulders, and say the natural greeting out loud once."
+        },
+        {
+          "id": "p-d2-2",
+          "pictureThis": "You shake someone's hand while already looking over their shoulder for snacks.",
+          "prompt": "Give a calm 5-second arrival greeting with steady attention.",
+          "model": "Hey, glad we finally caught up. Take your time — I just got here too.",
+          "sayAloud": "Look at one fixed spot at eye level and say that line out loud without rushing."
+        }
+      ]
+    },
+    {
+      "key": "day-3",
+      "source": "sprint",
+      "number": 3,
+      "title": "Day 3: Warm Eye Contact",
+      "examples": [
+        {
+          "id": "p-d3-1",
+          "pictureThis": "You try to hold eye contact and accidentally lock in like a security camera tracking a suspicious raccoon.",
+          "prompt": "Hold warm eye contact for one sentence, then glance away naturally.",
+          "stiff": "Staring without blinking while saying: 'So tell me about your weekend.'",
+          "natural": "Soft eyes, small nod: 'So how was your weekend?' [brief relaxed glance to the side, then back].",
+          "sayAloud": "Pick a spot at eye level, soften your eyes, and ask the natural question out loud once."
+        },
+        {
+          "id": "p-d3-2",
+          "pictureThis": "You finish a sentence and immediately dart your eyes to the floor as if you dropped a contact lens.",
+          "prompt": "Hold your gaze for half a beat after your last word.",
+          "model": "That actually sounds like a blast — I'd love to check it out sometime. [hold a warm half-second smile]",
+          "sayAloud": "Say the line out loud and stay looking forward for one calm beat after 'sometime.'"
+        }
+      ]
+    },
+    {
+      "key": "day-4",
+      "source": "sprint",
+      "number": 4,
+      "title": "Day 4: Expressive Face & Genuine Warmth",
+      "examples": [
+        {
+          "id": "p-d4-1",
+          "pictureThis": "You feel genuinely happy to see someone, while your face stays set to 'DMV passport photo.'",
+          "prompt": "React warmly when a friend shares good news.",
+          "stiff": "Oh, cool. Good for you. That's nice.",
+          "natural": "[Eyebrows lift, real smile] No way — you actually got it! How are you celebrating?",
+          "sayAloud": "Let your eyebrows lift slightly as you say the natural reaction out loud once."
+        },
+        {
+          "id": "p-d4-2",
+          "pictureThis": "You flash an instant 100-watt grin the microsecond you see someone, like a game-show host.",
+          "prompt": "Use the half-beat flooding smile when greeting someone.",
+          "model": "[Look for half a second, then let a warm smile arrive] Hey — really glad you made it.",
+          "sayAloud": "Pause half a beat, let the smile arrive naturally, and say the line out loud."
+        }
+      ]
+    },
+    {
+      "key": "day-5",
+      "source": "sprint",
+      "number": 5,
+      "title": "Day 5: Deep Listening",
+      "examples": [
+        {
+          "id": "p-d5-1",
+          "pictureThis": "Someone finishes a story and you immediately jump in with your own louder story like it's a relay race.",
+          "prompt": "Reflect back what you heard before adding your own take.",
+          "stiff": "Oh yeah, my cousin had a way crazier flight delay last year — listen to this...",
+          "natural": "Six hours stuck on the tarmac? That sounds brutal. Did you at least get a decent meal out of it?",
+          "sayAloud": "Say the natural reply out loud, letting the last question sound genuinely curious."
+        },
+        {
+          "id": "p-d5-2",
+          "pictureThis": "You nod so fast while someone talks that you look like a dashboard bobblehead on a bumpy road.",
+          "prompt": "Give a calm, slow listening cue and a short echo.",
+          "model": "Wait, so you built the whole thing in one weekend? That's seriously impressive.",
+          "sayAloud": "Slow your nod down to once, pause half a second, and say the model line out loud."
+        }
+      ]
+    },
+    {
+      "key": "day-6",
+      "source": "sprint",
+      "number": 6,
+      "title": "Day 6: Follow-Up Questions That Spark Chemistry",
+      "examples": [
+        {
+          "id": "p-d6-1",
+          "pictureThis": "You ask five unrelated questions in a row until the coffee chat starts feeling like a border crossing.",
+          "prompt": "Follow the thread they just handed you instead of switching topics.",
+          "stiff": "Nice. So what do you do for work? Do you have siblings? Where'd you grow up?",
+          "natural": "You mentioned you just started pottery — what's been the hardest part so far, the wheel or keeping it from collapsing?",
+          "sayAloud": "Say the natural follow-up out loud once with a curious, light tone."
+        },
+        {
+          "id": "p-d6-2",
+          "pictureThis": "They say 'I just got back from Austin' and you reply 'Cool' and let the conversation flatline.",
+          "prompt": "Ask a feeling-or-highlight follow-up.",
+          "model": "Nice — what was the one spot or moment from Austin that you'd actually go back for?",
+          "sayAloud": "Ask that question out loud once, pausing at the end so it feels unhurried."
+        }
+      ]
+    },
+    {
+      "key": "day-7",
+      "source": "sprint",
+      "number": 7,
+      "title": "Day 7: Week 1 Checkpoint Warm-Up",
+      "examples": [
+        {
+          "id": "p-d7-1",
+          "pictureThis": "You're about to tell a quick story and your brain starts listing every minor detail since 2019.",
+          "prompt": "Warm up your voice on a separate everyday topic (keep the checkpoint prompt unrehearsed).",
+          "stiff": "So first I woke up at 7:15, well actually 7:22, and then I looked for my keys...",
+          "natural": "I walked out the door convinced I was early — right up until I realized I was still wearing house slippers.",
+          "sayAloud": "Say the natural two-line opener out loud once to loosen up before your checkpoint."
+        },
+        {
+          "id": "p-d7-2",
+          "pictureThis": "You feel butterflies before hitting record and try to force yourself to 'calm down,' which only makes them louder.",
+          "prompt": "Use the quick nerves reset before speaking.",
+          "model": "I'm excited to see how much steadier I sound after Week 1.",
+          "sayAloud": "Say that line out loud once, take one slow exhale, and keep your voice easy."
+        }
+      ]
+    },
+    {
+      "key": "day-8",
+      "source": "sprint",
+      "number": 8,
+      "title": "Day 8: The 30-Second Conversational Story",
+      "examples": [
+        {
+          "id": "p-d8-1",
+          "pictureThis": "You start a 30-second story and three minutes later you're explaining your uncle's zoning permit.",
+          "prompt": "Tell a tiny story in 3 beats: setup, twist, feeling.",
+          "stiff": "So I went to this restaurant, it's near 4th Street, well actually 5th, and we waited, and the food was okay.",
+          "natural": "I walked into a tiny noodle shop thinking I'd grab a quick lunch. The chef handed me a bowl I didn't order and said 'trust me.' Best meal I've had all month.",
+          "sayAloud": "Say the natural 3-beat story out loud once — pause half a second before 'Best meal.'"
+        },
+        {
+          "id": "p-d8-2",
+          "pictureThis": "You finish your story and trail off with '...so yeah, anyway, that was it' like you're apologizing for speaking.",
+          "prompt": "Land the ending cleanly and hand the floor back.",
+          "model": "Honestly, it reminded me how nice it is to be surprised. Have you had a random win like that lately?",
+          "sayAloud": "Say the landing line out loud with a steady downward tone at the end of 'surprised.'"
+        }
+      ]
+    },
+    {
+      "key": "day-9",
+      "source": "sprint",
+      "number": 9,
+      "title": "Day 9: Vocal Variety & Calm Pauses",
+      "examples": [
+        {
+          "id": "p-d9-1",
+          "pictureThis": "You deliver an exciting story in the exact same flat tone an airplane pilot uses to announce cruising altitude.",
+          "prompt": "Contrast two paces in one short line: lively setup, slower punchline.",
+          "stiff": "And then the dog stole the whole sandwich off the table and ran down the block.",
+          "natural": "I turned around for two seconds — [pause] — and the dog was already halfway down the block with my entire sandwich.",
+          "sayAloud": "Say the natural line out loud, actually pausing for one full second before 'and the dog.'"
+        },
+        {
+          "id": "p-d9-2",
+          "pictureThis": "Every sentence you say goes up at the end like you're asking permission to exist?",
+          "prompt": "Land a friendly opinion with a calm downward ending.",
+          "model": "Honestly, Saturday morning coffee beats Friday night every time.",
+          "sayAloud": "Say that sentence out loud and let your voice settle gently downward on 'time.'"
+        }
+      ]
+    },
+    {
+      "key": "day-10",
+      "source": "sprint",
+      "number": 10,
+      "title": "Day 10: Playful Banter & Light Humor",
+      "examples": [
+        {
+          "id": "p-d10-1",
+          "pictureThis": "Someone makes a light joke and you answer it with a serious Wikipedia fact-check.",
+          "prompt": "Play along with a light exaggeration instead of taking it literally.",
+          "stiff": "Well technically I only drink two cups of coffee a day, which is within normal limits.",
+          "natural": "Guilty — I'm basically 60 percent espresso at this point. What's your fuel of choice?",
+          "sayAloud": "Say the playful reply out loud with a small grin so the warmth comes through."
+        },
+        {
+          "id": "p-d10-2",
+          "pictureThis": "You try to tease someone and it lands a little too sharp because your face is dead serious.",
+          "prompt": "Deliver warm teasing with a smile and a soft landing.",
+          "model": "Wait, you put pineapple on pizza? Brave move admitting that on a first hangout — I respect the confidence.",
+          "sayAloud": "Say that line out loud, smiling right before 'I respect the confidence.'"
+        }
+      ]
+    },
+    {
+      "key": "day-11",
+      "source": "sprint",
+      "number": 11,
+      "title": "Day 11: Handling Awkward Moments",
+      "examples": [
+        {
+          "id": "p-d11-1",
+          "pictureThis": "You forget someone's name three seconds after they say it, and start calling them 'buddy' like a 1950s sitcom dad.",
+          "prompt": "Own a forgotten name calmly and warmly.",
+          "stiff": "Oh gosh I'm so sorry, I'm literally the worst with names, I'm such an idiot...",
+          "natural": "I'm blanking on your name for a second — remind me so I actually lock it in this time?",
+          "sayAloud": "Say the calm recovery out loud once — notice how easy it feels without over-apologizing."
+        },
+        {
+          "id": "p-d11-2",
+          "pictureThis": "A 4-second silence hits and both of you suddenly stare intensely at a houseplant.",
+          "prompt": "Name the pause lightly and pivot to something easy.",
+          "model": "I love a good quiet moment. So — what's been the highlight of your week so far?",
+          "sayAloud": "Say that out loud without rushing the first sentence."
+        }
+      ]
+    },
+    {
+      "key": "day-12",
+      "source": "sprint",
+      "number": 12,
+      "title": "Day 12: Say It Memorably",
+      "examples": [
+        {
+          "id": "p-d12-1",
+          "pictureThis": "You explain what you're working on using five buzzwords and watch their eyes gently glaze over.",
+          "prompt": "Use a simple contrast ('not X, it's Y') to make a point stick.",
+          "stiff": "I'm trying to optimize my daily routine for better holistic wellness outcomes.",
+          "natural": "It's not about waking up at 5 a.m. — it's just having twenty quiet minutes before the phone starts buzzing.",
+          "sayAloud": "Say the contrast line out loud, pausing briefly on the dash."
+        },
+        {
+          "id": "p-d12-2",
+          "pictureThis": "You list seven reasons why a place is great and nobody remembers a single one.",
+          "prompt": "Use a clean rule of three.",
+          "model": "Great coffee, quiet booths, and zero rush — that's my kind of spot.",
+          "sayAloud": "Say the three items out loud with a tiny beat between each one."
+        }
+      ]
+    },
+    {
+      "key": "day-13",
+      "source": "sprint",
+      "number": 13,
+      "title": "Day 13: Putting It Together",
+      "examples": [
+        {
+          "id": "p-d13-1",
+          "pictureThis": "You're juggling greeting, listening, and a follow-up question all at once like a nervous circus performer.",
+          "prompt": "Run a smooth 3-step flow: warm opener → short share → curious question.",
+          "model": "Hey, good to see you! I just escaped a pretty hectic morning, so a coffee sounds amazing. How's your day treating you so far?",
+          "sayAloud": "Say the whole 3-step flow out loud once at a relaxed pace."
+        },
+        {
+          "id": "p-d13-2",
+          "pictureThis": "A great chat is winding down and you hover awkwardly for 90 seconds trying to invent an exit.",
+          "prompt": "Close a conversation with warmth and clarity.",
+          "stiff": "Well, uh, I guess I should probably maybe go soon...",
+          "natural": "I've really enjoyed talking with you — I've got to run, but let's definitely pick this up next week.",
+          "sayAloud": "Say the warm exit out loud once with a smile."
+        }
+      ]
+    },
+    {
+      "key": "day-14",
+      "source": "sprint",
+      "number": 14,
+      "title": "Day 14: Final Proof Warm-Up",
+      "examples": [
+        {
+          "id": "p-d14-1",
+          "pictureThis": "It's Day 14 and you suddenly feel like you need to deliver a TED Talk instead of just sounding like a calm, warm human.",
+          "prompt": "Loosen up on a tiny everyday sentence (keep the Day 14 prompt unrehearsed).",
+          "stiff": "Good evening. Today I would like to present a meaningful reflection on my recent week.",
+          "natural": "Funny thing happened yesterday — I finally slowed down enough to enjoy my own coffee.",
+          "sayAloud": "Say the natural line out loud once — conversational, not performative."
+        },
+        {
+          "id": "p-d14-2",
+          "pictureThis": "You notice your shoulders crept up near your ears right before your final take.",
+          "prompt": "Reset posture, breath, and a calm pace in one sentence.",
+          "model": "[Slow exhale] One steady breath, easy pace, and a real smile.",
+          "sayAloud": "Take one slow 4-second inhale, 6-second exhale, and say the line out loud."
+        }
+      ]
+    },
+    {
+      "key": "day-15",
+      "source": "level2",
+      "number": 15,
+      "title": "Day 15: Three-Beat Story Arcs",
+      "examples": [
+        {
+          "id": "p-d15-1",
+          "pictureThis": "You tell a funny story and accidentally give away the punchline in the very first sentence.",
+          "prompt": "Hold the turn for beat 2: normal scene → unexpected turn → quick takeaway.",
+          "stiff": "So I locked myself out in my socks, which happened because I went to grab the mail.",
+          "natural": "I stepped outside for ten seconds to grab the mail. The door clicked shut behind me — and I was wearing mismatched socks. Best way to meet your neighbors, apparently.",
+          "sayAloud": "Say the natural 3-beat arc out loud, pausing right before 'and I was wearing mismatched socks.'"
+        },
+        {
+          "id": "p-d15-2",
+          "pictureThis": "You rush past the best part of your story because you're worried about taking up airtime.",
+          "prompt": "Slow down just 15% on the turning point.",
+          "model": "Everyone assumed the reservation was lost — [slow down] — until the host walked over and seated us at the chef's counter.",
+          "sayAloud": "Say that line out loud and deliberately slow down after the pause."
+        }
+      ]
+    },
+    {
+      "key": "day-16",
+      "source": "level2",
+      "number": 16,
+      "title": "Day 16: Callbacks & Running Threads",
+      "examples": [
+        {
+          "id": "p-d16-1",
+          "pictureThis": "Someone mentioned their mischievous golden retriever ten minutes ago, and you bring it back at the perfect moment.",
+          "prompt": "Tie a new comment back to something they shared earlier.",
+          "stiff": "Oh, cool. That sounds fun.",
+          "natural": "Wait — does the golden retriever approve of this weekend plan, or is he going to stage another shoe heist?",
+          "sayAloud": "Say the callback out loud with a warm grin."
+        },
+        {
+          "id": "p-d16-2",
+          "pictureThis": "You try to force an inside joke that wasn't really a joke and everyone blinks politely.",
+          "prompt": "Keep a callback light, specific, and affectionate.",
+          "model": "Okay, that officially beats your 'worst airport sandwich' story from earlier.",
+          "sayAloud": "Say that line out loud lightly, as a passing smile rather than a big performance."
+        }
+      ]
+    },
+    {
+      "key": "day-17",
+      "source": "level2",
+      "number": 17,
+      "title": "Day 17: Holding Attention in a Group",
+      "examples": [
+        {
+          "id": "p-d17-1",
+          "pictureThis": "You're talking to a group of four people, but you only look at the one friend you already know.",
+          "prompt": "Land one phrase per person as you share a quick thought.",
+          "model": "I tried that new place last night [look left] — the patio is awesome [look center] — and the music isn't so loud you have to shout [look right].",
+          "sayAloud": "Pick three spots in front of you and say each phrase to a different spot."
+        },
+        {
+          "id": "p-d17-2",
+          "pictureThis": "Someone talks over you mid-sentence and you either shrink away or shout louder.",
+          "prompt": "Pause calmly and invite the quieter person in.",
+          "stiff": "Oh, never mind, it wasn't important anyway.",
+          "natural": "Hold that thought — Maya, you looked like you had a take on that too. What were you thinking?",
+          "sayAloud": "Say the group-bridge line out loud with an easy, steady voice."
+        }
+      ]
+    },
+    {
+      "key": "day-18",
+      "source": "level2",
+      "number": 18,
+      "title": "Day 18: Playful Banter & Warm Teasing",
+      "examples": [
+        {
+          "id": "p-d18-1",
+          "pictureThis": "You land a playful line and immediately explain the joke three times until it evaporates.",
+          "prompt": "Drop one light line and let a half-beat smile do the work.",
+          "stiff": "Haha, I'm just kidding though, I don't actually think you're slow, just joking!",
+          "natural": "Showing up only five minutes late? Careful, you're going to ruin your reputation. [warm smile]",
+          "sayAloud": "Say the natural line out loud and stop talking right after 'reputation.'"
+        },
+        {
+          "id": "p-d18-2",
+          "pictureThis": "Someone playfully teases you and you go stiff and defensive.",
+          "prompt": "Agree and playfully amplify instead of defending.",
+          "model": "Fair point — I definitely over-research restaurants like I'm planning a moon landing.",
+          "sayAloud": "Say that self-aware reply out loud with relaxed shoulders."
+        }
+      ]
+    },
+    {
+      "key": "day-19",
+      "source": "level2",
+      "number": 19,
+      "title": "Day 19: Recovering From Awkwardness",
+      "examples": [
+        {
+          "id": "p-d19-1",
+          "pictureThis": "You go in for a fist bump while they go for a handshake and you end up awkwardly holding their fist like a gearshift.",
+          "prompt": "Laugh it off in one calm sentence and move on.",
+          "stiff": "Oh my god, that was so awkward, why did I do that?!",
+          "natural": "Classic paper-beats-rock greeting. Good to see you — how've you been?",
+          "sayAloud": "Say the unbothered recovery out loud once, smiling."
+        },
+        {
+          "id": "p-d19-2",
+          "pictureThis": "You mispronounce a word mid-sentence and feel your ears turn neon red.",
+          "prompt": "Correct cleanly in two words and keep your rhythm.",
+          "model": "— or rather, 'specifically' — anyway, the main thing that stood out was...",
+          "sayAloud": "Say that smooth mid-sentence correction out loud without speeding up."
+        }
+      ]
+    },
+    {
+      "key": "day-20",
+      "source": "level2",
+      "number": 20,
+      "title": "Day 20: Reading the Room & Pacing",
+      "examples": [
+        {
+          "id": "p-d20-1",
+          "pictureThis": "Everyone at the table is winding down quietly and you burst in at stadium-announcer volume.",
+          "prompt": "Match a calm room first, then gently lift the energy.",
+          "stiff": "HEY EVERYONE! WHAT'S THE MOVE TONIGHT?!",
+          "natural": "[Lower volume, slower pace] Hey, nice to catch a breath for a minute. How's everyone holding up?",
+          "sayAloud": "Say the natural line out loud at a relaxed, café-table volume."
+        },
+        {
+          "id": "p-d20-2",
+          "pictureThis": "The energy in a chat is lively and fast, and you shift cleanly from upbeat banter to a genuine moment.",
+          "prompt": "Practice two gears: lively first sentence, slower second sentence.",
+          "model": "Yeah, that trip was total chaos from start to finish! [slow down] Honestly though, it's the one I still laugh about most.",
+          "sayAloud": "Say both sentences out loud and feel the gear-shift after the pause."
+        }
+      ]
+    },
+    {
+      "key": "day-21",
+      "source": "level2",
+      "number": 21,
+      "title": "Day 21: Status Flexibility & Ease",
+      "examples": [
+        {
+          "id": "p-d21-1",
+          "pictureThis": "You're around impressive people and either shrink into the wallpaper or start name-dropping like a nervous resume.",
+          "prompt": "Hold relaxed posture and give a genuine compliment without shrinking.",
+          "stiff": "Oh, I'm nobody special, I just do a little side stuff, nothing like what you do.",
+          "natural": "I really liked how you broke that problem down. I'm building something smaller in that space too — curious what surprised you most.",
+          "sayAloud": "Say the grounded line out loud with an open chest and steady pace."
+        },
+        {
+          "id": "p-d21-2",
+          "pictureThis": "Someone compliments you and you swat it away like a mosquito.",
+          "prompt": "Receive a compliment cleanly in one beat.",
+          "model": "Thank you — I really appreciate that. I put a lot of care into it.",
+          "sayAloud": "Say that out loud once without adding 'oh, it was nothing.'"
+        }
+      ]
+    },
+    {
+      "key": "day-22",
+      "source": "level2",
+      "number": 22,
+      "title": "Day 22: Mid-Level Field Challenge",
+      "examples": [
+        {
+          "id": "p-d22-1",
+          "pictureThis": "You want to leave an event on a high note, instead of staying twenty minutes past your social battery.",
+          "prompt": "Deliver a warm, memorable exit that names one real detail.",
+          "stiff": "Okay bye everyone, gotta go!",
+          "natural": "I'm glad I caught you tonight — good luck with the half-marathon Sunday. Text me how it goes!",
+          "sayAloud": "Say the warm exit out loud once at an unhurried pace."
+        },
+        {
+          "id": "p-d22-2",
+          "pictureThis": "You're introducing two people who don't know each other and freeze on what to say.",
+          "prompt": "Connect two people with one shared hook.",
+          "model": "Sam, meet Jordan — you two are actually the only people I know who love both bad sci-fi movies and good ramen.",
+          "sayAloud": "Say that introduction out loud once with a smile."
+        }
+      ]
+    },
+    {
+      "key": "day-23",
+      "source": "level2",
+      "number": 23,
+      "title": "Day 23: Presence Under Pressure",
+      "examples": [
+        {
+          "id": "p-d23-1",
+          "pictureThis": "Someone puts you on the spot with a tough question and your mouth starts running at 200 WPM before your brain catches up.",
+          "prompt": "Buy two calm seconds before answering.",
+          "stiff": "Um, well, so basically, I mean, yeah, what I was thinking was...",
+          "natural": "[1-second breath] Good question. The short answer is we're testing two options this week and picking the simpler one Friday.",
+          "sayAloud": "Take a quiet 1-second breath, then say the natural answer out loud."
+        },
+        {
+          "id": "p-d23-2",
+          "pictureThis": "You don't know an answer and feel tempted to bluff your way through a fog of jargon.",
+          "prompt": "Admit what you don't know with calm authority.",
+          "model": "I don't have the exact number in front of me — I'll check right after this and send it over by three.",
+          "sayAloud": "Say that line out loud with a steady, downward ending."
+        }
+      ]
+    },
+    {
+      "key": "day-24",
+      "source": "level2",
+      "number": 24,
+      "title": "Day 24: Disagreeing Without Friction",
+      "examples": [
+        {
+          "id": "p-d24-1",
+          "pictureThis": "You disagree with a friend or coworker and either say 'You're wrong' or smile silently while screaming internally.",
+          "prompt": "Validate their angle first, then state yours plainly.",
+          "stiff": "No, that's a bad idea and it's going to take way too long.",
+          "natural": "I see why that option feels safer. My worry is the timeline — what if we test a smaller version first?",
+          "sayAloud": "Say the natural disagreement out loud in a calm, collaborative tone."
+        },
+        {
+          "id": "p-d24-2",
+          "pictureThis": "You need to say no to an invite without writing a three-paragraph legal excuse.",
+          "prompt": "Say no warmly and cleanly in two sentences.",
+          "model": "Thanks for thinking of me — I'm going to sit this one out to recharge, but let's grab coffee next week.",
+          "sayAloud": "Say that warm 'no' out loud once without adding extra excuses."
+        }
+      ]
+    },
+    {
+      "key": "day-25",
+      "source": "level2",
+      "number": 25,
+      "title": "Day 25: Warm Leadership & Framing",
+      "examples": [
+        {
+          "id": "p-d25-1",
+          "pictureThis": "You pitch an idea starting with 45 seconds of backstory while everyone checks their watches.",
+          "prompt": "Frame an idea in 3 crisp beats: problem, simple fix, why it helps.",
+          "stiff": "So back in March we were talking about maybe rethinking how we coordinate things...",
+          "natural": "Right now everyone's guessing which plan is final. If we put one short recap in the chat every Friday, nobody has to hunt for it.",
+          "sayAloud": "Say the 2-sentence framing out loud with a clear pause between sentences."
+        },
+        {
+          "id": "p-d25-2",
+          "pictureThis": "A group can't decide where to eat and enters minute twelve of 'I'm fine with whatever.'",
+          "prompt": "Lead warmly by offering two concrete choices.",
+          "model": "Let's make it easy — how about either the Thai spot around the corner or tacos on the patio? Which sounds better?",
+          "sayAloud": "Say that out loud with friendly decisiveness."
+        }
+      ]
+    },
+    {
+      "key": "day-26",
+      "source": "level2",
+      "number": 26,
+      "title": "Day 26: Deepening 1-on-1 Chemistry",
+      "examples": [
+        {
+          "id": "p-d26-1",
+          "pictureThis": "A 1-on-1 chat stays stuck on weather and traffic like two polite strangers in an elevator.",
+          "prompt": "Nudge one rung deeper with a warm, low-pressure question.",
+          "stiff": "So... do you like living here? Crazy rain lately, huh?",
+          "natural": "What's something you've been unexpectedly into lately — the kind of thing you lose track of time doing?",
+          "sayAloud": "Say the deeper question out loud a touch slower and softer than small talk."
+        },
+        {
+          "id": "p-d26-2",
+          "pictureThis": "They share something real and you immediately pivot to a joke because the warmth feels vulnerable.",
+          "prompt": "Stay with the moment for one beat before replying.",
+          "model": "[Warm pause] That actually takes a lot of guts to switch gears like that. What made you decide to go for it?",
+          "sayAloud": "Hold a full one-second pause, then say the reply out loud gently."
+        }
+      ]
+    },
+    {
+      "key": "day-27",
+      "source": "level2",
+      "number": 27,
+      "title": "Day 27: Crisp 20-Second Introductions",
+      "examples": [
+        {
+          "id": "p-d27-1",
+          "pictureThis": "Someone asks 'So what do you do?' and you either say one word ('Finance') or recite your entire LinkedIn history.",
+          "prompt": "Give a human, 2-sentence intro with a built-in hook.",
+          "stiff": "I work in healthcare operations. It's pretty busy.",
+          "natural": "I'm a pharmacist by day, and outside of work I'm planning a spring trip through Southeast Asia — which mostly means I'm obsessed with street-food maps right now.",
+          "sayAloud": "Say a 2-sentence version about your own life out loud once (job or focus + one fun hook)."
+        },
+        {
+          "id": "p-d27-2",
+          "pictureThis": "You finish your intro and stare silently instead of tossing the ball back.",
+          "prompt": "End your intro with an easy handoff.",
+          "model": "...so that's been keeping me busy. What's been taking up most of your energy lately?",
+          "sayAloud": "Say the handoff line out loud with an open, curious tone."
+        }
+      ]
+    },
+    {
+      "key": "day-28",
+      "source": "level2",
+      "number": 28,
+      "title": "Day 28: Listening Between the Lines",
+      "examples": [
+        {
+          "id": "p-d28-1",
+          "pictureThis": "A friend says 'Yeah, the new job is fine, totally fine' while looking like they just survived a marathon.",
+          "prompt": "Name the feeling gently without pushing.",
+          "stiff": "Oh awesome, glad it's going great!",
+          "natural": "Sounds like it's been a lot to carry lately — how are you actually holding up?",
+          "sayAloud": "Say the gentle check-in out loud with a warm, unhurried voice."
+        },
+        {
+          "id": "p-d28-2",
+          "pictureThis": "Someone vents for two minutes and you immediately hand them a 5-step spreadsheet of advice.",
+          "prompt": "Paraphrase first and ask what they want.",
+          "model": "That sounds genuinely frustrating. Do you want to just vent for a minute, or brainstorm ideas?",
+          "sayAloud": "Say that line out loud slowly so it feels supportive, not clinical."
+        }
+      ]
+    },
+    {
+      "key": "day-29",
+      "source": "level2",
+      "number": 29,
+      "title": "Day 29: Real-World Mastery Warm-Up",
+      "examples": [
+        {
+          "id": "p-d29-1",
+          "pictureThis": "You're about to talk freely for a minute and try to script every word in your head first.",
+          "prompt": "Start with one honest observation and let the next sentence follow naturally.",
+          "model": "One thing I've noticed over the last month is how much easier conversations get when I stop trying to sound clever and just stay curious.",
+          "sayAloud": "Say one honest sentence of your own out loud — no script, just steady pace."
+        },
+        {
+          "id": "p-d29-2",
+          "pictureThis": "You lose your train of thought mid-story and freeze.",
+          "prompt": "Bridge a blank moment smoothly.",
+          "model": "— anyway, the real point is how relaxed the whole evening felt.",
+          "sayAloud": "Say that smooth bridge out loud without speeding up."
+        }
+      ]
+    },
+    {
+      "key": "day-30",
+      "source": "level2",
+      "number": 30,
+      "title": "Day 30: Level 2 Checkpoint Warm-Up",
+      "examples": [
+        {
+          "id": "p-d30-1",
+          "pictureThis": "You're ready for your Day 30 take and want to bring everything you've practiced without sounding rehearsed.",
+          "prompt": "Warm up on one short everyday thought (keep the Day 30 prompt unrehearsed).",
+          "model": "Thirty days of tiny reps adds up faster than you think — especially the calm pauses.",
+          "sayAloud": "Say that line out loud once, drop your shoulders, and smile gently."
+        },
+        {
+          "id": "p-d30-2",
+          "pictureThis": "You take a breath and remind yourself you're just talking to a friend, not auditioning.",
+          "prompt": "One calm exhale and a grounded opener.",
+          "model": "Alright — one steady breath, easy pace, let's tell it like I'm talking to a friend.",
+          "sayAloud": "Exhale slowly and say the line out loud once before your checkpoint."
+        }
+      ]
+    },
+    {
+      "key": "dating-1",
+      "source": "dating",
+      "number": 1,
+      "title": "Dating Session 1: First-Meeting Presence",
+      "examples": [
+        {
+          "id": "p-dp1-1",
+          "pictureThis": "You spot your date outside the café and suddenly forget how human arms swing while walking.",
+          "prompt": "Deliver a calm arrival greeting with a half-beat smile.",
+          "stiff": "Hi! Sorry, was it hard to find parking? Are you cold? Should we go in?",
+          "natural": "[Pause half a beat, warm smile] Hey — really glad we made this happen. Ready to grab a table?",
+          "sayAloud": "Exhale once, let a half-beat smile arrive, and say the natural greeting out loud."
+        },
+        {
+          "id": "p-dp1-2",
+          "pictureThis": "You sit down and immediately start rattling off your resume before the menus arrive.",
+          "prompt": "Open with an easy, shared-moment line.",
+          "model": "I love the vibe in here — how was your week leading up to tonight?",
+          "sayAloud": "Say that opener out loud at a relaxed pace."
+        }
+      ]
+    },
+    {
+      "key": "dating-2",
+      "source": "dating",
+      "number": 2,
+      "title": "Dating Session 2: Follow-Up Question Ladder",
+      "examples": [
+        {
+          "id": "p-dp2-1",
+          "pictureThis": "Your date says 'I just got back from hiking in Utah' and you reply 'Nice! Do you have any pets?'",
+          "prompt": "Stay on their thread for two rungs before switching topics.",
+          "stiff": "Oh cool. So what do you usually do on Sundays?",
+          "natural": "Utah's unreal — was there a trail that actually surprised you, or was it mostly dodging crowds?",
+          "sayAloud": "Say the natural follow-up out loud with genuine curiosity."
+        },
+        {
+          "id": "p-dp2-2",
+          "pictureThis": "They answer your first follow-up and you want to go one step warmer without feeling like an interviewer.",
+          "prompt": "Add a tiny reaction before your second follow-up.",
+          "model": "That sounds like my kind of chaos. Would you go back solo, or is that strictly a group-trip kind of hike?",
+          "sayAloud": "Say the reaction + follow-up out loud once."
+        }
+      ]
+    },
+    {
+      "key": "dating-3",
+      "source": "dating",
+      "number": 3,
+      "title": "Dating Session 3: Confirming vs. Dismissive Replies",
+      "examples": [
+        {
+          "id": "p-dp3-1",
+          "pictureThis": "Your date says they're nervous about a big presentation tomorrow and you accidentally brush it off.",
+          "prompt": "Give a confirming reply that makes them feel heard.",
+          "stiff": "Oh, you'll be fine, don't worry about it. Anyway, what are you ordering?",
+          "natural": "That makes total sense — big rooms can be a lot. What part are you most looking forward to having behind you?",
+          "sayAloud": "Say the confirming reply out loud slowly and warmly."
+        },
+        {
+          "id": "p-dp3-2",
+          "pictureThis": "They share a quirky hobby they're slightly shy about, waiting to see if you'll tease them too hard.",
+          "prompt": "Respond with warmth and curiosity.",
+          "model": "Honestly, I love when people get super into something specific like that. How'd you first get hooked?",
+          "sayAloud": "Say that confirming line out loud with an easy smile."
+        }
+      ]
+    },
+    {
+      "key": "dating-4",
+      "source": "dating",
+      "number": 4,
+      "title": "Dating Session 4: The Self-Disclosure Ladder",
+      "examples": [
+        {
+          "id": "p-dp4-1",
+          "pictureThis": "They share a light story about their weekend and you jump straight to your entire childhood trauma over appetizers.",
+          "prompt": "Match their rung with a warm, real 20-second share.",
+          "stiff": "Well, honestly, ever since my 2021 breakup I've had trust issues with weekends...",
+          "natural": "I get that — I used to pack my weekends so tight I needed a weekend to recover. Lately I've been protecting Sunday mornings for zero plans and good coffee.",
+          "sayAloud": "Say the balanced 20-second share out loud once."
+        },
+        {
+          "id": "p-dp4-2",
+          "pictureThis": "They open up a little and you keep your own answers guarded like a press secretary.",
+          "prompt": "Share one honest personal detail and pass the ball back.",
+          "model": "For me, the biggest shift this year was realizing I actually enjoy quiet dinners way more than loud bars. What's your ideal night out?",
+          "sayAloud": "Say that out loud at an unhurried, genuine pace."
+        }
+      ]
+    },
+    {
+      "key": "dating-5",
+      "source": "dating",
+      "number": 5,
+      "title": "Dating Session 5: Reading Mixed Signals & Clarifying Kindly",
+      "examples": [
+        {
+          "id": "p-dp5-1",
+          "pictureThis": "Their texts slowed down for two days and your brain has already written a four-season drama about why.",
+          "prompt": "Send or say a kind, zero-pressure check-in.",
+          "stiff": "Hey, did I do something wrong? You seem distant and I just want to know if you're still interested.",
+          "natural": "Hey — hope your week's been good. Still up for coffee Thursday, or is next week easier with your schedule?",
+          "sayAloud": "Say the calm check-in out loud — notice how light and self-respecting it sounds."
+        },
+        {
+          "id": "p-dp5-2",
+          "pictureThis": "You're unsure whether a date wants to keep hanging out or wrap up.",
+          "prompt": "Clarify warmly without making it awkward.",
+          "model": "I'm having a great time — want to grab a quick walk around the block, or should we call it a night while we're ahead?",
+          "sayAloud": "Say that line out loud with an easy smile."
+        }
+      ]
+    },
+    {
+      "key": "dating-6",
+      "source": "dating",
+      "number": 6,
+      "title": "Dating Session 6: Light Humor & Warm Playful Teasing",
+      "examples": [
+        {
+          "id": "p-dp6-1",
+          "pictureThis": "Your date jokes 'I'm terrible at mini-golf, you've been warned' and you reply 'That's okay, I'm not very competitive.'",
+          "prompt": "Use 'Yes, and' to keep the playful energy going.",
+          "stiff": "That's fine, it's just for fun anyway.",
+          "natural": "Perfect — that means I only need to keep the ball on the same planet to stand a chance. Loser buys ice cream?",
+          "sayAloud": "Say the 'Yes, and' banter line out loud with a playful grin."
+        },
+        {
+          "id": "p-dp6-2",
+          "pictureThis": "They admit they ordered the exact same dish three visits in a row.",
+          "prompt": "Tease warmly without biting.",
+          "model": "Loyalty like that is rare these days — alright, if it's that good I might have to steal one bite.",
+          "sayAloud": "Say that line out loud lightly, keeping the tone warm."
+        }
+      ]
+    },
+    {
+      "key": "dating-7",
+      "source": "dating",
+      "number": 7,
+      "title": "Dating Session 7: Kind Exits, Boundaries & Video-Chat Vibe Check",
+      "examples": [
+        {
+          "id": "p-dp7-1",
+          "pictureThis": "The date was nice, you're not feeling a romantic spark, and you're tempted to vanish into the witness protection program.",
+          "prompt": "Give a kind, clear, honest closing line.",
+          "stiff": "Yeah totally, we should definitely hang out again sometime! [never texts again]",
+          "natural": "I really enjoyed meeting you and talking tonight — I didn't quite feel a romantic spark, so I wanted to be honest rather than leave you guessing. Wishing you the best!",
+          "sayAloud": "Say that kind, direct line out loud once — clear and respectful."
+        },
+        {
+          "id": "p-dp7-2",
+          "pictureThis": "You hop on a 10-minute video-chat vibe check with your camera aimed straight up your nose from a dark couch.",
+          "prompt": "Open a video-chat vibe check warmly at eye level.",
+          "model": "[Look into the lens, smile] Hey! So much nicer putting a voice to the messages — how's your evening going?",
+          "sayAloud": "Look at an eye-level spot and say the video-chat opener out loud once."
+        }
+      ]
+    }
+  ]
+}

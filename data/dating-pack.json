@@ -500,13 +500,13 @@
     },
     {
       "id": 3,
-      "title": "Confirming vs. Disconfirming Replies",
+      "title": "Confirming vs. Dismissive Replies",
       "subtitle": "Sort-the-reply tap game: make people feel seen, not brushed off",
-      "whyItMatters": "Communication climate is built one reply at a time. Confirming replies validate the other person's reality; disconfirming replies — even accidental ones — quietly cool chemistry.",
+      "whyItMatters": "Communication climate is built one reply at a time. Confirming replies validate the other person's reality; dismissive replies — even accidental ones — quietly cool chemistry.",
       "sources": [
         "ASCCC OERI, Interpersonal Communication: Context and Connection (CC BY-SA 4.0)"
       ],
-      "winLine": "You sorted confirming vs. disconfirming replies and practiced turning a brush-off into genuine validation.",
+      "winLine": "You sorted confirming vs. dismissive replies and practiced turning a brush-off into genuine validation.",
       "liveMicroRep": "When someone shares a small frustration or win today, confirm their feeling first before giving advice or changing the subject.",
       "fullBlocks": [
         {
@@ -518,7 +518,7 @@
           "lab": "none",
           "instructions": [
             "Confirming replies send three quiet signals: 'I hear you,' 'Your reaction makes sense,' and 'You matter here.'",
-            "Disconfirming replies aren't always rude — they're often accidental: rushing to fix, minimizing ('it's not a big deal'), or glancing at your phone.",
+            "Dismissive replies aren't always rude — they're often accidental: rushing to fix, minimizing ('it's not a big deal'), or glancing at your phone.",
             "You don't have to agree with everything to confirm someone's experience."
           ],
           "prompt": "Remember the order: Acknowledge the feeling first, then add your thought.",
@@ -532,11 +532,11 @@
           "kind": "decode",
           "lab": "none",
           "instructions": [
-            "Sort each real 1-on-1 reply as Confirming or Disconfirming.",
+            "Sort each real 1-on-1 reply as Confirming or Dismissive.",
             "Read the short 'why' after each tap — small wording shifts change the whole mood."
           ],
           "prompt": "Sort all four replies below.",
-          "successCue": "You catch subtle disconfirming habits before they slip out.",
+          "successCue": "You catch subtle dismissive habits before they slip out.",
           "scenarios": [
             {
               "id": "dp3-s1",
@@ -553,8 +553,8 @@
                   "why": "'At least...' minimizes their exhaustion, and 'mine was worse' turns support into a competition."
                 },
                 {
-                  "id": "disconfirming",
-                  "text": "Disconfirming",
+                  "id": "dismissive",
+                  "text": "Dismissive",
                   "tag": "Minimizes + one-ups",
                   "correct": true,
                   "why": "Spot on. Minimizing ('at least') plus one-upping makes people regret opening up. Better: 'That sounds draining — glad we can keep tonight easy.'"
@@ -577,8 +577,8 @@
                   "why": "Yes! Celebrating a small win ('you look genuinely proud') and asking about it creates instant warmth."
                 },
                 {
-                  "id": "disconfirming",
-                  "text": "Disconfirming",
+                  "id": "dismissive",
+                  "text": "Dismissive",
                   "tag": "Brushes off",
                   "correct": false,
                   "why": "This one is strongly confirming — it mirrors their pride and stays with their moment."
@@ -601,8 +601,8 @@
                   "why": "Confirming doesn't mean pretending to share every hobby. Staying honest while genuinely curious makes differences fun."
                 },
                 {
-                  "id": "disconfirming",
-                  "text": "Disconfirming",
+                  "id": "dismissive",
+                  "text": "Dismissive",
                   "tag": "Dismissive",
                   "correct": false,
                   "why": "Being honest about not knowing something while inviting them to share is warm and confirming."
@@ -625,8 +625,8 @@
                   "why": "A flat 'cool' plus an abrupt topic switch signals you weren't really listening."
                 },
                 {
-                  "id": "disconfirming",
-                  "text": "Disconfirming",
+                  "id": "dismissive",
+                  "text": "Dismissive",
                   "tag": "Tangential brush-off",
                   "correct": true,
                   "why": "Right — that's a tangential response. Even 15 seconds of real attention ('That's a big call — what kind are you leaning toward?') keeps the climate warm."
@@ -688,7 +688,7 @@
           "kind": "decode",
           "lab": "none",
           "instructions": [
-            "Sort these two replies as Confirming or Disconfirming."
+            "Sort these two replies as Confirming or Dismissive."
           ],
           "prompt": "Tap each sort below.",
           "successCue": "You spot minimizing vs. validating right away.",
@@ -708,8 +708,8 @@
                   "why": "'At least...' minimizes their exhaustion, and 'mine was worse' turns support into a competition."
                 },
                 {
-                  "id": "disconfirming",
-                  "text": "Disconfirming",
+                  "id": "dismissive",
+                  "text": "Dismissive",
                   "tag": "Minimizes + one-ups",
                   "correct": true,
                   "why": "Spot on. Better: 'That sounds draining — glad we can keep tonight easy.'"
@@ -732,8 +732,8 @@
                   "why": "Honesty paired with genuine curiosity makes differences warm and fun."
                 },
                 {
-                  "id": "disconfirming",
-                  "text": "Disconfirming",
+                  "id": "dismissive",
+                  "text": "Dismissive",
                   "tag": "Dismissive",
                   "correct": false,
                   "why": "Inviting them to share their enthusiasm is strongly confirming."

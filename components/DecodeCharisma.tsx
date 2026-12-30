@@ -47,7 +47,7 @@ export function DecodeCharisma({ decode, library, onChange, onPause, onSkip, onF
           ← Pause (saved)
         </button>
         <button className="btn ghost decode-mini" onClick={onSkip}>
-          Skip to Day 1 Baseline
+          Skip to Today
         </button>
       </div>
       <div>
@@ -157,11 +157,11 @@ function FormulaStep({
         <span className="axis-x micro">Presence →</span>
       </div>
       <div ref={feedbackRef} className={`card ${cell ? "active" : ""} decode-feedback`} role="status">
-        <p>{cell ? cell.decode : "Tap each box to decode it. Try all four."}</p>
+        <p>{cell ? cell.decode : "Tap any box to decode it (or continue when ready)."}</p>
         {seen.length > 1 ? <p className="caption">Decoded {seen.length} of 4</p> : null}
       </div>
-      <div className="decode-actions"><button className="btn primary" onClick={onNext} disabled={!picked}>
-        {picked ? "Next: Voice & pacing →" : "Tap a box to continue"}
+      <div className="decode-actions"><button className="btn primary" onClick={onNext}>
+        {picked ? "Next: Voice & pacing →" : "Continue: Voice & pacing →"}
       </button></div>
     </>
   );
